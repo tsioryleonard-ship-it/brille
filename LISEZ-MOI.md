@@ -304,3 +304,8 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - « À chacun sa façon » : une ligne « Moins de 3 ans » a été ajoutée à chaque défi (`defis-facons-PRIVE.json`) et à chaque semaine de parcours (`etincelle-PRIVE-ne-jamais-publier/parcours-mensuels-facons-PRIVE.json`).
 - Pour publier : dans « Gérer les familles », rechargez dans l'ordre les parcours (`parcours-mensuels-facons-PRIVE.json`), les défis (`defis-facons-PRIVE.json`), les tuiles « À essayer », puis « Ajouter les variantes d'âge » avec `variantes-ages-PRIVE.json`. Puis « Préparer les fichiers à publier » et déposez `acces.json`, `contenu.enc.json`, `app.js` et `sw.js` (v103) sur GitHub.
 - Anciennes versions : `_avant-moins-de-3-ans` (public) et `etincelle-PRIVE-ne-jamais-publier/_avant-moins-de-3-ans` (privé).
+
+## Version 104 : une voix plus douce
+
+- La lecture à voix haute choisit maintenant la voix la plus naturelle de l'appareil (Microsoft « Natural », iPhone « Enhanced/Premium/Siri », Google sur Android) au lieu de la première voix française trouvée. Elle lit phrase par phrase, un peu plus lentement, avec de vraies pauses et un ton légèrement montant pour les questions. La voix reste celle du téléphone : sur un appareil qui n'en a qu'une basique, le résultat est plus doux mais pas humain.
+- Fichiers à publier : `jeu.js`, `sw.js` (v104). Anciennes versions dans `_avant-voix`.

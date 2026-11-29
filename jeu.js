@@ -88,18 +88,37 @@
   try { AUTO = localStorage.getItem('brille-etincelle-voix') === 'on'; } catch { }
   const chargerVoix = () => { try { VOIX = speechSynthesis.getVoices() || []; } catch { } };
   if (VOIX_OK) { chargerVoix(); try { speechSynthesis.onvoiceschanged = chargerVoix; } catch { } }
-  const voixFr = () => { if (!VOIX.length) chargerVoix(); return VOIX.find(v => /^fr[-_]FR$/i.test(v.lang) && /(google|thomas|amelie|audrey|hortense|julie|denise|eloise)/i.test(v.name)) || VOIX.find(v => /^fr/i.test(v.lang)) || null; };
-  const nettoyer = t => String(t).replace(/[\u{1F300}-\u{1FAFF}☀-➿️✓✕]/gu, '').replace(/[·•]/g, ', ').replace(/\s+/g, ' ').trim();
+  /* Choix de la voix la plus naturelle disponible sur l'appareil (le téléphone fournit la voix, l'application ne fait que choisir). */
+  const noteVoix = v => {
+    const n = (v.name || '') + ' ' + (v.voiceURI || ''); let p = 0;
+    if (/^fr[-_]FR$/i.test(v.lang)) p += 30; else if (/^fr/i.test(v.lang)) p += 15; else return -1;
+    if (/(natural|neural|online)/i.test(n)) p += 100;             // Microsoft Edge : voix « Natural » / « Online »
+    if (/(premium|enhanced|améliorée|ameliorée|haute qualité)/i.test(n)) p += 80;   // iPhone / Mac : voix téléchargées
+    if (/siri/i.test(n)) p += 70;
+    if (/google/i.test(n)) p += 60;                                // Android / Chrome
+    if (/(denise|eloise|vivienne|brigitte|amelie|amélie|audrey|julie|hortense|marie|charlotte|lea|léa)/i.test(n)) p += 20;   // voix douces
+    if (/(compact|espeak|robot|novelty|bad news|bells|whisper|zarvox|trinoids)/i.test(n)) p -= 120;
+    if (v.localService === false) p += 10;                         // voix en ligne, souvent plus naturelles
+    return p;
+  };
+  const voixFr = () => { if (!VOIX.length) chargerVoix(); let m = null, mp = -1; VOIX.forEach(v => { const p = noteVoix(v); if (p > mp) { mp = p; m = v; } }); return m; };
+  const nettoyer = t => String(t).replace(/[\u{1F300}-\u{1FAFF}☀-➿️✓✕]/gu, '').replace(/[·•]/g, ', ').replace(/\s*[:;]\s+/g, ', ').replace(/\s+/g, ' ').trim();
   function arreter() { try { if (VOIX_OK && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch { } GARDE = []; }
   function lire(texte) {
     if (!VOIX_OK) { bandeau('Lecture à voix haute indisponible', 'Essayez avec Chrome ou Safari.'); return false; }
     arreter();
     setTimeout(() => {
       try {
-        const u = new SpeechSynthesisUtterance(nettoyer(texte)); u.lang = 'fr-FR';
-        const v = voixFr(); if (v) { u.voice = v; u.lang = v.lang; }
-        u.rate = .92; GARDE.push(u); u.onend = u.onerror = () => { GARDE = GARDE.filter(x => x !== u); };
-        speechSynthesis.speak(u);
+        const v = voixFr();
+        /* phrase par phrase : de vraies pauses, un ton un peu plus doux et plus lent, et pas de coupure sur les textes longs */
+        const phrases = nettoyer(texte).match(/[^.!?…]+[.!?…]*/g) || [nettoyer(texte)];
+        phrases.map(x => x.trim()).filter(Boolean).forEach(ph => {
+          const u = new SpeechSynthesisUtterance(ph); u.lang = 'fr-FR';
+          if (v) { u.voice = v; u.lang = v.lang; }
+          u.rate = /[!]$/.test(ph) ? .9 : .86; u.pitch = /\?$/.test(ph) ? 1.1 : 1.04; u.volume = 1;
+          GARDE.push(u); u.onend = u.onerror = () => { GARDE = GARDE.filter(x => x !== u); };
+          speechSynthesis.speak(u);
+        });
       } catch { }
     }, 120);
     return true;
