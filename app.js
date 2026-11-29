@@ -94,12 +94,12 @@
   };
   const joursRestants = fin => Math.max(0, Math.round((new Date(fin + 'T00:00:00') - jour(new Date())) / 86400000) + 1);
   const titreEnfant = id => { const v = (D.vitrine || []).find(x => x.id === id); return v ? (v.miroir || v.titre) : id; };
-  /* Âge des enfants : p = moins de 6 ans, e = 6 à 12 ans (contenu de base), a = 13 à 18 ans. Choisi par la famille, gardé sur l'appareil. */
-  const AGES = [['p', 'Moins de 6 ans'], ['e', '6 à 12 ans'], ['a', '13 à 18 ans']];
-  const ageValide = a => a === 'p' || a === 'e' || a === 'a';
+  /* Âge des enfants : t = moins de 3 ans (découverte), p = 3 à 5 ans, e = 6 à 12 ans (contenu de base), a = 13 à 18 ans. Choisi par la famille, gardé sur l'appareil. */
+  const AGES = [['t', 'Moins de 3 ans'], ['p', '3 à 5 ans'], ['e', '6 à 12 ans'], ['a', '13 à 18 ans']];
+  const ageValide = a => a === 't' || a === 'p' || a === 'e' || a === 'a';
   const agesDistincts = () => { try { const f = charger().famille || {}; return [...new Set((f.enfants || []).map((_, i) => f.ages && f.ages[i]).filter(ageValide))]; } catch { return []; } };
   /* Âge pour les textes principaux : l'âge des enfants s'il est unique ; si les âges sont mélangés, le contenu de base (6-12 ans), complété par « À chacun sa façon » et le message « famille » de la carte. */
-  const ageFamille = () => { try { const u = agesDistincts(); if (u.length === 1) return u[0]; if (u.length > 1) return 'e'; const a = ((charger().famille || {}).age); return a === 'p' || a === 'a' ? a : 'e'; } catch { return 'e'; } };
+  const ageFamille = () => { try { const u = agesDistincts(); if (u.length === 1) return u[0]; if (u.length > 1) return 'e'; const a = ((charger().famille || {}).age); return a === 't' || a === 'p' || a === 'a' ? a : 'e'; } catch { return 'e'; } };
   const prenomsParAge = k => { try { const f = charger().famille || {}; return (f.enfants || []).filter((_, i) => f.ages && f.ages[i] === k); } catch { return []; } };
   function varier(det) {                              // applique la variante d'âge (sans jamais modifier D.details)
     const v = det && det.v && det.v[ageFamille()]; if (!v) return det;
@@ -672,10 +672,11 @@
     });
   }
 
-  /* ---------- Messages des cartes souvenirs (un par pétale et par tranche d'âge : p = moins de 6 ans, e = 6-12 ans, a = 13-18 ans, f = âges mélangés) ---------- */
+  /* ---------- Messages des cartes souvenirs (un par pétale et par tranche d'âge : t = moins de 3 ans, p = 3-5 ans, e = 6-12 ans, a = 13-18 ans, f = âges mélangés) ---------- */
   const CARTE_MSG = {
     "apprentissages": {
       "phrase": "En famille, apprendre a pris du sens.",
+      "t": "En famille, vous avez regardé, touché, répété, et le monde est devenu un grand terrain de jeu. Parents, votre regard émerveillé est sa première leçon de curiosité.",
       "p": "En famille, apprendre est devenu un jeu qu'on partage : chaque « pourquoi ? » a trouvé une oreille. Parents, vous êtes les premiers guides de leur curiosité, et ce mois-ci vous l'avez nourrie.",
       "e": "En famille, vous avez cherché, essayé, compris ensemble : apprendre n'est pas qu'une affaire d'école. Parents, votre intérêt donne aux enfants l'envie d'aller plus loin.",
       "a": "En famille, vous avez parlé de ce qu'on apprend et de pourquoi ça compte. Parents, vous avez écouté plutôt que dicté : c'est ce qui donne du sens.",
@@ -683,6 +684,7 @@
     },
     "droits": {
       "phrase": "Chacun a sa place chez vous.",
+      "t": "En famille, vous avez posé quelques repères clairs avec douceur, et il a senti qu'il pouvait compter sur vous. Parents, un cadre tenu avec tendresse lui apprend qu'il est en sécurité.",
       "p": "Dans votre famille, chacun a sa place, même le plus petit, et il a été écouté. Parents, c'est vous qui lui apprenez qu'il compte, jour après jour.",
       "e": "En famille, vous avez découvert que chacun a des droits et sa part de responsabilités. Parents, vous êtes les premiers à les faire vivre : merci de montrer l'exemple.",
       "a": "Être écouté, respecté, avoir son mot à dire : en famille, vous l'avez mis en pratique. Parents, faire de la place à leur voix demande de l'écoute et de la confiance, et vous l'avez fait.",
@@ -690,6 +692,7 @@
     },
     "liens": {
       "phrase": "Vous avez osé vous parler.",
+      "t": "En famille, le lien s'est tissé dans les regards, les sourires et les câlins qui reviennent. Parents, votre présence sans écran est le plus beau cadeau qu'il puisse recevoir.",
       "p": "En famille, le lien s'est tissé dans les petits gestes : un regard, un câlin, un mot doux. Parents, vous êtes leur refuge, et vous avez pris le temps d'en profiter.",
       "e": "En famille, vous avez dit ce que vous pensiez et écouté vraiment. Parents, vous avez écouté avant de répondre : vos enfants s'en souviendront longtemps.",
       "a": "En famille, vous avez gardé la conversation ouverte, et ce n'est pas simple. Parents, vous avez tendu la main sans forcer : c'est précieux.",
@@ -697,6 +700,7 @@
     },
     "organisation": {
       "phrase": "Vous avez trouvé votre rythme.",
+      "t": "En famille, vos journées ont pris un rythme qui rassure, avec des gestes qui reviennent et un petit « je sais faire » à lui. Parents, votre régularité lui offre une base sûre pour grandir.",
       "p": "En famille, chacun a fait un pas de plus vers « je le fais tout seul ». Parents, vous êtes à côté, patients, prêts à aider sans faire à leur place : c'est ça, accompagner.",
       "e": "En famille, vous avez vu qu'on s'organise mieux à plusieurs. Parents, vous leur laissez la place de faire seuls, et ça construit leur confiance.",
       "a": "En famille, vous avez trouvé l'équilibre entre liberté et confiance. Parents, laisser grandir l'autonomie est un acte de confiance, et vous l'avez posé.",
@@ -704,6 +708,7 @@
     },
     "equilibre": {
       "phrase": "Vous avez pris soin de votre énergie.",
+      "t": "En famille, le repos, les sorties et les câlins ont rechargé vos batteries à tous. Parents, prendre soin de vous, c'est aussi prendre soin de lui : un parent ressourcé, c'est une famille qui respire.",
       "p": "En famille, câlins, repos et jeux ont rechargé vos batteries. Parents, prendre soin de vous compte autant : un parent ressourcé, c'est une famille qui respire.",
       "e": "En famille, vous avez trouvé ce qui vous recharge : bouger, se reposer, s'amuser. Parents, vous vous êtes aussi accordé du temps, et c'est un cadeau pour toute la famille.",
       "a": "En famille, vous avez fait de la place au repos et à ce qui fait du bien. Parents, vous montrez qu'on a le droit de se ressourcer : ils s'en inspireront.",
@@ -711,6 +716,7 @@
     },
     "emotions": {
       "phrase": "Vous avez apprivoisé vos émotions.",
+      "t": "En famille, vous avez été présents pour chaque larme et chaque éclat de rire, même sans mots. Parents, vos bras et votre voix douce sont sa première façon d'apprendre à se calmer.",
       "p": "En famille, la colère, la joie et la peur ont trouvé des mots. Parents, c'est vous qui accueillez et rassurez : c'est ce dont un petit a le plus besoin.",
       "e": "En famille, vous avez appris qu'une émotion n'est ni bonne ni mauvaise : elle dit quelque chose. Parents, accueillir les vôtres comme les leurs, c'est le plus bel exemple.",
       "a": "En famille, vous avez fait de la place à toutes les émotions, sans jugement. Parents, vous avez écouté sans chercher à tout régler : c'est ce qui aide à grandir.",
@@ -718,6 +724,7 @@
     },
     "briller": {
       "phrase": "Votre lumière à chacun brille.",
+      "t": "En famille, vous avez fêté chaque petit pas, chaque « tout seul » et chaque sourire fier. Parents, votre regard heureux est son premier miroir.",
       "p": "En famille, vous avez regardé ce qui fait briller vos petits. Parents, votre regard fier est leur premier miroir.",
       "e": "En famille, vous avez mis vos talents en lumière, les petits comme les grands. Parents, vous êtes le premier regard qui leur dit : « tu comptes, tu brilles ».",
       "a": "En famille, vous avez reconnu vos forces et ce qui vous rend uniques. Parents, voir briller vos enfants, c'est la preuve de tout ce que vous avez semé.",
@@ -1249,7 +1256,7 @@
       ${plie('parcours', 'Ajouter les parcours d\'un mois')}
         <p class="petit">Choisissez le fichier <b>parcours-mensuels-PRIVE.json</b> (sur votre ordinateur, jamais sur GitHub). Les parcours sont ajoutés aux pétales, puis chiffrés avec les autres contenus. Vos codes ne changent pas.</p>
         <input type="file" id="f-parcours" accept=".json"><p class="erreur" id="st-parcours" role="status"></p></details>
-      ${plie('variantes', 'Ajouter les variantes d\'âge (moins de 6 ans, 13-18 ans)')}
+      ${plie('variantes', 'Ajouter les variantes d\'âge (moins de 3 ans, 3-5 ans, 13-18 ans)')}
         <p class="petit">Choisissez le fichier <b>variantes-ages-PRIVE.json</b> (sur votre ordinateur, jamais sur GitHub). Les variantes sont ajoutées aux pétales, puis chiffrées avec les autres contenus. Chargez-le <b>après</b> les parcours, les défis et les tuiles. Vos codes ne changent pas.</p>
         <input type="file" id="f-variantes" accept=".json"><p class="erreur" id="st-variantes" role="status"></p></details>
       ${plie('defis', 'Remplacer les défis de la semaine')}
@@ -1388,7 +1395,7 @@
         const ids = Object.keys(D.details || {});
         ids.forEach(id => {
           const v = {};
-          ['p', 'a'].forEach(b => {
+          ['t', 'p', 'a'].forEach(b => {
             const o = {};
             const pet = d.petales && d.petales[id] && d.petales[id][b]; if (pet && typeof pet === 'object') Object.assign(o, pet);
             const pc = d.pratiquesCourtes && d.pratiquesCourtes[id] && d.pratiquesCourtes[id][b]; if (Array.isArray(pc) && pc.every(x => x && x.t)) o.pratiquesCourtes = pc;

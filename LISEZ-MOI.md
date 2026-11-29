@@ -296,3 +296,11 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - Sur le pétale à découper, « BRAVO ! » est retiré. L'icône est plus grande, et le nom de famille puis les prénoms des enfants sont placés dans la forme réelle du pétale : la taille du texte s'adapte (jusqu'à 20 enfants) et rien ne touche le contour. Fichiers à publier : `app.js`, `sw.js` (v99). Anciennes versions dans `_avant-sticker`.
 
 - v100 : les défis de la semaine ont un volet « À chacun sa façon » (parents + tranches d'âge). Charger defis-facons-PRIVE.json à la place de defis.json.
+
+## Version 103 : la tranche « moins de 3 ans » (découverte)
+
+- Nouvelle tranche d'âge pour les tout-petits : « Moins de 3 ans ». « Moins de 6 ans » devient « 3 à 5 ans » (même contenu qu'avant : les familles qui l'avaient choisie le gardent). Le choix se fait toujours à côté du prénom de chaque enfant dans « Notre famille ».
+- Contenu « moins de 3 ans » (fichier privé `variantes-ages-PRIVE.json`, clé `t`) : les 7 pétales (texte, tuiles « À essayer », activité à faire ensemble), les 35 défis, les 7 parcours d'un mois et les messages des cartes souvenirs. Esprit : découverte par les sens, 1 à 5 minutes, le parent est l'acteur principal, aucune question à l'enfant. La question « côté enfant » est une observation que le parent fait de son tout-petit.
+- « À chacun sa façon » : une ligne « Moins de 3 ans » a été ajoutée à chaque défi (`defis-facons-PRIVE.json`) et à chaque semaine de parcours (`etincelle-PRIVE-ne-jamais-publier/parcours-mensuels-facons-PRIVE.json`).
+- Pour publier : dans « Gérer les familles », rechargez dans l'ordre les parcours (`parcours-mensuels-facons-PRIVE.json`), les défis (`defis-facons-PRIVE.json`), les tuiles « À essayer », puis « Ajouter les variantes d'âge » avec `variantes-ages-PRIVE.json`. Puis « Préparer les fichiers à publier » et déposez `acces.json`, `contenu.enc.json`, `app.js` et `sw.js` (v103) sur GitHub.
+- Anciennes versions : `_avant-moins-de-3-ans` (public) et `etincelle-PRIVE-ne-jamais-publier/_avant-moins-de-3-ans` (privé).
