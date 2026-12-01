@@ -1014,7 +1014,7 @@
     return `<section class="vue">
       <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>
       <div class="carte"><h2 style="margin-top:0">Quel pétale vivez-vous en ce moment ?</h2>
-        <p>Choisissez-en un : le geste du jour suivra ce pétale, un défi par semaine. Vous pourrez en changer quand vous voulez.</p>
+        <p class="choix-intro">Choisissez-en un : le geste du jour suivra ce pétale, un défi par semaine. Vous pourrez en changer quand vous voulez.</p>
         <div class="choix-grille">${boutonsPetales('')}</div></div></section>`;
   }
   let courantJour = null;
