@@ -872,7 +872,7 @@
     ov.innerHTML = `<div class="impr-bar">
         ${type === 'carte' ? `<label>Nom et prénoms de la famille sur la carte <input type="text" id="impr-noms" maxlength="240" value="${esc(nomsCarte(pc))}" placeholder="Ex. Famille Martin : Léo et Inès"></label>` : '<span></span>'}
         <button type="button" class="btn plein" id="impr-go">🖨️ Imprimer</button><button type="button" class="btn gris" id="impr-x">Fermer</button></div>
-      <p class="impr-aide">${type === 'bilan' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : 'Imprimez sur du papier A4, de préférence épais. '}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
+      <p class="impr-aide">${type === 'bilan' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : (type === 'stickers' ? 'Idéal sur du papier autocollant A4 ; sinon, du papier épais et un bâton de colle. ' : 'Imprimez sur du papier A4, de préférence épais. ')}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
       <div class="impr-feuilles"></div>`;
     document.body.appendChild(ov); document.body.classList.add('impr-on');
     const zone = ov.querySelector('.impr-feuilles');
@@ -881,7 +881,7 @@
       let k = 1; mid.style.zoom = 1;
       while (cad.scrollHeight > cad.clientHeight + 1 && k > 0.55) { k -= 0.03; mid.style.zoom = k.toFixed(2); }
     };
-    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'bilan' ? htmlBilan(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
+    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers() : type === 'bilan' ? htmlBilan(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
     dessiner();
     const nm = ov.querySelector('#impr-noms');
     if (nm) nm.addEventListener('input', () => { const v = nm.value.trim().slice(0, 240); pc.noms = v === nomsFamille() ? '' : v; sauver(); dessiner(); });
@@ -1070,6 +1070,65 @@
       const m = $app.querySelector('.jmsg'); if (m) m.textContent = messageSemaine(nbJoursFaits(d));
     });
   }
+  /* ----- Cartes étincelles : personnages (un par pétale) et stickers à imprimer ----- */
+  const ENCRE = '#5b5460';
+  const visageCarte = (cx, cy, s = 1) => `<g aria-hidden="true"><circle cx="${cx - 9 * s}" cy="${cy}" r="${3.4 * s}" fill="#3a3340"/><circle cx="${cx + 9 * s}" cy="${cy}" r="${3.4 * s}" fill="#3a3340"/><path d="M${cx - 7 * s} ${cy + 7 * s}Q${cx} ${cy + 15 * s} ${cx + 7 * s} ${cy + 7 * s}" fill="none" stroke="#3a3340" stroke-width="${2.4 * s}" stroke-linecap="round"/><ellipse cx="${cx - 16 * s}" cy="${cy + 6 * s}" rx="${4.5 * s}" ry="${3 * s}" fill="#f5abaf" opacity=".75"/><ellipse cx="${cx + 16 * s}" cy="${cy + 6 * s}" rx="${4.5 * s}" ry="${3 * s}" fill="#f5abaf" opacity=".75"/></g>`;
+  /* Chaque personnage est dessiné dans un carré de 100 x 100, avec la couleur de son pétale. */
+  function personnage(id, c) {
+    const T = `stroke="${ENCRE}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+    switch (id) {
+      case 'emotions': // Nuagette : un nuage avec un petit soleil qui dépasse
+        return `<g ${T}><circle cx="76" cy="26" r="12" fill="#f8c94a"/><path d="M76 8v-4M76 48v-4M58 26h-4M98 26h-4M63 13l-3-3M89 39l3 3M89 13l3-3" fill="none"/>
+          <circle cx="32" cy="62" r="19" fill="${c}"/><circle cx="52" cy="50" r="23" fill="${c}"/><circle cx="72" cy="63" r="17" fill="${c}"/><rect x="18" y="58" width="68" height="24" rx="12" fill="${c}"/></g>
+          <g fill="${c}"><circle cx="32" cy="62" r="17.5"/><circle cx="52" cy="50" r="21.5"/><circle cx="72" cy="63" r="15.5"/><rect x="19.5" y="59.5" width="65" height="21" rx="10.5"/></g>${visageCarte(52, 62)}`;
+      case 'apprentissages': // Pousse : une petite boule avec une pousse sur la tête et des lunettes
+        return `<g ${T}><path d="M50 32V20" fill="none"/><path d="M50 22C40 22 34 14 34 8c8 0 16 4 16 14z" fill="#8cc36b"/><path d="M50 22c10 0 16-8 16-14-8 0-16 4-16 14z" fill="#a6d68a"/>
+          <circle cx="50" cy="62" r="29" fill="${c}"/><circle cx="40" cy="60" r="9" fill="#fff" fill-opacity=".6"/><circle cx="60" cy="60" r="9" fill="#fff" fill-opacity=".6"/><path d="M49 60h2" fill="none"/></g>
+          <g aria-hidden="true"><circle cx="40" cy="60" r="3.3" fill="#3a3340"/><circle cx="60" cy="60" r="3.3" fill="#3a3340"/><path d="M43 72Q50 79 57 72" fill="none" stroke="#3a3340" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      case 'liens': // Câlinou : deux têtes rondes qui se rapprochent, un cœur au-dessus
+        return `<g ${T}><path d="M50 30C50 30 38 22 38 14a6 6 0 0 1 12-1 6 6 0 0 1 12 1c0 8-12 16-12 16z" fill="#ef7f9c"/>
+          <circle cx="33" cy="64" r="22" fill="${c}"/><circle cx="67" cy="64" r="22" fill="${c}"/></g>
+          <g fill="${c}"><circle cx="33" cy="64" r="20.7"/><circle cx="67" cy="64" r="20.7"/></g>${visageCarte(30, 62, .72)}${visageCarte(70, 62, .72)}`;
+      case 'droits': // Stoppi : une boule avec la main levée pour dire « stop » gentiment
+        return `<g ${T}><circle cx="44" cy="64" r="28" fill="${c}"/>
+          <rect x="68" y="14" width="20" height="26" rx="9" fill="#fff"/><rect x="68" y="6" width="5" height="16" rx="2.5" fill="#fff"/><rect x="74.5" y="3" width="5" height="18" rx="2.5" fill="#fff"/><rect x="81" y="6" width="5" height="16" rx="2.5" fill="#fff"/>
+          <path d="M70 52C64 50 62 44 66 40" fill="none"/></g>${visageCarte(44, 62)}`;
+      case 'equilibre': // Zenou : yeux fermés, une feuille sur la tête, des vagues douces
+        return `<g ${T}><ellipse cx="50" cy="60" rx="31" ry="27" fill="${c}"/><path d="M50 33c-2-10 4-18 14-20 2 10-4 18-14 20z" fill="#8cc36b"/>
+          <path d="M20 90q7-7 15 0t15 0 15 0 15 0" fill="none" stroke="#7fb8d6"/></g>
+          <g aria-hidden="true" fill="none" stroke="#3a3340" stroke-width="2.4" stroke-linecap="round"><path d="M33 58q6 6 12 0M55 58q6 6 12 0M43 72Q50 79 57 72"/></g><ellipse cx="30" cy="68" rx="4.5" ry="3" fill="#f5abaf" opacity=".75"/><ellipse cx="70" cy="68" rx="4.5" ry="3" fill="#f5abaf" opacity=".75"/>`;
+      case 'briller': { // Étoilou : une étoile avec un grand sourire
+        const pts = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 21 : 44; pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (54 + r * Math.sin(a)).toFixed(1)); }
+        return `<g ${T}><polygon points="${pts.join(' ')}" fill="${c}"/></g>${visageCarte(50, 54, 1.05)}<g ${T} fill="#f8c94a"><path d="M10 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M90 78l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g>`; }
+      default: // Rangi (organisation) : une boîte bien rangée avec une coche
+        return `<g ${T}><rect x="20" y="36" width="60" height="46" rx="8" fill="${c}"/><rect x="15" y="24" width="70" height="16" rx="6" fill="#fff" fill-opacity=".85"/><path d="M42 24v16M58 24v16" fill="none" stroke="#f49f4c"/>
+          <circle cx="82" cy="30" r="12" fill="#8cc36b"/><path d="M76 30l4 4 8-8" fill="none" stroke="#fff" stroke-width="3.4"/></g>${visageCarte(50, 62)}`;
+    }
+  }
+  /* Une carte étincelle = un sticker rectangulaire à découper (58 x 68 mm). Doré si les 7 jours ont été vécus. */
+  function autocollantCarte(p, x, nb) {
+    const or = nb >= 7, l = coupe(x.titre, 17, 4);
+    while (l.length > 1 && /^[»!?.]+$/.test(l[l.length - 1])) l[l.length - 2] += ' ' + l.pop();
+    const fs = l.length > 2 ? 14.5 : 17, ih = fs * 1.28, y0 = 177 - (l.length - 1) * ih / 2 + fs * 0.35;
+    return `<svg viewBox="0 0 200 234" class="stk" role="img" aria-label="Carte ${esc(x.titre)}">
+      <rect x="3" y="3" width="194" height="228" rx="26" fill="#fff" stroke="${or ? '#e0a400' : '#8d8795'}" stroke-width="${or ? 5 : 2.4}"${or ? '' : ' stroke-dasharray="9 7"'}/>
+      <rect x="12" y="12" width="176" height="210" rx="20" fill="${p.couleur}" fill-opacity=".38"/>
+      <g transform="translate(36 18) scale(1.28)">${personnage(p.id, p.couleur)}</g>
+      <rect x="18" y="146" width="164" height="62" rx="18" fill="#fff"/>
+      ${l.slice(0, 3).map((t, i) => `<text x="100" y="${(y0 + i * ih).toFixed(1)}" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="${fs}" font-weight="700" fill="#2E2A2A">${esc(t)}</text>`).join('')}
+      <text x="100" y="222" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="600" fill="${or ? '#b07d00' : '#6f6767'}">${or ? '★ 7 jours sur 7 · © BRILLE' : 'Étincelle · © BRILLE'}</text>
+    </svg>`;
+  }
+  const cartesGagnees = () => D.petales.filter(p => p.ouvert).flatMap(p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id)).map(x => ({ p, x, nb: nbJoursFaits(x) }))).filter(o => o.nb >= SEUIL_CARTE);
+  function htmlStickers() {
+    const l = cartesGagnees(), pages = [];
+    for (let i = 0; i < l.length; i += 9) pages.push(l.slice(i, i + 9));
+    return pages.map((pg, n) => `<section class="impr-feuille stk-feuille"><h1>Mes cartes étincelles</h1>
+      <p class="aff-sous">Découpez chaque carte le long du trait. Collez-la sur votre fleur d'aventure, dans un cahier ou sur le frigo.${pages.length > 1 ? ` (feuille ${n + 1} sur ${pages.length})` : ''}</p>
+      <div class="stk-grille">${pg.map(o => autocollantCarte(o.p, o.x, o.nb)).join('')}</div>
+      <p class="aff-sous stk-pied">${esc(nomsFamille() || 'Notre famille')} · © BRILLE, tous droits réservés</p></section>`).join('');
+  }
+
   /* ----- Ma collection de cartes ----- */
   function vueCartes() {
     const ouverts = D.petales.filter(p => p.ouvert && (p.defis || []).length); if (!ouverts.length) return vueIntrouvable();
@@ -1086,9 +1145,11 @@
       <h1><span class="surligne" style="--hl:var(--vert)">Ma collection</span></h1>
       <p class="petit" style="margin-top:0">${gagnees} carte${gagnees > 1 ? 's' : ''} sur ${total}. Une carte se gagne chaque semaine, dès ${SEUIL_CARTE} jours vécus en famille.</p>
       ${blocs}
+      ${gagnees ? '<button type="button" class="btn plein" id="cartes-impr">🖨️ Imprimer mes cartes</button>' : ''}
       <a class="btn discret" href="#/semaine">← Retour à aujourd'hui</a>
     </section>`;
   }
+  function lierCartes() { const b = $app.querySelector('#cartes-impr'); if (b) b.addEventListener('click', () => { const o = D.petales.find(q => q.ouvert); if (o) ouvrirImpression('stickers', o.id); }); }
 
   /* ----- Plus ----- */
   let invitationInstall = null;
@@ -1665,7 +1726,7 @@
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = () => lierSemaine(param); titre = 'Aujourd\'hui · Étincelle'; }
     else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = () => lierSemaine(''); titre = 'Aujourd\'hui · Étincelle'; }
-    else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; titre = 'Ma collection · Étincelle'; }
+    else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; apres = lierCartes; titre = 'Ma collection · Étincelle'; }
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }

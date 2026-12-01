@@ -625,3 +625,10 @@ body.verrouille .brand-nom { display: none; }
 .coll-carte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:96px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.45);opacity:.6}
 .coll-carte span{font-size:1.5rem}.coll-carte b{font-size:.85rem;line-height:1.25}
 .coll-carte.gagnee{background:#fff;opacity:1;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+
+/* Cartes étincelles à imprimer */
+.stk-feuille{padding:12mm 12mm 8mm}
+.stk-feuille h1{font-size:22pt;margin:0 0 1mm}
+.stk-grille{display:grid;grid-template-columns:repeat(3,58mm);grid-auto-rows:68mm;gap:4mm 6mm;justify-content:center;margin:5mm 0}
+.stk-grille svg{width:58mm;height:68mm;display:block}
+.stk-pied{position:absolute;left:0;right:0;bottom:7mm;margin:0}

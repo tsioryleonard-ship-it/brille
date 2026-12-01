@@ -319,3 +319,9 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - Les gestes du jour sont dans le fichier PRIVÉ `defis-facons-PRIVE.json` (champ `jours` : 6 gestes par défi, 210 au total). Ils sont écrits pour tous les âges ; la ligne « À chacun sa façon » de la semaine adapte l'esprit par âge.
 - Pour publier : dans « Gérer les familles », rechargez dans l'ordre les parcours, les défis (`defis-facons-PRIVE.json`), les tuiles « À essayer », puis « Ajouter les variantes d'âge ». Puis « Préparer les fichiers à publier » et déposez `acces.json`, `contenu.enc.json`, `app.js`, `jeu.js`, `style.css`, `index.html` et `sw.js` (v105) sur GitHub.
 - Anciennes versions dans `_avant-defis-quotidiens` (public et privé).
+
+## Version 106 : cartes étincelles à imprimer
+
+- 7 personnages originaux, un par pétale (Nuagette, Pousse, Câlinou, Stoppi, Zenou, Étoilou, Rangi), dessinés en SVG aux couleurs de chaque pétale.
+- Page « Ma collection » : bouton « Imprimer mes cartes ». Chaque carte gagnée (5 jours sur 7) devient un sticker de 58 x 68 mm, 9 par feuille A4, à découper et à coller sur la fleur d'aventure, un cahier ou le frigo. Bordure dorée si les 7 jours ont été vécus. Mention © BRILLE sur chaque carte et sur la feuille.
+- Fichiers à publier : `app.js`, `style.css`, `sw.js` (v106) en plus de ceux de la version 105.
