@@ -309,3 +309,13 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 
 - La lecture à voix haute choisit maintenant la voix la plus naturelle de l'appareil (Microsoft « Natural », iPhone « Enhanced/Premium/Siri », Google sur Android) au lieu de la première voix française trouvée. Elle lit phrase par phrase, un peu plus lentement, avec de vraies pauses et un ton légèrement montant pour les questions. La voix reste celle du téléphone : sur un appareil qui n'en a qu'une basique, le résultat est plus doux mais pas humain.
 - Fichiers à publier : `jeu.js`, `sw.js` (v104). Anciennes versions dans `_avant-voix`.
+
+## Version 105 : « Aujourd'hui », un geste par jour et une collection de cartes
+
+- L'onglet « Cette semaine » devient « Aujourd'hui ». Le lundi, la famille retrouve le défi de la semaine. Du mardi au dimanche, un petit geste du jour (2 minutes) sur le même thème. Le thème de la semaine et « À chacun sa façon » restent affichés.
+- « Ma semaine » : 7 puces (lun. à dim.). Un jour oublié peut se rattraper en touchant sa puce. Les jours à venir restent grisés.
+- 5 jours sur 7 suffisent pour gagner la carte de la semaine (le message le dit, sans culpabilité). Chaque jour vécu rapporte 2 ✨, la carte en rapporte 10 de plus, et le badge « Première carte » 🃏 s'ajoute.
+- Nouvelle page « Ma collection » (`#/cartes`) : une carte par défi (5 par pétale), verrouillée tant que la famille n'a pas fait 5 jours sur 7.
+- Les gestes du jour sont dans le fichier PRIVÉ `defis-facons-PRIVE.json` (champ `jours` : 6 gestes par défi, 210 au total). Ils sont écrits pour tous les âges ; la ligne « À chacun sa façon » de la semaine adapte l'esprit par âge.
+- Pour publier : dans « Gérer les familles », rechargez dans l'ordre les parcours, les défis (`defis-facons-PRIVE.json`), les tuiles « À essayer », puis « Ajouter les variantes d'âge ». Puis « Préparer les fichiers à publier » et déposez `acces.json`, `contenu.enc.json`, `app.js`, `jeu.js`, `style.css`, `index.html` et `sw.js` (v105) sur GitHub.
+- Anciennes versions dans `_avant-defis-quotidiens` (public et privé).

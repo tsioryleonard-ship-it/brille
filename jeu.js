@@ -15,7 +15,7 @@
   const COULEURS = ['#f49f4c', '#f5abaf', '#cbe1b6', '#b8aed7', '#fdd5a5', '#a8dbeb', '#ebc6e0', '#f8f4b8', '#a4c2e7'];
 
   /* ---------- Mémoire du jeu (séparée de celle de l'application) ---------- */
-  const neuf = () => ({ pts: 0, missionsJour: {}, nMissions: 0, missions: {}, defis: {}, nDefis: 0, bilans: {}, nBilans: 0, badges: [], ouverts: [], parcoursSem: {}, parcoursFin: {}, medailles: {}, nSemaines: 0, nParcours: 0 });
+  const neuf = () => ({ pts: 0, missionsJour: {}, nMissions: 0, missions: {}, defis: {}, nDefis: 0, bilans: {}, nBilans: 0, badges: [], ouverts: [], parcoursSem: {}, parcoursFin: {}, medailles: {}, nSemaines: 0, nParcours: 0, cartes: {}, nCartes: 0 });
   let S;
   try { S = Object.assign(neuf(), JSON.parse(localStorage.getItem(CLE) || '{}')); } catch { S = neuf(); }
   const lireJeu = () => { try { return Object.assign(neuf(), JSON.parse(localStorage.getItem(CLE) || '{}')); } catch { return neuf(); } };
@@ -42,6 +42,7 @@
     { id: 'cinq', e: '🔥', n: '5 défis', ok: () => S.nDefis >= 5 },
     { id: 'semaine', e: '🗓️', n: 'Une semaine du parcours', ok: () => S.nSemaines >= 1 },
     { id: 'mois', e: '🏆', n: 'Un mois ensemble', ok: () => S.nParcours >= 1 },
+    { id: 'carte', e: '🃏', n: 'Première carte', ok: () => S.nCartes >= 1 },
     { id: 'fleur', e: '🌸', n: 'Tous mes pétales', ok: () => S.ouverts.length > 0 && S.ouverts.every(id => S.missions[id]) }
   ];
 
@@ -360,7 +361,7 @@
     intro();
   }
 
-  /* ---------- Page « Cette semaine » : défi ---------- */
+  /* ---------- Page « Aujourd'hui » : geste du jour ---------- */
   function ameliorerSemaine() {
     const defi = app.querySelector('.defi'), cb = document.getElementById('fait'); if (!defi || !cb || defi.querySelector('.jeu-defi')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn plein jeu-defi';
@@ -377,9 +378,19 @@
     if (!cb.checked) return;
     const c = centre(cb);
     if (app.querySelector('.defi')) {
-      const cle = (app.querySelector('.defi h2') || {}).textContent || 'defi';
+      const cle = cb.dataset.cle || (app.querySelector('.defi h2') || {}).textContent || 'defi';
+      const parJour = cle.indexOf('@') > 0; // geste du jour : « id@numéro du jour »
       sfx('fanfare'); petalesVolants(c.x, c.y, 18);
-      if (!S.defis[cle]) { S.defis[cle] = iso(new Date()); S.nDefis++; gagner(5, cb, 'mute'); } else { bandeau('Défi déjà relevé 👏', 'Chaque essai compte !'); }
+      if (!S.defis[cle]) {
+        S.defis[cle] = iso(new Date()); S.nDefis++;
+        let gain = parJour ? 2 : 5, carte = false;
+        if (parJour) {
+          const id = cle.split('@')[0], nb = Object.keys(S.defis).filter(k => k.indexOf(id + '@') === 0).length;
+          if (nb >= 5 && !S.cartes[id]) { S.cartes[id] = iso(new Date()); S.nCartes++; gain += 10; carte = true; }
+        }
+        gagner(gain, cb, 'mute');
+        if (carte) setTimeout(() => { sfx('niveau'); bandeau('Nouvelle carte gagnée ! 🃏', 'Elle rejoint votre collection.'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 1000);
+      } else { bandeau('Déjà relevé 👏', 'Chaque essai compte !'); }
     } else {
       const id = idPetale(), aujourd = iso(new Date());
       sfx('fanfare'); petalesVolants(c.x, c.y, 18);
