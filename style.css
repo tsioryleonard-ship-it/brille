@@ -632,3 +632,10 @@ body.verrouille .brand-nom { display: none; }
 .stk-grille{display:grid;grid-template-columns:repeat(3,58mm);grid-auto-rows:68mm;gap:4mm 6mm;justify-content:center;margin:5mm 0}
 .stk-grille svg{width:58mm;height:68mm;display:block}
 .stk-pied{position:absolute;left:0;right:0;bottom:7mm;margin:0}
+
+/* Choix du pétale du moment */
+.choix-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.choix-p{display:flex;align-items:center;gap:8px;border:3px solid transparent;border-radius:16px;padding:8px 10px;font:inherit;font-weight:600;color:#2E2A2A;text-align:left;cursor:pointer}
+.choix-p.actif{border-color:#2E2A2A}
+.choix-petale{background:#fff;border-radius:16px;padding:8px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.choix-petale summary{cursor:pointer}

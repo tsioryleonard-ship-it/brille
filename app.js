@@ -15,7 +15,7 @@
 
   /* ---------- Stockage local (avec solution de repli si le téléphone le bloque) ---------- */
   let memoire = null;
-  const vide = () => ({ v: 1, mode: 'parent', bilans: {}, enfant: {}, defisFaits: {}, ensembleFaits: {}, parcours: {}, famille: { parents: '', enfants: [] } });
+  const vide = () => ({ v: 1, mode: 'parent', bilans: {}, enfant: {}, defisFaits: {}, ensembleFaits: {}, parcours: {}, famille: { parents: '', enfants: [] }, actif: null });
   const charger = () => {
     if (memoire) return memoire;
     try { const brut = localStorage.getItem(CLE); memoire = brut ? Object.assign(vide(), JSON.parse(brut)) : vide(); }
@@ -990,20 +990,42 @@
   const messageSemaine = nb => nb >= SEUIL_CARTE
     ? '🃏 Bravo ! La carte de cette semaine est gagnée. Chaque jour de plus fait briller votre fleur.'
     : `${nb} jour${nb > 1 ? 's' : ''} sur 7. Encore ${SEUIL_CARTE - nb} pour gagner la carte de la semaine. ${SEUIL_CARTE} jours sur 7 suffisent : un oubli ne casse rien.`;
-  function pucesSemaine(d, i, auj) {
+  /* Pétale du moment : la famille choisit celui qu'elle vit ; « Aujourd'hui » suit alors ses défis, dans l'ordre. */
+  const defisDe = p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id));
+  const petalesChoisissables = () => D.petales.filter(p => p.ouvert && (p.defis || []).length);
+  function petaleActif() {
+    const ouverts = petalesChoisissables(), a = charger().actif, choisi = a && ouverts.find(p => p.id === a.id);
+    if (choisi) return { p: choisi, debut: a.debut };
+    return ouverts.length === 1 ? { p: ouverts[0], debut: D.config.debutDefis } : null;
+  }
+  const dateJour = (debut, nj, k) => { const d = new Date(debut + 'T00:00:00'); d.setDate(d.getDate() + Math.floor(nj / 7) * 7 + k); return d; };
+  const nomJourDe = (debut, nj, k) => NOMS_JOURS[(dateJour(debut, nj, k).getDay() + 6) % 7];
+  function pucesSemaine(d, i, auj, debut, nj) {
     const F = charger().defisFaits || {};
-    return NOMS_JOURS.map((nom, k) => {
-      const f = !!F[cleJour(d, k)], futur = k > auj, cls = 'jpuce' + (f ? ' fait' : '') + (k === i ? ' courant' : '') + (futur ? ' futur' : '');
+    return NOMS_JOURS.map((_, k) => {
+      const nom = nomJourDe(debut, nj, k), f = !!F[cleJour(d, k)], futur = k > auj, cls = 'jpuce' + (f ? ' fait' : '') + (k === i ? ' courant' : '') + (futur ? ' futur' : '');
       const lib = `<i aria-hidden="true">${f ? '✨' : (futur ? '·' : '○')}</i><small>${nom.slice(0, 3)}.</small>`;
       return futur ? `<span class="${cls}" aria-label="${nom}, à venir">${lib}</span>` : `<a class="${cls}" href="#/jour/${k}" aria-label="${nom}${f ? ', fait' : ''}">${lib}</a>`;
     }).join('');
   }
+  const boutonsPetales = actifId => petalesChoisissables().map(p => `<button type="button" class="choix-p${p.id === actifId ? ' actif' : ''}" data-petale="${esc(p.id)}" style="background:${p.couleur}" aria-pressed="${p.id === actifId}"><img src="p-${esc(p.id)}.png" alt="" width="36" height="36"><span>${esc(p.titre)}</span></button>`).join('');
+  function vueChoixPetale() {
+    if (!petalesChoisissables().length) return vueIntrouvable();
+    return `<section class="vue">
+      <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>
+      <div class="carte"><h2 style="margin-top:0">Quel pétale vivez-vous en ce moment ?</h2>
+        <p>Choisissez-en un : le geste du jour suivra ce pétale, un défi par semaine. Vous pourrez en changer quand vous voulez.</p>
+        <div class="choix-grille">${boutonsPetales('')}</div></div></section>`;
+  }
   let courantJour = null;
   function vueSemaine(param, jr) {
-    const n = D.defis.length; if (!n) return vueIntrouvable();
-    const base = indexDefi(), idx = indexDemande(param);
-    const d = D.defis[idx], p = petale(d.petale), ens = p && p.ensemble, couleur = p?.couleur || 'var(--jaune)';
+    const A = petaleActif(); if (!A) return vueChoixPetale();
+    const { p, debut } = A, L = defisDe(p), n = L.length; if (!n) return vueIntrouvable();
+    const nj = Math.max(0, Math.round((jour(new Date()) - new Date(debut + 'T00:00:00')) / 864e5));
+    const base = Math.floor(nj / 7) % n, idx = (param === undefined || param === '') ? base : Math.min(Math.max(Number(param) || 0, 0), n - 1);
+    const d = L[idx], couleur = p.couleur, ens = p.ensemble;
     const nbCartes = D.defis.filter(x => nbJoursFaits(x) >= SEUIL_CARTE).length;
+    const choix = petalesChoisissables().length > 1 ? `<details class="choix-petale"><summary>Mon pétale du moment : <b>${esc(p.titre)}</b> · changer</summary><div class="choix-grille">${boutonsPetales(p.id)}</div></details>` : '';
     const lienCartes = `<a class="btn discret" href="#/cartes">🃏 Ma collection (${nbCartes})</a>`;
     const nav = `<div class="nav-defis">
         <a class="btn discret" href="#/semaine/${(idx - 1 + n) % n}">← Précédent</a>
@@ -1013,14 +1035,14 @@
     const bilan = ens ? `<a class="carte teinte" href="#/petale/${p.id}" style="display:block;text-decoration:none;background:${p.couleur}">
         <span class="etiquette">Bilan du pétale</span>
         <p style="margin:0">Le parent, puis chaque enfant. Touchez pour y aller.</p></a>` : '';
-    if (idx !== base) { // aperçu d'une autre semaine
+    if (idx !== base) { // aperçu d'une autre semaine du même pétale
       courantJour = null;
-      const liste = (d.jours || []).length ? `<p class="plus"><b>Les gestes de la semaine :</b></p><ul class="gestes-liste"><li><b>Lundi</b> : ${esc(d.titre)}</li>${d.jours.map((g, k) => `<li><b>${esc(NOMS_JOURS[k + 1][0].toUpperCase() + NOMS_JOURS[k + 1].slice(1))}</b> : ${esc(g.titre)}</li>`).join('')}</ul>` : '';
+      const liste = (d.jours || []).length ? `<p class="plus"><b>Les gestes de la semaine :</b></p><ul class="gestes-liste"><li><b>Jour 1</b> : ${esc(d.titre)}</li>${d.jours.map((g, k) => `<li><b>Jour ${k + 2}</b> : ${esc(g.titre)}</li>`).join('')}</ul>` : '';
       return `<section class="vue">
-      <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>
+      <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>${choix}
       <div class="grille2"><div>
       <div class="defi" style="background:${couleur}">
-        <span class="etiquette">Semaine ${idx + 1} sur ${n}${p ? ` · ${esc(p.titre)}` : ''}</span>
+        <span class="etiquette">Semaine ${idx + 1} sur ${n} · ${esc(p.titre)}</span>
         <h2>${esc(d.titre)}</h2>
         <p class="duree">⏱ ${esc(d.duree)}</p>
         <p style="margin:0">${esc(d.consigne)}</p>
@@ -1029,13 +1051,13 @@
       </div>
       </div><div>${nav}${bilan}${lienCartes}</div></div></section>`;
     }
-    const auj = jourSemaine(), i = (jr !== undefined && jr >= 0 && jr <= auj) ? jr : auj;
+    const auj = nj % 7, i = (jr !== undefined && jr >= 0 && jr <= auj) ? jr : auj;
     const g = geste(d, i), F = charger().defisFaits || {}, fait = !!F[cleJour(d, i)], nb = nbJoursFaits(d);
-    courantJour = { d, i, auj };
-    const nom = NOMS_JOURS[i][0].toUpperCase() + NOMS_JOURS[i].slice(1);
+    courantJour = { d, i, auj, debut, nj };
+    const nom = nomJourDe(debut, nj, i), nomM = nom[0].toUpperCase() + nom.slice(1);
     const etiquette = i === 0 ? 'Le défi de la semaine' : (i === auj ? 'Le geste du jour' : 'À rattraper');
     const blocDefi = `<div class="defi" style="background:${couleur}">
-        <span class="etiquette">${etiquette} · ${nom}${p ? ` · ${esc(p.titre)}` : ''}</span>
+        <span class="etiquette">${etiquette} · ${nomM} · ${esc(p.titre)}</span>
         <h2>${esc(g.titre)}</h2>
         <p class="duree">⏱ ${esc(g.duree)}</p>
         <p style="margin:0">${esc(g.consigne)}</p>
@@ -1045,13 +1067,13 @@
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> Nous l'avons vécu en famille</label>
       </div>`;
     return `<section class="vue">
-      <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>
+      <h1><span class="surligne" style="--hl:var(--vert)">Aujourd'hui</span></h1>${choix}
       <div class="grille2"><div>
       ${blocDefi}
       </div><div>
       <div class="carte teinte semaine-bande" style="background:${couleur}">
         <span class="etiquette">Ma semaine</span>
-        <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj)}</div>
+        <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg" style="margin:8px 0 0">${messageSemaine(nb)}</p>
       </div>
       ${lienCartes}
@@ -1061,15 +1083,21 @@
       </div></div>
     </section>`;
   }
-  function lierSemaine(param, jr) {
+  function lierSemaine() {
+    $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
+      const S = charger(), id = b.dataset.petale;
+      if (!(S.actif && S.actif.id === id)) { S.actif = { id, debut: iso(jour(new Date())) }; sauver(); }
+      rendre();
+    }));
     const c = $app.querySelector('#fait'); if (!c || !courantJour) return;
-    const { d, i, auj } = courantJour;
+    const { d, i, auj, debut, nj } = courantJour;
     c.addEventListener('change', () => {
       const S = charger(), cle = cleJour(d, i); if (c.checked) S.defisFaits[cle] = iso(new Date()); else delete S.defisFaits[cle]; sauver();
-      const bande = $app.querySelector('.jpuces'); if (bande) bande.innerHTML = pucesSemaine(d, i, auj);
+      const bande = $app.querySelector('.jpuces'); if (bande) bande.innerHTML = pucesSemaine(d, i, auj, debut, nj);
       const m = $app.querySelector('.jmsg'); if (m) m.textContent = messageSemaine(nbJoursFaits(d));
     });
   }
+
   /* ----- Cartes étincelles : personnages (un par pétale) et stickers à imprimer ----- */
   const ENCRE = '#5b5460';
   const visageCarte = (cx, cy, s = 1) => `<g aria-hidden="true"><circle cx="${cx - 9 * s}" cy="${cy}" r="${3.4 * s}" fill="#3a3340"/><circle cx="${cx + 9 * s}" cy="${cy}" r="${3.4 * s}" fill="#3a3340"/><path d="M${cx - 7 * s} ${cy + 7 * s}Q${cx} ${cy + 15 * s} ${cx + 7 * s} ${cy + 7 * s}" fill="none" stroke="#3a3340" stroke-width="${2.4 * s}" stroke-linecap="round"/><ellipse cx="${cx - 16 * s}" cy="${cy + 6 * s}" rx="${4.5 * s}" ry="${3 * s}" fill="#f5abaf" opacity=".75"/><ellipse cx="${cx + 16 * s}" cy="${cy + 6 * s}" rx="${4.5 * s}" ry="${3 * s}" fill="#f5abaf" opacity=".75"/></g>`;
@@ -1262,7 +1290,7 @@
       try {
         const d = JSON.parse(await f.text());
         if (!d || typeof d !== 'object' || typeof d.bilans !== 'object') throw new Error('format');
-        memoire = Object.assign(vide(), { bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] } }); sauver();
+        memoire = Object.assign(vide(), { actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] } }); sauver();
         msg('Vos données ont été récupérées.');
       } catch { msg('Ce fichier n\'est pas une copie valide d\'Étincelle.'); }
     });
@@ -1724,8 +1752,8 @@
     let html, tab, titre = 'Étincelle · BRILLE', apres = () => { };
     if (!r) { html = vueAccueil(); tab = 'fleur'; apres = lierAccueil; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
-    else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = () => lierSemaine(param); titre = 'Aujourd\'hui · Étincelle'; }
-    else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = () => lierSemaine(''); titre = 'Aujourd\'hui · Étincelle'; }
+    else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
+    else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
     else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; apres = lierCartes; titre = 'Ma collection · Étincelle'; }
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }

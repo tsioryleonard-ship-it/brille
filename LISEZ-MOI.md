@@ -325,3 +325,10 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - 7 personnages originaux, un par pétale (Nuagette, Pousse, Câlinou, Stoppi, Zenou, Étoilou, Rangi), dessinés en SVG aux couleurs de chaque pétale.
 - Page « Ma collection » : bouton « Imprimer mes cartes ». Chaque carte gagnée (5 jours sur 7) devient un sticker de 58 x 68 mm, 9 par feuille A4, à découper et à coller sur la fleur d'aventure, un cahier ou le frigo. Bordure dorée si les 7 jours ont été vécus. Mention © BRILLE sur chaque carte et sur la feuille.
 - Fichiers à publier : `app.js`, `style.css`, `sw.js` (v106) en plus de ceux de la version 105.
+
+## Version 107 : « Aujourd'hui » suit le pétale choisi par la famille
+
+- Si la famille a plusieurs pétales ouverts, « Aujourd'hui » demande d'abord « Quel pétale vivez-vous en ce moment ? ». Le geste du jour suit ensuite ce pétale, un défi par semaine, dans l'ordre (5 défis par pétale). Un bandeau « Mon pétale du moment · changer » permet d'en choisir un autre.
+- La semaine démarre le jour où la famille choisit son pétale : le jour 1 est le défi, les 6 jours suivants sont les petits gestes. Les puces affichent les vrais jours de la semaine.
+- Une famille qui n'a qu'un seul pétale ouvert n'a rien à choisir.
+- Fichiers à publier : `app.js`, `style.css`, `sw.js` (v107).
