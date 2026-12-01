@@ -95,7 +95,7 @@
   const joursRestants = fin => Math.max(0, Math.round((new Date(fin + 'T00:00:00') - jour(new Date())) / 86400000) + 1);
   const titreEnfant = id => { const v = (D.vitrine || []).find(x => x.id === id); return v ? (v.miroir || v.titre) : id; };
   /* Âge des enfants : t = moins de 3 ans (découverte), p = 3 à 5 ans, e = 6 à 12 ans (contenu de base), a = 13 à 18 ans. Choisi par la famille, gardé sur l'appareil. */
-  const AGES = [['t', 'Moins de 3 ans'], ['p', '3 à 5 ans'], ['e', '6 à 12 ans'], ['a', '13 à 18 ans']];
+  const AGES = [['t', 'Les Lucioles · moins de 3 ans'], ['p', 'Les Lanternes · 3 à 5 ans'], ['e', 'Les Éclaireurs · 6 à 12 ans'], ['a', 'Les Phares · 13 à 18 ans']];
   const ageValide = a => a === 't' || a === 'p' || a === 'e' || a === 'a';
   const agesDistincts = () => { try { const f = charger().famille || {}; return [...new Set((f.enfants || []).map((_, i) => f.ages && f.ages[i]).filter(ageValide))]; } catch { return []; } };
   /* Âge pour les textes principaux : l'âge des enfants s'il est unique ; si les âges sont mélangés, le contenu de base (6-12 ans), complété par « À chacun sa façon » et le message « famille » de la carte. */

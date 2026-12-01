@@ -331,4 +331,9 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - Si la famille a plusieurs pétales ouverts, « Aujourd'hui » demande d'abord « Quel pétale vivez-vous en ce moment ? ». Le geste du jour suit ensuite ce pétale, un défi par semaine, dans l'ordre (5 défis par pétale). Un bandeau « Mon pétale du moment · changer » permet d'en choisir un autre.
 - La semaine démarre le jour où la famille choisit son pétale : le jour 1 est le défi, les 6 jours suivants sont les petits gestes. Les puces affichent les vrais jours de la semaine.
 - Une famille qui n'a qu'un seul pétale ouvert n'a rien à choisir.
-- Fichiers à publier : `app.js`, `style.css`, `sw.js` (v107).
+- Fichiers à publier : `app.js`, `style.css`, `sw.js` (v109). Tuiles de choix verticales (icône au-dessus, texte centré) ; sur téléphone, 2 par ligne et la dernière sur toute la largeur ; sur ordinateur, centrées.
+
+## Version 110 : un petit nom pour chaque tranche d'âge
+
+- Les Lucioles (moins de 3 ans), les Lanternes (3 à 5 ans), les Éclaireurs (6 à 12 ans), les Phares (13 à 18 ans). Les noms apparaissent dans « Notre famille » (choix de l'âge de chaque enfant) et dans « À chacun sa façon ».
+- Fichiers à publier : `app.js` et `sw.js` (v110).
