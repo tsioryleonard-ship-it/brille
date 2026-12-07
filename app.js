@@ -1044,9 +1044,9 @@
         ${idx !== base ? '<a class="btn discret" href="#/semaine">Aujourd\'hui</a>' : ''}
         <a class="btn discret" href="#/semaine/${(idx + 1) % n}">Suivant →</a>
       </div>`;
-    const bilan = ens ? `<a class="carte teinte" href="#/petale/${p.id}" style="display:block;text-decoration:none;background:${p.couleur}">
+    const bilan = ens ? `<a class="carte teinte" href="#/petale/${p.id}/bilan" style="display:block;text-decoration:none;background:${p.couleur}">
         <span class="etiquette">Bilan du pétale</span>
-        <p style="margin:0">Le parent, puis chaque enfant. Touchez pour y aller.</p></a>` : '';
+        <p style="margin:0">Le parent, puis chaque enfant. Touchez pour ouvrir directement le bilan.</p></a>` : '';
     if (idx !== base) { // aperçu d'une autre semaine du même pétale
       courantJour = null;
       const liste = (d.jours || []).length ? `<p class="plus"><b>Les gestes de la semaine :</b></p><ul class="gestes-liste"><li><b>Jour 1</b> : ${esc(d.titre)}</li>${d.jours.map((g, k) => `<li><b>Jour ${k + 2}</b> : ${esc(g.titre)}</li>`).join('')}</ul>` : '';
@@ -1803,7 +1803,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
   let premiere = true;
   function rendre() {
     if (!D.petales.length) { ecranCode(); return; }
-    const [r, param] = location.hash.replace(/^#\/?/, '').split('/');
+    const [r, param, sec] = location.hash.replace(/^#\/?/, '').split('/');
     let html, tab, titre = 'Étincelle · BRILLE', apres = () => { };
     if (!r) { html = vueAccueil(); tab = 'fleur'; apres = lierAccueil; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
@@ -1819,7 +1819,9 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     document.title = titre;
     document.querySelectorAll('.tabbar a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     apres();
-    if (!premiere) { window.scrollTo(0, 0); $app.focus({ preventScroll: true }); }
+    const cibleBilan = r === 'petale' && sec === 'bilan' ? $app.querySelector('#bilan') : null;
+    if (cibleBilan) { cibleBilan.open = true; sectionsOuvertes.add(param + ':bilan'); cibleBilan.scrollIntoView({ block: 'start' }); }
+    else if (!premiere) { window.scrollTo(0, 0); $app.focus({ preventScroll: true }); }
     premiere = false;
   }
   window.addEventListener('hashchange', rendre);
