@@ -745,7 +745,7 @@
   const carteMsg = id => { const m = CARTE_MSG[id] || {}; const a = agesDistincts().length > 1 ? 'f' : ageFamille(); return { phrase: m.phrase || '', texte: m[a] || m.e || '' }; };
 
   /* « À chacun sa façon » : une ligne par tranche d'âge pour la mission de la semaine (champ facultatif `facons` des parcours) */
-  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k)}<b>${esc(t)}</b>${n.length ? ' (' + esc(jointNoms(n)) + ')' : ''} : ${esc(f[k])}</li>`; }).join('')}</ul></details>`; };
+  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k, 26).replace('alt=""', 'alt="' + esc(t) + '" title="' + esc(t) + '"')}${n.length ? '<b>' + esc(jointNoms(n)) + '</b> : ' : ''}${esc(f[k])}</li>`; }).join('')}</ul></details>`; };
 
   /* ---------- Impression : carte souvenir et fleur à collectionner (A4) ---------- */
   const NS = 'http://www.w3.org/2000/svg';
