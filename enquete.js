@@ -12,11 +12,12 @@
   const dateLongue = s => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
   const QUESTIONS = [
-    { id: 'ouvrir', q: 'Avez-vous réussi à ouvrir l\'application avec votre code ?', choix: ['Oui, facilement', 'Oui, avec un petit souci', 'Non, je n\'ai pas réussi'] },
-    { id: 'activite', q: 'Avez-vous fait l\'activité de la semaine en famille ?', choix: ['Oui', 'En partie', 'Pas encore'] },
-    { id: 'temps', q: 'Le temps demandé vous a semblé…', choix: ['Trop court', 'Juste bien', 'Trop long'] },
-    { id: 'suite', q: 'Avez-vous envie de continuer avec la suite ?', choix: ['Oui', 'Peut-être', 'Non'] },
-    { id: 'prix', q: iso(new Date()) <= '2026-12-18' ? 'Pour un pétale à 12 € (prix de lancement), vous trouveriez ça…' : 'Pour un pétale à 18 €, vous trouveriez ça…', choix: ['Trop cher', 'Correct', 'Pas cher'] }
+    { id: 'acces', q: 'Comment avez-vous accédé à Étincelle ?', choix: ['Essai gratuit de 7 jours', 'Code d\'une structure partenaire (1 mois)', 'Code d\'atelier (3 mois)', 'J\'ai pris la fleur complète (1 an)'] },
+    { id: 'ouvrir', q: 'Avez-vous réussi à ouvrir l\'application (avec votre code ou pour votre essai gratuit) ?', choix: ['Oui, facilement', 'Oui, avec un petit souci', 'Non, je n\'ai pas réussi'] },
+    { id: 'activite', q: 'Avez-vous déjà fait une activité avec votre enfant ou vos enfants ?', choix: ['Oui', 'En partie', 'Pas encore'] },
+    { id: 'temps', q: 'Le temps demandé par les activités vous a semblé…', choix: ['Trop court', 'Juste bien', 'Trop long'] },
+    { id: 'suite', q: 'À la fin de votre accès (essai, 1 mois ou 3 mois), avez-vous envie de continuer avec la fleur complète ?', choix: ['Oui', 'Peut-être', 'Non'] },
+    { id: 'prix', q: iso(new Date()) <= '2026-12-25' ? 'Pour la fleur complète (les 7 pétales, pendant 1 an) à 50 € en prix de lancement, vous trouveriez ça…' : 'Pour la fleur complète (les 7 pétales, pendant 1 an) à 70 €, vous trouveriez ça…', choix: ['Trop cher', 'Correct', 'Pas cher'] }
   ];
 
   let cfg = null;
@@ -57,7 +58,7 @@
   const html = () => `
     <span class="etiquette">💬 Votre avis compte</span>
     <h2>Aidez-moi à améliorer Étincelle</h2>
-    <p class="petit" style="margin:0 0 6px">5 petites questions, environ 1 minute. Réponses anonymes : je ne demande ni nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
+    <p class="petit" style="margin:0 0 6px">6 petites questions, environ 1 minute. Réponses anonymes : je ne demande ni nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
     <button type="button" class="btn plein" data-enq="ouvrir">Je réponds</button>
     <form data-enq="form" hidden novalidate>
       ${QUESTIONS.map(x => `<fieldset><legend>${esc(x.q)}</legend>${x.choix.map(c => `<label class="opt"><input type="radio" name="${x.id}" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</fieldset>`).join('')}

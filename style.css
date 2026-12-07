@@ -634,11 +634,12 @@ body.verrouille .brand-nom { display: none; }
 .stk-pied{position:absolute;left:0;right:0;bottom:7mm;margin:0}
 
 /* Choix du pétale du moment : tuiles verticales, lisibles sur téléphone comme sur ordinateur */
-.choix-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px;width:100%;max-width:100%;min-width:0}
-.choix-p{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;width:100%;box-sizing:border-box;border:3px solid transparent;border-radius:18px;padding:12px 8px;font:inherit;color:#2E2A2A;text-align:center;white-space:normal;cursor:pointer}
+.choix-grille{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px;width:100%;max-width:100%;min-width:0}
+.choix-p{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;flex:0 1 150px;box-sizing:border-box;border:3px solid transparent;border-radius:18px;padding:12px 8px;font:inherit;color:#2E2A2A;text-align:center;white-space:normal;cursor:pointer}
 .choix-p img{width:44px;height:44px;object-fit:contain;flex:none}
 .choix-p span{display:block;max-width:100%;font-size:.92rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere;text-align:center}
 .choix-p.actif{border-color:#2E2A2A}
 .choix-intro{text-align:left!important;hyphens:none!important}
 .choix-petale{background:#fff;border-radius:16px;padding:8px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:100%;box-sizing:border-box}
 .choix-petale summary{cursor:pointer;line-height:1.4}
+@media(max-width:560px){.choix-p{flex:0 0 calc(50% - 5px)}.choix-p:last-child:nth-child(odd){flex-basis:100%}}

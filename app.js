@@ -96,6 +96,11 @@
   const titreEnfant = id => { const v = (D.vitrine || []).find(x => x.id === id); return v ? (v.miroir || v.titre) : id; };
   /* Âge des enfants : t = moins de 3 ans (découverte), p = 3 à 5 ans, e = 6 à 12 ans (contenu de base), a = 13 à 18 ans. Choisi par la famille, gardé sur l'appareil. */
   const AGES = [['t', 'Les Lucioles · moins de 3 ans'], ['p', 'Les Lanternes · 3 à 5 ans'], ['e', 'Les Éclaireurs · 6 à 12 ans'], ['a', 'Les Phares · 13 à 18 ans']];
+  const ICO_AGE = { t: 'lucioles', p: 'lanternes', e: 'eclaireurs', a: 'phares' };   // icônes des tranches d'âge (fichiers age-*.svg)
+  const BANDC = { t: '#f8f4b8', p: '#fdd5a5', e: '#a8dbeb', a: '#b8aed7' };
+  const AGE_COURT = { t: '–3 ans', p: '3 à 5 ans', e: '6 à 12 ans', a: '13 à 18 ans' };
+  const pickerAge = sel => `<div class="age-pick" role="group" aria-label="Tranche d'âge">${AGES.map(([k, t]) => `<button type="button" class="ap" data-k="${k}" style="--c:${BANDC[k]}" aria-pressed="${sel === k}" aria-label="${t}"><img src="age-${ICO_AGE[k]}.svg" alt="" width="38" height="38"><b>${t.split(' · ')[0].replace('Les ', '')}</b><small>${AGE_COURT[k]}</small></button>`).join('')}</div>`;
+  const icoAge = (k, n = 22) => ICO_AGE[k] ? `<img src="age-${ICO_AGE[k]}.svg" alt="" width="${n}" height="${n}" style="vertical-align:middle;margin-right:6px">` : '';
   const ageValide = a => a === 't' || a === 'p' || a === 'e' || a === 'a';
   const agesDistincts = () => { try { const f = charger().famille || {}; return [...new Set((f.enfants || []).map((_, i) => f.ages && f.ages[i]).filter(ageValide))]; } catch { return []; } };
   /* Âge pour les textes principaux : l'âge des enfants s'il est unique ; si les âges sont mélangés, le contenu de base (6-12 ans), complété par « À chacun sa façon » et le message « famille » de la carte. */
@@ -344,7 +349,7 @@
   function carteFamille() {
     const f = famille(), vide = !f.parents.trim() && !f.enfants.length;
     const optAge = sel => AGES.map(([k, t]) => `<option value="${k}"${sel === k ? ' selected' : ''}>${t}</option>`).join('');
-    const puces = f.enfants.map((e, i) => `<li><span>${esc(e)}</span><select class="age-enf" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille())}</select><button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button></li>`).join('');
+    const puces = f.enfants.map((e, i) => { const cur = ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille(); return `<li><span class="nom-enf">${esc(e)}</span><button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button>${pickerAge(cur)}<select class="age-enf sr" tabindex="-1" aria-hidden="true" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(cur)}</select></li>`; }).join('');
     return `<details class="carte famille" id="carte-famille"${vide || familleOuverte ? ' open' : ''}>
       <summary>👨‍👩‍👧‍👦 ${esc(nomDeFamille() || 'Notre famille')}</summary>
       <p class="petit">L'aventure se vit ensemble. Indiquez le nom de famille et les prénoms de tous les enfants : ils seront sur vos cartes souvenirs, pour que personne ne soit oublié. Ces informations restent sur cet appareil.</p>
@@ -353,7 +358,7 @@
       <label for="fam-enfant" class="aide">Les enfants de la famille (moins de 18 ans) : jusqu'à ${MAX_ENFANTS}</label>
       <ul class="puces-enfants" aria-label="Enfants de la famille">${puces}</ul>
       <p class="petit" id="fam-age-aide">Indiquez l'âge de chaque enfant : chacun trouve sa place dans les missions (« À chacun sa façon »), et les textes s'adaptent à vos âges.</p>
-      <div class="fam-ajout"><input type="text" id="fam-enfant" maxlength="24" placeholder="Prénom d'un enfant" autocomplete="off"><select id="fam-enfant-age" aria-label="Âge de l'enfant">${optAge('e')}</select><button type="button" class="btn plein" id="fam-ajouter">Ajouter</button></div>
+      <div class="fam-ajout"><input type="text" id="fam-enfant" maxlength="24" placeholder="Prénom d'un enfant" autocomplete="off">${pickerAge('e')}<select id="fam-enfant-age" class="sr" tabindex="-1" aria-hidden="true" aria-label="Âge de l'enfant">${optAge('e')}</select><button type="button" class="btn plein" id="fam-ajouter">Ajouter</button></div>
       <p class="ok" id="fam-ok" role="status"></p>
     </details>`;
   }
@@ -378,6 +383,11 @@
     zone.querySelectorAll('.age-enf').forEach(sel => sel.addEventListener('change', e => {
       alignerAges(); famille().ages[Number(sel.dataset.i)] = ageValide(e.target.value) ? e.target.value : 'e'; sauver();
       composer(D.petales.filter(p => p.ouvert).map(p => p.id)); familleOuverte = true; rendre();
+    }));
+    zone.querySelectorAll('.age-pick .ap').forEach(b => b.addEventListener('click', () => {
+      const sel = b.closest('li, .fam-ajout').querySelector('select'); if (!sel) return;
+      b.parentNode.querySelectorAll('.ap').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      sel.value = b.dataset.k; sel.dispatchEvent(new Event('change', { bubbles: true }));
     }));
     zone.querySelector('#fam-ajouter').addEventListener('click', ajouter);
     zone.querySelector('#fam-enfant').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ajouter(); } });
@@ -735,7 +745,7 @@
   const carteMsg = id => { const m = CARTE_MSG[id] || {}; const a = agesDistincts().length > 1 ? 'f' : ageFamille(); return { phrase: m.phrase || '', texte: m[a] || m.e || '' }; };
 
   /* « À chacun sa façon » : une ligne par tranche d'âge pour la mission de la semaine (champ facultatif `facons` des parcours) */
-  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li><b>${esc(t)}</b>${n.length ? ' (' + esc(jointNoms(n)) + ')' : ''} : ${esc(f[k])}</li>`; }).join('')}</ul></details>`; };
+  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k)}<b>${esc(t)}</b>${n.length ? ' (' + esc(jointNoms(n)) + ')' : ''} : ${esc(f[k])}</li>`; }).join('')}</ul></details>`; };
 
   /* ---------- Impression : carte souvenir et fleur à collectionner (A4) ---------- */
   const NS = 'http://www.w3.org/2000/svg';
@@ -1196,6 +1206,7 @@
       <h1><span class="surligne" style="--hl:var(--vert)">Plus</span></h1>
       <div class="grille-cartes">
       ${D.admin ? vueIngenieure() : ''}
+      ${!D.admin && D.details && D.details.constellation ? '<div class="carte" style="background:#1f2a4d;color:#fff"><span class="etiquette">✨ Test en avant-première</span><h2 style="color:#fff">Constellation Étincelle</h2><p>Une aventure à vivre avec des foyers amis, saison après saison.</p><a class="btn plein" href="#/constellation">Ouvrir la Constellation</a></div>' : ''}
       ${D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon essai gratuit</span><p style="margin:0">Votre essai dure jusqu'au <b>${dateLongue(D.fin)}</b> (${joursRestants(D.fin) <= 1 ? 'dernier jour' : joursRestants(D.fin) + ' jours restants'}). Ce que vous notez reste sur votre appareil. Il vous a plu ? ${achatActif() ? 'Retrouvez les accès ci-dessous.' : `Écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a> pour continuer.`}</p></div>` : ''}
       ${!D.admin && !D.essai && D.petales.some(x => x.ouvert) ? `<div class="carte transmettre"><span class="etiquette">🔥 Brilleurs·euses pionnier·ères</span><h2>À vous de transmettre</h2><p style="margin:0 0 10px">Vous avez vécu l'atelier : à votre tour, partagez ce que vous avez appris et reçu avec votre famille et vos proches. Votre accès reste personnel et limité aux pétales que vous avez vécus. Ceux que vous inspirez pourront, eux, ${essaiDispo() ? 'tester gratuitement une semaine' : 'découvrir BRILLE'}.</p><button type="button" class="btn plein" data-partager="">💌 Partager ce que j'ai vécu</button></div>` : ''}
       ${!D.admin && !D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
@@ -1262,11 +1273,26 @@
     return `<div class="carte teinte" style="background:var(--vert)" id="carte-ing">
       <span class="etiquette">Espace conceptrice</span>
       <a class="btn plein" href="#/gestion" style="margin-top:12px">Gérer les familles et les codes</a>
+      ${D.details && D.details.constellation ? '<a class="btn plein" href="#/constellation" style="margin-top:10px;background:#1f2a4d;color:#fff">✨ Constellation Étincelle (version cachée)</a>' : ''}
       <details class="carte" data-b="apercu" ${dossiersOuverts.has('apercu') ? 'open' : ''} style="background:transparent;box-shadow:none;padding:0;margin:14px 0 0"><summary>Aperçu « comme une famille »</summary>
         <p>Vous voyez tous les pétales. Cochez ceux qu'une famille a vécus en atelier pour voir exactement son application :</p>
         <div class="apercu">${D.vitrine.map(v => `<label class="coche"><input type="checkbox" data-id="${v.id}" ${sel.includes(v.id) ? 'checked' : ''}> ${esc(v.titre)}</label>`).join('')}</div>
       </details>
     </div>`;
+  }
+  function vueConstellation() {
+    if (!(D.details && D.details.constellation && D.details.constellation.html)) return vueIntrouvable();
+    return `<section class="vue" style="max-width:none"><a class="retour" href="#/plus">← Plus</a><iframe id="cadre-const" title="Constellation Étincelle" allow="web-share" style="width:100%;border:0;display:block;min-height:700px;background:#fff"></iframe></section>`;
+  }
+  function lierConstellation() {
+    const fr = $app.querySelector('#cadre-const'); if (!fr || !D.details.constellation) return;
+    const base = new URL('./', location.href).href;
+    const ctx = JSON.stringify({ admin: !!D.admin, persist: true }).replace(/</g, '\\u003c');
+    fr.srcdoc = D.details.constellation.html.replace('/*BASE*/', base).replace('/*CTX*/', ctx);
+    fr.addEventListener('load', () => {
+      const ajuster = () => { try { fr.style.height = fr.contentDocument.documentElement.scrollHeight + 'px'; } catch { } };
+      ajuster(); const iv = setInterval(() => { if (!document.body.contains(fr)) { clearInterval(iv); return; } ajuster(); }, 700);
+    });
   }
   function lierPlus() {
     const ci = $app.querySelector('#carte-ing');
@@ -1332,7 +1358,7 @@
   function vueGestion() {
     if (!D.admin) return vueIntrouvable();
     const carnet = lireCarnet();
-    const cases = (cls, sel, extra = '') => D.vitrine.map(v => `<label class="chip"><input type="checkbox" class="${cls}" ${extra} data-id="${v.id}" ${sel && sel.includes(v.id) ? 'checked' : ''}> ${esc(v.titre)}</label>`).join('');
+    const cases = (cls, sel, extra = '') => D.vitrine.map(v => `<label class="chip"><input type="checkbox" class="${cls}" ${extra} data-id="${v.id}" ${sel && sel.includes(v.id) ? 'checked' : ''}> ${esc(v.titre)}</label>`).join('') + (D.details && D.details.constellation ? `<label class="chip" style="background:#1f2a4d;color:#fff"><input type="checkbox" class="${cls}" ${extra} data-id="constellation" ${sel && sel.includes('constellation') ? 'checked' : ''}> ✨ Constellation (test)</label>` : '');
     if (!carnet) return `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Gérer les familles</span></h1>
       <div class="carte"><h2>Importer mon carnet</h2>
@@ -1413,6 +1439,9 @@
         <button type="button" class="btn plein" id="creer">Créer le code</button></details>
         <p class="erreur" id="st" role="status" style="margin:6px 0 0;min-height:0"></p></div>
       </div><div style="display:flex;flex-direction:column;gap:14px">
+      ${plie('constellation', 'Ajouter la Constellation (version cachée)')}
+        <p class="petit">Choisissez le fichier <b>constellation-PRIVE.json</b> (sur votre ordinateur, jamais sur GitHub). La Constellation est chiffrée avec les autres contenus : seuls votre code et les codes de test où vous cochez « ✨ Constellation » la voient. Vos codes ne changent pas.</p>
+        <input type="file" id="f-constellation" accept=".json"><p class="erreur" id="st-constellation" role="status"></p></details>
       ${plie('parcours', 'Ajouter les parcours d\'un mois')}
         <p class="petit">Choisissez le fichier <b>parcours-mensuels-PRIVE.json</b> (sur votre ordinateur, jamais sur GitHub). Les parcours sont ajoutés aux pétales, puis chiffrés avec les autres contenus. Vos codes ne changent pas.</p>
         <input type="file" id="f-parcours" accept=".json"><p class="erreur" id="st-parcours" role="status"></p></details>
@@ -1536,6 +1565,20 @@
       telecharger('acces.json', r.acces); setTimeout(() => telecharger('contenu.enc.json', r.contenuEnc), 500);
       carnet.familles.forEach(f => { if (f.actif && f.petales && f.petales.length) f.publie = true; }); ecrireCarnet(carnet);
       st('Deux fichiers téléchargés : déposez acces.json et contenu.enc.json sur GitHub (Add file, Upload files, Commit changes).');
+    });
+    const fc = $app.querySelector('#f-constellation');
+    if (fc) fc.addEventListener('change', async e => {
+      const f = e.target.files[0], m = $app.querySelector('#st-constellation'); if (!f) return;
+      try {
+        const d = JSON.parse(await f.text());
+        if (!d.constellation || typeof d.constellation.html !== 'string' || d.constellation.html.length < 1000) throw new Error('vide');
+        D.details.constellation = d.constellation;
+        if (!carnet.cles.constellation) Acces.renouvelerCles(carnet, ['constellation']);
+        carnet.familles.forEach(x => { if (x.admin && x.actif && !x.petales.includes('constellation')) x.petales.push('constellation'); });
+        ecrireCarnet(carnet);
+        m.style.color = ''; m.textContent = 'Constellation ajoutée. Cliquez maintenant sur « Préparer les fichiers à publier ».';
+        const lien = $app.querySelector('#lien-constellation'); if (lien) lien.hidden = false;
+      } catch { m.style.color = '#a33'; m.textContent = 'Ce fichier n\'est pas valide.'; }
     });
     const fp = $app.querySelector('#f-parcours');
     if (fp) fp.addEventListener('change', async e => {
@@ -1737,7 +1780,19 @@
 .essai-q{text-align:center;font-size:1.35rem;line-height:1.3;margin:8px 0 14px}.essai-choix{display:grid;gap:10px;margin-bottom:10px}.essai-c{text-align:center;justify-content:center;white-space:normal;height:auto;padding:12px 16px}
 .essai-p{display:grid;grid-template-columns:48px 1fr;gap:6px 12px;align-items:center;background:var(--c,#f8f4b8);border-radius:18px;padding:12px;margin:8px 0}.essai-p img{width:48px;height:48px;object-fit:contain}.essai-p .btn{grid-column:1/-1}
 .essai-autres{margin:10px 0}.reprise{background:#fdd5a5;color:#2b2b2b;border-radius:16px;padding:12px 14px;margin:10px 0}
-.transmettre-idees{margin:6px 0 12px;padding-left:20px}.transmettre-idees li{margin:4px 0}`;
+.transmettre-idees{margin:6px 0 12px;padding-left:20px}.transmettre-idees li{margin:4px 0}
+ul.puces-enfants{list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}
+ul.puces-enfants li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 8px;padding:12px 14px;border-radius:22px;background:#f3eef9}
+ul.puces-enfants .nom-enf{font-weight:700;font-size:1.05rem;min-width:0;overflow-wrap:anywhere}
+ul.puces-enfants .age-pick{grid-column:1/-1}
+.age-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.age-pick .ap{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border:0;border-radius:16px;background:color-mix(in srgb,var(--c) 30%,#fff);opacity:.72;font:inherit;color:#2a2a2a;cursor:pointer;min-width:0;transition:opacity .2s,box-shadow .2s}
+.age-pick .ap img{width:38px;height:38px;display:block}
+.age-pick .ap b{font-size:.74rem;line-height:1.15;font-weight:700}
+.age-pick .ap small{font-size:.66rem;line-height:1.1;color:#5a5a5a;font-weight:600}
+.age-pick .ap[aria-pressed="true"]{opacity:1;background:#fff;box-shadow:0 0 0 2px var(--c),0 4px 14px -2px var(--c)}
+.fam-ajout{display:grid!important;gap:10px}.fam-ajout .btn{justify-self:start}
+.sr{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}`;
     document.head.appendChild(st);
   })();
 
@@ -1754,6 +1809,7 @@
     else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; apres = lierCartes; titre = 'Ma collection · Étincelle'; }
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
+    else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
     else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;

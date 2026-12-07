@@ -341,3 +341,8 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 ## 7 décembre 2026 · Une seule formule à la vente
 - La vente ne propose plus que « La fleur complète, 12 mois » (50 € puis 70 € ; solidaire 25 € puis 35 €). « Un pétale » et « Accès longue durée (5 ans) » sont retirés de config.json, des CGV (articles 4 et 7) et de la plaquette. Les anciens codes déjà vendus continuent de fonctionner. Pensez à archiver les liens de paiement Stripe correspondants.
 - L'outil de création de codes ne propose plus que « Fleur entière 12 mois ». Anciens fichiers sauvegardés dans AVANT/_avant-une-seule-formule.
+
+## 7 décembre 2026 · Constellation et icônes d'âge remises, questionnaire mis à jour
+- `app.js` = version avec la Constellation (accès conceptrice) et les icônes Lucioles / Lanternes / Éclaireurs / Phares, plus la formule unique (fleur entière 12 mois). Nouveaux fichiers à déposer : `age-*.svg`, `const-*.png`, `fleur-*.png`, `sw.js` (v114).
+- Pour tester la Constellation avec ta famille : ouvre l'app avec ton accès de gestion, « Plus », « Gérer les familles », « Ajouter la Constellation (version cachée) », choisis `etincelle-PRIVE-ne-jamais-publier/constellation-PRIVE.json`, puis « Préparer les fichiers à publier » et dépose les fichiers sur GitHub. Ton code la voit ensuite dans « Plus ». Elle n'est visible que des codes où tu cases « ✨ Constellation ».
+- Questionnaire (`enquete.js`) : nouvelle question « Comment avez-vous accédé à Étincelle ? » (essai 7 jours, code partenaire 1 mois, code d'atelier 3 mois, fleur complète 1 an) ; la question de prix porte sur la fleur complète (50 € en lancement jusqu'au 25 déc. 2026, puis 70 €). Anciens fichiers dans AVANT/_avant-une-seule-formule.

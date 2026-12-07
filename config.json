@@ -26,7 +26,7 @@
     "codes": {},
     "questions": [
       {
-        "q": "Ces temps-ci, qu'est-ce qui pèse le plus dans le quotidien de votre famille ?",
+        "q": "Ces temps-ci, qu'est-ce qui pèse le plus dans le quotidien avec vos enfants ?",
         "poids": 2,
         "choix": [
           {
@@ -38,7 +38,7 @@
             "petale": "emotions"
           },
           {
-            "t": "Les apprentissages : l'école, les devoirs, la motivation, le stress",
+            "t": "Les apprentissages : crèche, école, devoirs, motivation, stress",
             "petale": "apprentissages"
           },
           {
@@ -46,7 +46,7 @@
             "petale": "liens"
           },
           {
-            "t": "Les règles, les limites, les négociations (écrans, sorties…)",
+            "t": "Les règles, les limites, les négociations (les « non », les écrans, les sorties…)",
             "petale": "droits"
           },
           {
@@ -67,7 +67,7 @@
             "petale": "organisation"
           },
           {
-            "t": "Les temps d'apprentissage (jeux, école, devoirs, révisions)",
+            "t": "Les temps d'apprentissage (jeux, crèche, école, devoirs, révisions)",
             "petale": "apprentissages"
           },
           {
@@ -75,16 +75,16 @@
             "petale": "liens"
           },
           {
-            "t": "Le soir : coucher, écrans, fin de journée",
+            "t": "Le soir : bain, coucher, écrans, fin de journée",
             "petale": "equilibre"
           }
         ]
       },
       {
-        "q": "Pour vos enfants, quel que soit leur âge, vous aimeriez surtout…",
+        "q": "Pour vos enfants, du tout-petit à l'adolescent, vous aimeriez surtout…",
         "choix": [
           {
-            "t": "Qu'ils disent ce qu'ils ressentent, sans tout garder pour eux",
+            "t": "Qu'ils expriment ce qu'ils ressentent, avec des mots, des dessins ou des gestes",
             "petale": "emotions"
           },
           {
