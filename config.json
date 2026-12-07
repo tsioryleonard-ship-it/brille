@@ -109,15 +109,6 @@
     "finLancement": "2026-12-25",
     "offres": [
       {
-        "id": "petale",
-        "nom": "Un pétale",
-        "detail": "Un pétale au choix, pendant 12 mois.",
-        "prix": "12 €",
-        "prixNormal": "18 €",
-        "lien": "https://buy.stripe.com/cNifZj3ITe8k5FdeNyaZi03",
-        "lienNormal": "https://buy.stripe.com/4gM9AV5R11ly7Nl34QaZi0c"
-      },
-      {
         "id": "fleur",
         "nom": "La fleur complète",
         "detail": "Les 7 pétales, pendant 12 mois.",
@@ -127,25 +118,6 @@
         "lienNormal": "https://buy.stripe.com/8x26oJ3ITggs2t1fRCaZi0b"
       },
       {
-        "id": "vie",
-        "nom": "Accès longue durée",
-        "detail": "La fleur complète, pendant 5 ans.",
-        "prix": "100 €",
-        "prixNormal": "140 €",
-        "lien": "https://buy.stripe.com/eVqdRb3IT8O06Jh5cYaZi02",
-        "lienNormal": "https://buy.stripe.com/7sY14pgvF4xK9Vt8paaZi0d"
-      },
-      {
-        "id": "petale-sol",
-        "nom": "Un pétale · tarif solidaire",
-        "detail": "Un pétale au choix, pendant 12 mois.",
-        "prix": "6 €",
-        "prixNormal": "9 €",
-        "lien": "https://buy.stripe.com/5kQaEZ4MXd4g5Fd34QaZi05",
-        "lienNormal": "https://buy.stripe.com/9B64gBbbl7JW2t15cYaZi0a",
-        "solidaire": true
-      },
-      {
         "id": "fleur-sol",
         "nom": "La fleur complète · tarif solidaire",
         "detail": "Les 7 pétales, pendant 12 mois.",
@@ -153,16 +125,6 @@
         "prixNormal": "35 €",
         "lien": "https://buy.stripe.com/00wbJ3cfp6FS3x59teaZi06",
         "lienNormal": "https://buy.stripe.com/cNi6oJ2EPe8k8Rp5cYaZi09",
-        "solidaire": true
-      },
-      {
-        "id": "vie-sol",
-        "nom": "Accès longue durée · tarif solidaire",
-        "detail": "La fleur complète, pendant 5 ans.",
-        "prix": "50 €",
-        "prixNormal": "70 €",
-        "lien": "https://buy.stripe.com/fZuaEZbblggsd7FdJuaZi07",
-        "lienNormal": "https://buy.stripe.com/aFa5kF5R1c0cc3B5cYaZi08",
         "solidaire": true
       }
     ],

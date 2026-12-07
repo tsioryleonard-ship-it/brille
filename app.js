@@ -1384,12 +1384,10 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start"><div style="display:flex;flex-direction:column;gap:14px">
       ${actives.some(f => f.vente) ? `<details class="carte teinte" data-b="paiement" ${dossiersOuverts.has('paiement') ? 'open' : ''} style="background:var(--vert)"><summary>Après un paiement</summary>
         <p class="petit">Codes disponibles pour la vente : <b>${stock}</b>${stock <= 3 ? '. Pensez à créer un nouveau lot.' : '.'}${aPublier ? ` ${aPublier} code(s) ne sont pas encore publiés : cliquez sur « Préparer les fichiers » puis déposez-les sur GitHub.` : ''}</p>
-        <p class="petit">En stock : fleur entière 12 mois <b>${stockDe(carnet, 'fleur12').length}</b> · accès 5 ans <b>${stockDe(carnet, 'fleur5').length}</b> · 1 pétale <b>${stockDe(carnet, 'petale').length}</b> (un code 1 pétale est créé à la demande).</p>
+        <p class="petit">En stock : fleur entière 12 mois <b>${stockDe(carnet, 'fleur12').length}</b>.</p>
         <label for="formule" class="petit" style="display:block"><b>Formule achetée</b></label>
         <select id="formule" style="width:100%;padding:10px 14px;border:2px solid #e4dcec;border-radius:16px;font:inherit;background:#fff;margin:4px 0 8px">
           <option value="fleur12">Fleur entière 12 mois</option>
-          <option value="fleur5">Accès 5 ans</option>
-          <option value="petale">1 pétale (12 mois)</option>
         </select>
         <select id="petale-choix" style="display:none;width:100%;padding:10px 14px;border:2px solid #e4dcec;border-radius:16px;font:inherit;background:#fff;margin:0 0 8px">
           <option value="">Quel pétale a été acheté ?</option>
@@ -1409,7 +1407,6 @@
           <option value="1m">1 mois (découverte pour une structure partenaire)</option>
           <option value="3m">3 mois (familles du centre, un pétale)</option>
           <option value="12m" selected>12 mois (fleur entière, un pétale)</option>
-          <option value="5a">5 ans (accès longue durée)</option>
         </select>
         <label class="coche" style="margin:10px 0"><input type="checkbox" id="lot-vente"> Ces codes sont pour la vente (stock)</label>
         <div class="chips">${cases('ajout', [])}</div>
@@ -1461,7 +1458,7 @@
       if (dr) { const d = new Date(); if (dr === '1m') d.setMonth(d.getMonth() + 1); else if (dr === '3m') d.setMonth(d.getMonth() + 3); else d.setFullYear(d.getFullYear() + (dr === '5a' ? 5 : 1)); crees.forEach(f => { f.fin = iso(d); }); }
       if ($app.querySelector('#lot-vente').checked) {
         const tot = (D.vitrine || []).length || 7;
-        const fm = dr === '5a' && sel.length >= tot ? 'fleur5' : dr === '12m' && sel.length >= tot ? 'fleur12' : dr === '12m' && sel.length === 1 ? 'petale' : '';
+        const fm = dr === '12m' && sel.length >= tot ? 'fleur12' : '';
         crees.forEach(f => { f.vente = true; if (fm) f.formule = fm; });
       }
       ecrireCarnet(carnet); rendre(); const e = $app.querySelector('#st'); if (e) { e.style.color = '#2f6b2f'; e.textContent = (n === 1 ? 'Code créé : ' + crees[0].code : n + ' codes créés') + '. Pensez à publier (bouton « Préparer les fichiers »).'; }

@@ -337,3 +337,7 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 
 - Les Lucioles (moins de 3 ans), les Lanternes (3 à 5 ans), les Éclaireurs (6 à 12 ans), les Phares (13 à 18 ans). Les noms apparaissent dans « Notre famille » (choix de l'âge de chaque enfant) et dans « À chacun sa façon ».
 - Fichiers à publier : `app.js` et `sw.js` (v110).
+
+## 7 décembre 2026 · Une seule formule à la vente
+- La vente ne propose plus que « La fleur complète, 12 mois » (50 € puis 70 € ; solidaire 25 € puis 35 €). « Un pétale » et « Accès longue durée (5 ans) » sont retirés de config.json, des CGV (articles 4 et 7) et de la plaquette. Les anciens codes déjà vendus continuent de fonctionner. Pensez à archiver les liens de paiement Stripe correspondants.
+- L'outil de création de codes ne propose plus que « Fleur entière 12 mois ». Anciens fichiers sauvegardés dans AVANT/_avant-une-seule-formule.
