@@ -42,7 +42,7 @@
   const nomDeFamille = () => { const p = famille().parents.trim().replace(/^famille\s+/i, ''); return p ? 'Famille ' + p : ''; };   // « parents » contient désormais le nom de famille
   const nomsFamille = () => { const n = nomDeFamille(), e = jointNoms(famille().enfants); return n && e ? n + ' : ' + e : (n || e); };
   const nomsCarte = pc => ((pc && pc.noms) || '').trim() || nomsFamille();       // un prénom saisi à la main sur une carte reste prioritaire
-  let familleOuverte = false;
+  let familleOuverte = false; let ageOuvert = -1;   /* enfant dont le choix d'âge est déplié */
 
   /* ---------- Données ---------- */
   let D = { config: {}, petales: [], defis: [], formes: {} };
@@ -349,7 +349,7 @@
   function carteFamille() {
     const f = famille(), vide = !f.parents.trim() && !f.enfants.length;
     const optAge = sel => AGES.map(([k, t]) => `<option value="${k}"${sel === k ? ' selected' : ''}>${t}</option>`).join('');
-    const puces = f.enfants.map((e, i) => { const cur = ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille(); return `<li><span class="nom-enf">${esc(e)}</span><button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button>${pickerAge(cur)}<select class="age-enf sr" tabindex="-1" aria-hidden="true" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(cur)}</select></li>`; }).join('');
+    const puces = f.enfants.map((e, i) => { const cur = ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille(); const ouv = ageOuvert === i; return `<li><span class="nom-enf">${esc(e)}</span>${ouv ? '' : `<button type="button" class="age-cur" data-i="${i}" style="--c:${BANDC[cur]}" aria-label="${esc(e)} : ${esc(AGES.find(a => a[0] === cur)[1])}. Changer la tranche d'âge" title="Changer la tranche d'âge"><img src="age-${ICO_AGE[cur]}.svg" alt="" width="40" height="40"></button>`}<button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button>${ouv ? pickerAge(cur) : ''}<select class="age-enf sr" tabindex="-1" aria-hidden="true" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(cur)}</select></li>`; }).join('');
     return `<details class="carte famille" id="carte-famille"${vide || familleOuverte ? ' open' : ''}>
       <summary>👨‍👩‍👧‍👦 ${esc(nomDeFamille() || 'Notre famille')}</summary>
       <p class="petit">L'aventure se vit ensemble. Indiquez le nom de famille et les prénoms de tous les enfants : ils seront sur vos cartes souvenirs, pour que personne ne soit oublié. Ces informations restent sur cet appareil.</p>
@@ -384,14 +384,16 @@
       alignerAges(); famille().ages[Number(sel.dataset.i)] = ageValide(e.target.value) ? e.target.value : 'e'; sauver();
       composer(D.petales.filter(p => p.ouvert).map(p => p.id)); familleOuverte = true; rendre();
     }));
+    zone.querySelectorAll('.age-cur').forEach(b => b.addEventListener('click', () => { ageOuvert = Number(b.dataset.i); familleOuverte = true; redessiner(); }));
     zone.querySelectorAll('.age-pick .ap').forEach(b => b.addEventListener('click', () => {
       const sel = b.closest('li, .fam-ajout').querySelector('select'); if (!sel) return;
+      if (b.closest('li')) ageOuvert = -1;
       b.parentNode.querySelectorAll('.ap').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       sel.value = b.dataset.k; sel.dispatchEvent(new Event('change', { bubbles: true }));
     }));
     zone.querySelector('#fam-ajouter').addEventListener('click', ajouter);
     zone.querySelector('#fam-enfant').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ajouter(); } });
-    zone.querySelectorAll('.puces-enfants .x').forEach(b => b.addEventListener('click', () => { alignerAges(); famille().enfants.splice(Number(b.dataset.i), 1); famille().ages.splice(Number(b.dataset.i), 1); sauver(); redessiner(); composer(D.petales.filter(p => p.ouvert).map(p => p.id)); rendre(); }));
+    zone.querySelectorAll('.puces-enfants .x').forEach(b => b.addEventListener('click', () => { ageOuvert = -1; alignerAges(); famille().enfants.splice(Number(b.dataset.i), 1); famille().ages.splice(Number(b.dataset.i), 1); sauver(); redessiner(); composer(D.petales.filter(p => p.ouvert).map(p => p.id)); rendre(); }));
   }
 
   /* ---------- Vues ---------- */
@@ -1782,9 +1784,10 @@
 .essai-autres{margin:10px 0}.reprise{background:#fdd5a5;color:#2b2b2b;border-radius:16px;padding:12px 14px;margin:10px 0}
 .transmettre-idees{margin:6px 0 12px;padding-left:20px}.transmettre-idees li{margin:4px 0}
 ul.puces-enfants{list-style:none;padding:0;margin:10px 0;display:grid;gap:12px}
-ul.puces-enfants li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 8px;padding:12px 14px;border-radius:22px;background:#f3eef9}
+ul.puces-enfants li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px 8px;padding:12px 14px;border-radius:22px;background:#f3eef9}
 ul.puces-enfants .nom-enf{font-weight:700;font-size:1.05rem;min-width:0;overflow-wrap:anywhere}
 ul.puces-enfants .age-pick{grid-column:1/-1}
+.age-cur{width:52px;height:52px;border:0;border-radius:16px;background:#fff;box-shadow:0 0 0 2px var(--c),0 4px 12px -3px var(--c);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}.age-cur img{width:40px;height:40px;display:block}
 .age-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .age-pick .ap{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border:0;border-radius:16px;background:color-mix(in srgb,var(--c) 30%,#fff);opacity:.72;font:inherit;color:#2a2a2a;cursor:pointer;min-width:0;transition:opacity .2s,box-shadow .2s}
 .age-pick .ap img{width:38px;height:38px;display:block}
