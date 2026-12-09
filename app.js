@@ -1560,7 +1560,15 @@
         const a = e.target.dataset.a; if (!a) return;
         if (a === 'msg') copier(msgFamille(f), 'Message copié, prêt à coller dans un SMS ou WhatsApp.');
         if (a === 'msgachat') copier(msgAchat(f), 'Message d\'achat copié, prêt à coller dans un e-mail.');
-        if (a === 'envoye') { if (f.envoye) { delete f.envoye; delete f.acheteur; } else f.envoye = iso(new Date()); ecrireCarnet(carnet); rendre(); }
+        if (a === 'envoye') {
+          if (f.envoye) { delete f.envoye; delete f.acheteur; }
+          else {
+            f.envoye = iso(new Date());
+            if (f.vente) { const d = new Date(); d.setFullYear(d.getFullYear() + (formuleDe(f) === 'fleur5' ? 5 : 1)); d.setDate(d.getDate() + 15); f.fin = iso(d); delete f.duree; delete f.limite; }   // même règle que « Prochain code » : fin fixée à l'envoi
+          }
+          ecrireCarnet(carnet); rendre();
+          if (f.envoye && f.vente) st('Date de fin fixée au ' + dateLongue(f.fin) + '. Cliquez sur « Préparer les fichiers » et republiez avant d\'envoyer le message.');
+        }
         if (a === 'lien') copier(lienFamille(f), 'Lien copié.');
         if (a === 'retirer') { if (f.admin) return; if (!confirm(`Retirer l'accès de « ${f.nom} » ? Les clés seront renouvelées : publiez ensuite les fichiers.`)) return; f.actif = false; Acces.renouvelerCles(carnet); ecrireCarnet(carnet); rendre(); }
         if (a === 'qr') {
