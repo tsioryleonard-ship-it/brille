@@ -15,7 +15,7 @@
 
   /* ---------- Stockage local (avec solution de repli si le téléphone le bloque) ---------- */
   let memoire = null;
-  const vide = () => ({ v: 1, mode: 'parent', bilans: {}, enfant: {}, defisFaits: {}, ensembleFaits: {}, parcours: {}, famille: { parents: '', enfants: [] }, actif: null });
+  const vide = () => ({ v: 1, mode: 'parent', bilans: {}, enfant: {}, defisFaits: {}, ensembleFaits: {}, parcours: {}, famille: { parents: '', enfants: [] }, actif: null, copie: '' });
   const charger = () => {
     if (memoire) return memoire;
     try { const brut = localStorage.getItem(CLE); memoire = brut ? Object.assign(vide(), JSON.parse(brut)) : vide(); }
@@ -397,6 +397,14 @@
   }
 
   /* ---------- Vues ---------- */
+  const rappelCopie = () => {
+    const S = charger();
+    const aDesDonnees = Object.values(S.bilans || {}).some(l => l && l.length) || Object.keys(S.defisFaits || {}).length || Object.keys(S.parcours || {}).length;
+    if (!aDesDonnees) return '';
+    const age = S.copie ? Math.floor((Date.now() - new Date(S.copie + 'T12:00:00').getTime()) / 864e5) : 999;
+    if (age < 30) return '';
+    return `<p class="petit" style="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff6e8">💾 Pensez à enregistrer une copie de vos données, pour les retrouver si vous changez de téléphone. <a href="#/plus">Je le fais</a></p>`;
+  };
   function vueAccueil() {
     const defi = defiCourant();
     const lignes = D.petales.map(p => {
@@ -418,7 +426,7 @@
           <p class="av-lien">Le lien d'abord,<br>l'épanouissement ensuite.</p>
         </div>
       </aside>
-      
+      ${rappelCopie()}
 
       <div class="grille">
       <div class="col-gauche">
@@ -1234,7 +1242,7 @@
 
       <details class="carte"><summary>Mes données et ma vie privée</summary>
         <p>Vos bilans et vos notes sont enregistrés <b>uniquement sur cet appareil</b> (ordinateur, tablette ou téléphone). Il n'y a ni compte, ni serveur : je ne les vois pas et ne peux pas les récupérer. Seuls un nom de famille et des prénoms sont demandés : n'ajoutez pas d'informations sensibles.</p>
-        <p class="petit">Si vous changez d'appareil ou videz les données du navigateur, vous perdez l'historique, sauf si vous l'enregistrez avant.</p>
+        <p class="petit">Si vous changez d'appareil ou videz les données du navigateur, vous perdez l'historique, sauf si vous l'enregistrez avant. Sur le nouvel appareil, saisissez votre code, puis touchez « Récupérer une copie ».</p>
         <button class="btn discret plein" id="exporter" type="button">Enregistrer une copie de mes données</button>
         <label class="btn discret plein" style="margin-top:12px">Récupérer une copie<input type="file" id="importer" accept="application/json,.json" hidden></label>
         <button class="btn discret plein" id="raz-etincelles" type="button" style="margin-top:12px">Remettre mes étincelles à zéro ✨</button>
@@ -1308,18 +1316,22 @@
     if (bi && invitationInstall) bi.hidden = false;
     const msg = t => { $app.querySelector('#retour-donnees').textContent = t; };
     $app.querySelector('#exporter').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(charger(), null, 2)], { type: 'application/json' });
+      charger().copie = iso(new Date()); sauver();
+      let jeu = null; try { jeu = JSON.parse(localStorage.getItem('brille-etincelle-jeu') || 'null'); } catch { }
+      const blob = new Blob([JSON.stringify(Object.assign({}, charger(), { jeu }), null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `etincelle-mes-donnees-${iso(new Date())}.json`;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      msg('Copie enregistrée dans les fichiers de votre appareil.');
+      msg('Copie enregistrée dans les fichiers de votre appareil. Gardez-la précieusement : elle contient aussi vos étincelles.');
     });
     $app.querySelector('#importer').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
       try {
         const d = JSON.parse(await f.text());
         if (!d || typeof d !== 'object' || typeof d.bilans !== 'object') throw new Error('format');
-        memoire = Object.assign(vide(), { actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] } }); sauver();
-        msg('Vos données ont été récupérées.');
+        memoire = Object.assign(vide(), { actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] }, copie: iso(new Date()) }); sauver();
+        if (d.jeu && typeof d.jeu === 'object') { try { localStorage.setItem('brille-etincelle-jeu', JSON.stringify(d.jeu)); } catch { } }
+        msg('Vos données ont été récupérées. L\'application se recharge…');
+        setTimeout(() => location.reload(), 1200);
       } catch { msg('Ce fichier n\'est pas une copie valide d\'Étincelle.'); }
     });
     $app.querySelector('#verrouiller').addEventListener('click', verrouiller);
