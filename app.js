@@ -1362,8 +1362,8 @@
     if (f.formule) return f.formule;
     if (!f.fin || !f.ajout) return '';
     const j = (new Date(f.fin) - new Date(f.ajout)) / 864e5, n = (f.petales || []).length, tot = (D.vitrine || []).length || 7;
-    if (n === 1 && j > 300 && j < 400) return 'petale';
-    if (n >= tot) return j > 1500 ? 'fleur5' : (j > 300 && j < 400 ? 'fleur12' : '');
+    if (n === 1 && j > 300 && j < 1500) return 'petale';          // 12 mois + marge : la fin peut être fixée longtemps après la création du code
+    if (n >= tot) return j > 1500 ? 'fleur5' : (j > 300 ? 'fleur12' : '');
     return '';
   };
   const dossiersOuverts = new Set(['paiement', 'familles']);
@@ -1537,7 +1537,7 @@
         f = stockDe(carnet, fm)[0];
         if (!f) { st('Plus de code « ' + FORMULES[fm] + ' » en stock : créez un nouveau lot de cette formule (case « pour la vente »), puis publiez les fichiers.'); return; }
       }
-      delete f.duree; delete f.limite; f.fin = finDans(); f.envoye = iso(new Date()); if (ach) f.acheteur = ach; ecrireCarnet(carnet);
+      f.formule = formuleDe(f) || fm; delete f.duree; delete f.limite; f.fin = finDans(); f.envoye = iso(new Date()); if (ach) f.acheteur = ach; ecrireCarnet(carnet);
       await copier(msgAchat(f), '');
       rendre(); const e = $app.querySelector('#st'); if (e) { e.style.color = '#2f6b2f'; e.textContent = 'Message copié (code ' + f.code + ', ' + FORMULES[fm] + ', valable jusqu\'au ' + dateLongue(f.fin) + ', soit ' + (dureeAns === 5 ? '5 ans' : '12 mois') + ' + 15 jours de marge, quel que soit l\'appareil). ' + (cree ? 'Code créé à l\'instant : cliquez sur « Préparer les fichiers » et publiez sur GitHub AVANT d\'envoyer le message, sinon il ne fonctionnera pas.' : 'Pensez à republier (« Préparer les fichiers ») pour que ce code soit à jour.'); }
     });
@@ -1564,7 +1564,7 @@
           if (f.envoye) { delete f.envoye; delete f.acheteur; }
           else {
             f.envoye = iso(new Date());
-            if (f.vente) { const d = new Date(); d.setFullYear(d.getFullYear() + (formuleDe(f) === 'fleur5' ? 5 : 1)); d.setDate(d.getDate() + 15); f.fin = iso(d); delete f.duree; delete f.limite; }   // même règle que « Prochain code » : fin fixée à l'envoi
+            if (f.vente) { f.formule = formuleDe(f) || f.formule; const d = new Date(); d.setFullYear(d.getFullYear() + (formuleDe(f) === 'fleur5' ? 5 : 1)); d.setDate(d.getDate() + 15); f.fin = iso(d); delete f.duree; delete f.limite; }   // même règle que « Prochain code » : fin fixée à l'envoi
           }
           ecrireCarnet(carnet); rendre();
           if (f.envoye && f.vente) st('Date de fin fixée au ' + dateLongue(f.fin) + '. Cliquez sur « Préparer les fichiers » et republiez avant d\'envoyer le message.');

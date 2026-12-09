@@ -237,14 +237,15 @@ Dans la barre du haut, « Étincelle » est maintenant centré, dans la police G
 - Les anciens codes avec date de fin fixe et les codes partenaires (1 ou 3 mois) ne changent pas.
 - Fichiers à publier : `acces-lib.js`, `app.js`, `sw.js` (v83), `legal.html` (article 7), puis « Préparer les fichiers » pour `acces.json` et `contenu.enc.json`.
 
-## Version 122 : date de fin fixée à l'envoi du code, copie complète des données
+## Version 123 : date de fin fixée à l'envoi du code, copie complète des données
 
 - Les codes d'achat (bouton « Prochain code ») reçoivent une date de fin **à l'envoi** : 12 mois (ou 5 ans) + 15 jours de marge. Elle ne dépend plus de l'appareil : changer de téléphone ou vider le navigateur ne relance plus le compteur. Les codes déjà envoyés avec l'ancien système gardent leur fonctionnement.
 - Pensez à « Préparer les fichiers » et à republier après chaque envoi : la date de fin est inscrite dans `acces.json`.
 - `legal.html` (article 7) : durée comptée à partir de l'envoi, 15 jours de marge. À relire avant de publier. Il n'existe plus de règle « cadeau décompté à la première ouverture » ; pour un cadeau, envoyez le code à la date voulue.
 - « Enregistrer une copie de mes données » contient maintenant aussi les étincelles, niveaux et badges. « Récupérer une copie » recharge l'application. Un rappel apparaît sur l'accueil après 30 jours sans copie.
+- Correctif : un code vendu plus d'un mois après sa création restait classé « Autres codes de vente ». La formule (fleur entière 12 mois, pétale) est maintenant retenue à l'envoi et reconnue même avec une date de fin lointaine.
 - Le bouton « Marquer comme envoyé » d'un code en stock applique la même règle (fin = aujourd'hui + 12 mois ou 5 ans + 15 jours).
-- Fichiers à publier : `app.js`, `legal.html`, `sw.js` (v122), puis « Préparer les fichiers ».
+- Fichiers à publier : `app.js`, `legal.html`, `sw.js` (v123), puis « Préparer les fichiers ».
 
 ## Variantes d'âge (moins de 6 ans · 6-12 ans · 13-18 ans)
 
