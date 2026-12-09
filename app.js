@@ -1526,7 +1526,7 @@
     if (prochain) prochain.addEventListener('click', async () => {
       const fm = selForm.value, ach = ($app.querySelector('#acheteur').value || '').trim();
       const dureeAns = fm === 'fleur5' ? 5 : 1;
-      const limiteDans = () => { const d = new Date(); d.setFullYear(d.getFullYear() + 1); return iso(d); };   // dernier jour pour activer le code
+      const finDans = () => { const d = new Date(); d.setFullYear(d.getFullYear() + dureeAns); d.setDate(d.getDate() + 15); return iso(d); };   // date de fin fixée à l'envoi : durée + 15 jours de marge, quel que soit l'appareil
       let f, cree = false;
       if (fm === 'petale') {
         const pid = $app.querySelector('#petale-choix').value;
@@ -1537,9 +1537,9 @@
         f = stockDe(carnet, fm)[0];
         if (!f) { st('Plus de code « ' + FORMULES[fm] + ' » en stock : créez un nouveau lot de cette formule (case « pour la vente »), puis publiez les fichiers.'); return; }
       }
-      f.duree = dureeAns === 5 ? '5a' : '12m'; f.limite = limiteDans(); f.fin = ''; f.envoye = iso(new Date()); if (ach) f.acheteur = ach; ecrireCarnet(carnet);
+      delete f.duree; delete f.limite; f.fin = finDans(); f.envoye = iso(new Date()); if (ach) f.acheteur = ach; ecrireCarnet(carnet);
       await copier(msgAchat(f), '');
-      rendre(); const e = $app.querySelector('#st'); if (e) { e.style.color = '#2f6b2f'; e.textContent = 'Message copié (code ' + f.code + ', ' + FORMULES[fm] + ', ' + (f.duree === '5a' ? '5 ans' : '12 mois') + ' à partir de la première ouverture, à activer avant le ' + f.limite + '). ' + (cree ? 'Code créé à l\'instant : cliquez sur « Préparer les fichiers » et publiez sur GitHub AVANT d\'envoyer le message, sinon il ne fonctionnera pas.' : 'Pensez à republier (« Préparer les fichiers ») pour que ce code soit à jour.'); }
+      rendre(); const e = $app.querySelector('#st'); if (e) { e.style.color = '#2f6b2f'; e.textContent = 'Message copié (code ' + f.code + ', ' + FORMULES[fm] + ', valable jusqu\'au ' + dateLongue(f.fin) + ', soit ' + (dureeAns === 5 ? '5 ans' : '12 mois') + ' + 15 jours de marge, quel que soit l\'appareil). ' + (cree ? 'Code créé à l\'instant : cliquez sur « Préparer les fichiers » et publiez sur GitHub AVANT d\'envoyer le message, sinon il ne fonctionnera pas.' : 'Pensez à republier (« Préparer les fichiers ») pour que ce code soit à jour.'); }
     });
     $app.querySelectorAll('details[data-b]').forEach(d => d.addEventListener('toggle', () => { if (d.open) dossiersOuverts.add(d.dataset.b); else dossiersOuverts.delete(d.dataset.b); }));
     $app.querySelectorAll('.tuile').forEach(t => t.addEventListener('click', () => { dossierActif = dossierActif === t.dataset.k ? '' : t.dataset.k; rendre(); const c = $app.querySelector('#contenu-dossier'); if (c) c.scrollIntoView({ block: 'nearest' }); }));
