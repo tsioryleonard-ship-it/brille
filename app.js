@@ -1005,7 +1005,7 @@
   /* Le lundi, c'est le défi de la semaine ; du mardi au dimanche, un petit geste du jour (d.jours). Sans gestes, le défi est repris. */
   function geste(d, i) {
     const g = i > 0 && d.jours && d.jours[i - 1];
-    return g ? { titre: g.titre, consigne: g.consigne, duree: g.duree || '2 min', plus: '' } : { titre: d.titre, consigne: d.consigne, duree: d.duree, plus: i === 0 ? d.plus : '' };
+    return g ? { titre: g.titre, consigne: g.consigne, duree: g.duree || '2 min', plus: '', facons: g.facons } : { titre: d.titre, consigne: d.consigne, duree: d.duree, plus: i === 0 ? d.plus : '' };
   }
   const messageSemaine = nb => nb >= SEUIL_CARTE
     ? '🃏 Bravo ! La carte de cette semaine est gagnée. Chaque jour de plus fait briller votre fleur.'
@@ -1083,7 +1083,7 @@
         <p style="margin:0">${esc(g.consigne)}</p>
         ${g.plus ? `<p class="plus"><b>Pour aller plus loin :</b> ${esc(g.plus)}</p>` : ''}
         ${i > 0 ? `<p class="plus petit">Le thème de la semaine : « ${esc(d.titre)} »</p>` : ''}
-        ${faconsHtml(d.facons)}
+        ${faconsHtml(g.facons || d.facons)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> Nous l'avons vécu en famille</label>
       </div>`;
     return `<section class="vue">
