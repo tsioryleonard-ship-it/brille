@@ -10,7 +10,7 @@
   "messageAccueil": "Vous avez vécu l'atelier : vous êtes des pionniers BRILLE. Étincelle prolonge ce moment à la maison, quand ça vous fait plaisir, en quelques minutes. À vous de le faire vivre, puis de le transmettre autour de vous.",
   "messageHorsAtelier": "Vous n'avez pas suivi d'atelier BRILLE ? Votre aventure commence ici.",
   "essai": {
-    "actif": true,
+    "actif": false,
     "jours": 7,
     "pause": 30,
     "serveur": "https://script.google.com/macros/s/AKfycbyD3zcCHp4vypW5Ll3Tb2doVtsevlh9LoQiR5q9VXkYd2_JJJs4WhES06LDku2koPGuhw/exec",
@@ -104,7 +104,7 @@
     ]
   },
   "achat": {
-    "actif": true,
+    "actif": false,
     "ouverture": "2026-11-18",
     "finLancement": "2026-12-25",
     "offres": [
