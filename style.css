@@ -886,3 +886,10 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
 @keyframes coffre-ouvre { from { opacity: 0; transform: scale(.85) translateY(-8px); } 60% { transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .coffre[open] .coffre-in { animation: none; } }
 .tresor-impr.discret { display: block; width: 100%; margin-top: 8px; }
+.coffre.tresor-voir .coffre-in { padding: 0 8px 10px; }
+.tresor-voir[open] .coffre-in { animation: none; }
+.tresor-ecran svg.tresor-svg { width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+.tresor-colle { transform-box: fill-box; transform-origin: center; }
+.tresor-voir[open] .tresor-colle { animation: tresor-colle .6s ease both; animation-delay: calc(var(--i) * .25s); }
+@keyframes tresor-colle { from { opacity: 0; transform: scale(1.5) rotate(-12deg); } 70% { opacity: 1; transform: scale(.94) rotate(2deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tresor-voir[open] .tresor-colle { animation: none; } }
