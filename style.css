@@ -717,3 +717,5 @@ body.verrouille .brand-nom { display: none; }
 .aide-page #revoir-visite { margin-top: 18px; }
 @media print { .visite { display: none !important; } }
 .carte.guide li span, .carte.guide li small, .carte.guide li b { text-align: left !important; }
+/* mots enregistrés, sous le bilan : texte justifié */
+.liste-notes li { text-align: justify !important; }
