@@ -767,3 +767,11 @@ body.verrouille .brand-nom { display: none; }
 .bienvenue-simple p.lien-fort { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 14px auto 4px; padding: 10px 20px; border-radius: 999px; border: 3px solid transparent; background: linear-gradient(#fff8d6, #fff8d6) padding-box, linear-gradient(90deg, #f49f4c, #f5abaf, #b8aed7, #a8dbeb, #cbe1b6) border-box; box-shadow: 0 6px 18px rgba(244,159,76,.28); font-size: 1.2rem; font-weight: 700; color: #2E2A2A; transform: rotate(-2deg); }
 .lien-fort i { font-style: normal; }
 .lien-fort em { font-style: normal; background: linear-gradient(transparent 58%, #f5abaf 58%); padding: 0 3px; }
+
+/* en-tête léger, sans bandeau blanc */
+.topbar { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; padding: calc(6px + env(safe-area-inset-top)) 16px 2px !important; min-height: 50px; box-sizing: border-box; }
+.topbar .brand img { height: 46px !important; }
+.topbar .jeu-son { position: absolute; right: 16px; margin: 0; width: 38px; height: 38px; font-size: 17px; border-width: 1.5px; box-shadow: 0 2px 0 #000; }
+.bienvenue-simple { margin-bottom: 12px; }
+.bienvenue-simple h1, .bienvenue-simple h1 .av-brille { font-size: 1.75rem !important; }
+.bienvenue-simple p.lien-fort { transform: none; margin: 8px auto 0; padding: 7px 18px; font-size: 1.05rem; border-width: 2.5px; }

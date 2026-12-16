@@ -1214,7 +1214,7 @@
   }
   const messageSemaine = nb => nb >= SEUIL_CARTE
     ? '🃏 Bravo ! La carte de cette semaine est gagnée. Chaque jour de plus fait briller votre fleur.'
-    : `${nb} jour${nb > 1 ? 's' : ''} sur 7. Encore ${SEUIL_CARTE - nb} pour gagner la carte de la semaine. ${SEUIL_CARTE} jours sur 7 suffisent : un oubli ne casse rien.`;
+    : `${nb} jour${nb > 1 ? 's' : ''} sur 7, encore ${SEUIL_CARTE - nb} pour gagner la carte`;
   /* Pétale du moment : la famille choisit celui qu'elle vit ; « Aujourd'hui » suit alors ses défis, dans l'ordre. */
   const defisDe = p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id));
   const petalesChoisissables = () => D.petales.filter(p => p.ouvert && (p.defis || []).length);
@@ -1284,7 +1284,7 @@
     return `<section class="vue jour-simple">
       <aside class="bienvenue-simple" aria-label="Bienvenue">
         <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
-        <p class="lien-fort"><i aria-hidden="true">✨</i><span>Le <em>lien</em> avant tout</span><i aria-hidden="true">✨</i></p>
+        <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
       <div class="defi" style="background:${couleur}">
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
