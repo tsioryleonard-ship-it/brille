@@ -759,3 +759,11 @@ body.verrouille .brand-nom { display: none; }
 .bienvenue-simple h1 { margin: 0; font-size: 2.1rem; line-height: 1.1; }
 .bienvenue-simple p { margin: 6px 0 0; font-weight: 600; text-align: center !important; }
 .vivre-petale { display: flex; justify-content: center; width: 100%; box-sizing: border-box; margin: 0 0 14px; }
+
+.pc-facons li, .jour-simple .defi .pc-facons li { text-align: justify !important; text-align-last: left; hyphens: auto; }
+.facon-ecouter { display: flex; align-items: center; gap: 6px; margin: 8px 0 6px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 2px solid #2E2A2A; background: #fff; color: #2E2A2A; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+@media print { .facon-ecouter { display: none !important; } }
+
+.bienvenue-simple p.lien-fort { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 14px auto 4px; padding: 10px 20px; border-radius: 999px; border: 3px solid transparent; background: linear-gradient(#fff8d6, #fff8d6) padding-box, linear-gradient(90deg, #f49f4c, #f5abaf, #b8aed7, #a8dbeb, #cbe1b6) border-box; box-shadow: 0 6px 18px rgba(244,159,76,.28); font-size: 1.2rem; font-weight: 700; color: #2E2A2A; transform: rotate(-2deg); }
+.lien-fort i { font-style: normal; }
+.lien-fort em { font-style: normal; background: linear-gradient(transparent 58%, #f5abaf 58%); padding: 0 3px; }

@@ -877,7 +877,7 @@
   const carteMsg = id => { const m = CARTE_MSG[id] || {}; const a = agesDistincts().length > 1 ? 'f' : ageFamille(); return { phrase: m.phrase || '', texte: m[a] || m.e || '' }; };
 
   /* « À chacun sa façon » : une ligne par tranche d'âge pour la mission de la semaine (champ facultatif `facons` des parcours) */
-  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k, 26).replace('alt=""', 'alt="' + esc(t) + '" title="' + esc(t) + '"')}${n.length ? '<b>' + esc(jointNoms(n)) + '</b> : ' : ''}${esc(f[k])}</li>`; }).join('')}</ul></details>`; };
+  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k, 26).replace('alt=""', 'alt="' + esc(t) + '" title="' + esc(t) + '"')}${n.length ? '<b>' + esc(jointNoms(n)) + '</b> : ' : ''}${esc(f[k])}${k === 't' || k === 'p' ? `<button type="button" class="facon-ecouter" data-lire="${esc((n.length ? jointNoms(n) + '. ' : '') + f[k])}" aria-label="Écouter ce texte${n.length ? ' pour ' + esc(jointNoms(n)) : ''}">🔊 Écouter</button>` : ''}</li>`; }).join('')}</ul></details>`; };
 
   /* ---------- Impression : carte souvenir et fleur à collectionner (A4) ---------- */
   const NS = 'http://www.w3.org/2000/svg';
@@ -1284,7 +1284,7 @@
     return `<section class="vue jour-simple">
       <aside class="bienvenue-simple" aria-label="Bienvenue">
         <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
-        <p>Le lien avant tout.</p>
+        <p class="lien-fort"><i aria-hidden="true">✨</i><span>Le <em>lien</em> avant tout</span><i aria-hidden="true">✨</i></p>
       </aside>
       <div class="defi" style="background:${couleur}">
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>

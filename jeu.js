@@ -125,6 +125,16 @@
     return true;
   }
 
+  /* « À chacun sa façon » : écouter le texte des Lucioles et des Lanternes (un second appui arrête) */
+  let lectureDe = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-lire]'); if (!b) return;
+    e.preventDefault();
+    if (lectureDe === b && VOIX_OK && (speechSynthesis.speaking || speechSynthesis.pending)) { arreter(); lectureDe = null; return; }
+    lectureDe = lire(b.dataset.lire) ? b : null;
+  });
+  window.addEventListener('hashchange', () => { if (lectureDe) { arreter(); lectureDe = null; } });
+
   /* ---------- Effets : pétales qui s'envolent, +étincelles, goutte ---------- */
   function petalesVolants(x, y, n, couleurs) {
     if (calme) return;
