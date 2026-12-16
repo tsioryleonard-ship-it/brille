@@ -675,7 +675,6 @@
       </details>
 
       <details class="carte" data-sec="intro"${ouv(id, 'intro')}><summary>Pour y voir plus clair</summary><p style="margin:0">${esc(p.intro)}</p></details>
-      ${blocPratiques(p)}
       </div></div>
       ${suivant && suivant !== p ? `<a class="btn discret plein" href="#/petale/${suivant.id}">Pétale suivant : ${esc(suivant.titre)} →</a>` : ''}
     </section>`;
@@ -1264,6 +1263,20 @@
         <p class="choix-intro">Choisissez-en un : le geste du jour suivra ce pétale, un défi par semaine. Vous pourrez en changer quand vous voulez.</p>
         <div class="choix-grille">${boutonsPetales('')}</div></div></section>`;
   }
+  /* Coup de pouce : les idées et la phrase du pétale en cours, repliées en une ligne sur « Aujourd'hui » */
+  function coupDePouce(p) {
+    const court = Array.isArray(p.pratiquesCourtes) && p.pratiquesCourtes.length;
+    const idees = court
+      ? p.pratiquesCourtes.slice(0, 3).map(x => `<li><i aria-hidden="true">${icone(x.i)}</i><span>${esc(x.t)}</span></li>`)
+      : (p.pratiques || []).map(x => `<li><span>${esc(x)}</span></li>`);
+    if (!idees.length && !p.phrase && !p.note) return '';
+    return `<details class="coup-pouce" style="--puce:${esc(p.couleur)}">
+      <summary><i aria-hidden="true">🫶</i><b>Besoin d'un coup de pouce ?</b><em aria-hidden="true">›</em></summary>
+      ${idees.length ? `<ul>${idees.join('')}</ul>` : ''}
+      ${p.phrase ? `<p class="cp-phrase">${esc(p.phrase)}</p>` : ''}
+      ${p.note ? `<div class="note-soutien">${esc(p.note)}</div>` : ''}
+    </details>`;
+  }
   let courantJour = null;
   function vueSemaine(param, jr) {
     const A = petaleActif(); if (!A) return vueChoixPetale();
@@ -1320,6 +1333,7 @@
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
       ${rangLien(`#/petale/${p.id}/bilan`, '📝', 'Notre bilan de la semaine', 'Des visages et un petit mot')}
+      ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
       <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · <a href="#/fleur/choix">changer</a></p>
     </section>`;
