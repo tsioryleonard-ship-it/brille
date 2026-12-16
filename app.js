@@ -1462,11 +1462,23 @@
     briller: ['La galaxie des étoiles', ['🚀', '🪐', '⭐', '🛸']]
   };
   const melange = (h, k, base) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * k + base * (1 - k)).toString(16).padStart(2, '0')).join('');
+  function enTeteTresor(p, nom) {
+    const F = charger().defisFaits || {}, L = defisDe(p);
+    const dates = L.flatMap(x => [0, 1, 2, 3, 4, 5, 6].map(i => F[cleJour(x, i)])).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v)).sort();
+    const fr = v => new Date(v + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
+    let quand = 'Commencée le : ....................';
+    if (dates.length) quand = L.length && L.every(x => nbJoursFaits(x) >= SEUIL_CARTE) ? `Du ${fr(dates[0])} au ${fr(dates[dates.length - 1])}` : `Commencée le ${fr(dates[0])}`;
+    const n = nomsFamille(), qui = n || 'Famille : ....................', fs = Math.min(5.2, 175 / Math.max(1, qui.length * .55));
+    return `<image href="p-${esc(p.id)}.png" x="14" y="13" width="14" height="14"/>
+    <text x="105" y="29" text-anchor="middle" font-size="5.6">${esc(nom)}</text>
+    <text x="105" y="38.5" text-anchor="middle" font-size="${fs.toFixed(1)}">${esc(qui)}</text>
+    <text x="105" y="46" text-anchor="middle" font-size="4" font-weight="500">${quand}</text>`;
+  }
   function htmlTresor(p) {
     const [nom, D4] = DECORS[p.id] || [p.titre, ['🧭', '⛵', '🐚', '🌴']];
     const c = /^#[0-9a-f]{6}$/i.test(p.couleur) ? p.couleur : '#f49f4c', trait = melange(c, .5, 0), q = p.id === 'liens' ? '#e3c93a' : c;
     const cases = [[18, 56], [134, 72], [20, 134], [134, 150], [24, 212]];
-    return parchemin(`<text x="105" y="24" text-anchor="middle" font-size="12">Notre carte au trésor</text>${enTetePetale({ id: p.id, titre: nom })}
+    return parchemin(`<text x="105" y="20" text-anchor="middle" font-size="11">Notre carte au trésor</text>${enTeteTresor(p, nom)}
     <path d="M76 90 C105 70 108 100 134 104 C170 135 115 140 78 162 C100 187 110 168 134 184 C125 228 105 228 82 244 C105 278 125 278 158 256" fill="none" stroke="${trait}" stroke-width="1.3" stroke-dasharray="3.5 3" stroke-linecap="round"/>
     ${cases.map(([x, y], n) => `<rect x="${x}" y="${y}" width="58" height="68" rx="8" fill="#fffaf0" stroke="${trait}" stroke-width=".8" stroke-dasharray="2.6 2"/>
       <text x="${x + 29}" y="${y + 43}" text-anchor="middle" font-size="32" fill="${q}">?</text>
