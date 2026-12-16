@@ -43,7 +43,10 @@
     { id: 'semaine', e: '🗓️', n: 'Une semaine du parcours', ok: () => S.nSemaines >= 1 },
     { id: 'mois', e: '🏆', n: 'Un mois ensemble', ok: () => S.nParcours >= 1 },
     { id: 'carte', e: '🃏', n: 'Première carte', ok: () => S.nCartes >= 1 },
-    { id: 'fleur', e: '🌸', n: 'Tous mes pétales', ok: () => S.ouverts.length > 0 && S.ouverts.every(id => S.missions[id]) }
+    { id: 'fleur', e: '🌸', n: 'Tous mes pétales', ok: () => S.ouverts.length > 0 && S.ouverts.every(id => S.missions[id]) },
+    { id: 'p100', e: '💐', n: 'Famille en fleur', ok: () => S.pts >= 100 },
+    { id: 'p180', e: '🌻', n: 'Famille jardin', ok: () => S.pts >= 180 },
+    { id: 'p300', e: '🌟', n: 'Famille étincelante', ok: () => S.pts >= 300 }
   ];
 
   /* ---------- Sons (Web Audio : aucun fichier à télécharger) ---------- */
@@ -187,7 +190,9 @@
     const nouveaux = BADGES.filter(b => !S.badges.includes(b.id) && b.ok());
     nouveaux.forEach(b => S.badges.push(b.id));
     sauver();
-    if (apres > avant) { setTimeout(() => { sfx('niveau'); bandeau(`Niveau « ${NIVEAUX[apres].n} » ${NIVEAUX[apres].e}`, 'Votre fleur grandit !'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 600); }
+    const palier = nouveaux.filter(b => ['p100', 'p180', 'p300'].includes(b.id)).pop();
+    if (palier) { setTimeout(() => { sfx('niveau'); bandeau(...{ p100: ['💐 100 étincelles : vous êtes une famille en fleur !', 'Prochain objectif : 180 ✨, famille jardin.'], p180: ['🌻 180 étincelles : vous êtes une famille jardin !', 'Prochain objectif : 300 ✨, famille étincelante.'], p300: ['🌟 300 étincelles : vous êtes une famille étincelante !', 'Bravo, votre lien brille.'] }[palier.id]); petalesVolants(innerWidth / 2, innerHeight / 3, 30); }, 600); }
+    else if (apres > avant) { setTimeout(() => { sfx('niveau'); bandeau(`Niveau « ${NIVEAUX[apres].n} » ${NIVEAUX[apres].e}`, 'Votre fleur grandit !'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 600); }
     else if (nouveaux.length) { setTimeout(() => { sfx('etincelle'); bandeau(`Badge : ${nouveaux[0].n} ${nouveaux[0].e}`); }, 600); }
     majHud();
     return nouveaux;
@@ -212,7 +217,7 @@
         <div><b>Niveau « ${nv.n} »</b><small>${S.pts} étincelle${S.pts > 1 ? 's' : ''} ✨</small></div></div>
       <div class="jeu-barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
       <p class="jeu-aide">${suiv ? `Encore ${reste} ✨ pour devenir « ${suiv.n} » ${suiv.e}. Chaque mission vécue ensemble en rapporte !` : 'Votre fleur brille de mille feux !'}${estAdmin() ? ' <b>Mode conceptrice : vos étincelles de test ne sont pas enregistrées.</b>' : ''}</p>
-      <div class="jeu-badges" aria-label="Badges">${BADGES.map(b => { const a = S.badges.includes(b.id); return `<span class="jeu-badge${a ? ' on' : ''}" title="${esc(b.n)}"><i aria-hidden="true">${a ? b.e : '🔒'}</i><small>${esc(b.n)}</small></span>`; }).join('')}</div>`;
+      <div class="jeu-badges" aria-label="Badges">${BADGES.map(b => { const a = S.badges.includes(b.id); return `<span class="jeu-badge${a ? ' on' : ''}" title="${esc(b.n)}"><i aria-hidden="true">${a ? b.e : '🔒'}</i><small>${esc(b.n)}${({ p100: '<br>100 ✨', p180: '<br>180 ✨', p300: '<br>300 ✨' })[b.id] || ''}</small></span>`; }).join('')}</div>`;
   }
   function majHud() { const h = app.querySelector('.jeu-hud'); if (h) h.innerHTML = htmlHud(); }
   /* Médaille sur les pétales dont le parcours d'un mois est terminé (fleur et liste) */
