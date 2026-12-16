@@ -790,3 +790,25 @@ body.verrouille .brand-nom { display: none; }
 .coup-pouce .cp-phrase { margin: 10px 0 0; padding: 14px; border-radius: 16px; background: var(--puce); color: #1d3557; font-weight: 500; line-height: 1.45; text-align: justify; }
 .coup-pouce .note-soutien { margin-top: 10px; }
 .coup-pouce[open] { padding-bottom: 14px; }
+
+.coup-pouce { border: 0; border-radius: 24px; background: linear-gradient(135deg, color-mix(in srgb, var(--puce) 38%, #fff), #fff3bf); box-shadow: 0 6px 16px color-mix(in srgb, var(--puce) 35%, transparent); }
+.coup-pouce summary { min-height: 72px; }
+.coup-pouce summary i { width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.coup-pouce summary span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; text-align: left; }
+.coup-pouce summary small { font-size: .82rem; color: #4d4646; margin-top: 2px; }
+.coup-pouce summary em { color: #2E2A2A; }
+.coup-pouce li { background: #fff; }
+
+.coup-pouce li.cp-age { align-items: flex-start; }
+.coup-pouce li.cp-age i { background: color-mix(in srgb, var(--puce) 24%, #fff); }
+.coup-pouce li span { flex: 1; min-width: 0; text-align: justify !important; hyphens: auto; }
+.coup-pouce li.cp-age b { display: block; margin-bottom: 2px; text-align: left; }
+.aide-page details.carte p, .lumieres p, .coup-pouce .cp-phrase, .coup-pouce .note-soutien, .jour-simple .defi .consigne { text-align: justify !important; hyphens: auto; }
+
+.plus-liens .rang-lien { border-color: transparent; }
+.plus-liens .rang-lien i { width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.plus-liens .rang-lien small, .plus-liens .rang-lien em { color: #4d4646; }
+.plus-liens a.rang-lien[href="#/famille"] { background: #fbdadc; }
+.plus-liens a.rang-lien[href="#/aide"] { background: #d3eef5; }
+.plus-liens a.rang-lien[href="#/lumieres"] { background: #fff1b8; }
+details.carte.carte-donnees { background: #e4def2 !important; }
