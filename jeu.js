@@ -230,7 +230,8 @@
     if (app.querySelector('.jeu-hud')) return;
     const place = app.querySelector('.fleur-carte') || app.querySelector('.hero-accueil'); if (!place) return;
     const d = document.createElement('div'); d.className = 'jeu-hud carte'; d.innerHTML = htmlHud();
-    place.insertAdjacentElement('afterend', d);
+    const bx = document.createElement('details'); bx.className = 'carte jeu-hud-boite'; bx.innerHTML = '<summary>Nos niveaux et nos badges</summary>';
+    d.classList.remove('carte'); bx.appendChild(d); place.insertAdjacentElement('afterend', bx);
     // pétales déjà « vécus » : une petite pastille ✨ sur la liste
     app.querySelectorAll('a.ligne-petale:not(.ferme)').forEach(a => {
       const id = (a.getAttribute('href') || '').split('/').pop();
@@ -365,7 +366,7 @@
   function ameliorerSemaine() {
     const defi = app.querySelector('.defi'), cb = document.getElementById('fait'); if (!defi || !cb || defi.querySelector('.jeu-defi')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn plein jeu-defi';
-    const maj = () => { b.innerHTML = cb.checked ? '✅ Défi relevé en famille, bravo !' : '🎯 On a relevé le défi en famille'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
+    const maj = () => { b.innerHTML = cb.checked ? '✅ Fait en famille, bravo !' : 'On l\'a fait ✨'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
     b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { cb.click(); });
     cb.addEventListener('change', maj); maj();
     defi.insertBefore(b, defi.querySelector('.coche'));
@@ -490,7 +491,8 @@
     boutonSon();
     const h = location.hash.replace(/^#\/?/, '').split('/')[0];
     if (app.querySelector('.acces')) return;
-    if (!h) ameliorerAccueil();
+    if (!h && app.querySelector('.defi')) { ameliorerSemaine(); return; }
+    if (!h || h === 'fleur') ameliorerAccueil();
     else if (h === 'petale') ameliorerPetale();
     else if (h === 'semaine' || h === 'defi') ameliorerSemaine();
   }

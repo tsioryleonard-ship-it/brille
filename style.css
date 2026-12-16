@@ -690,32 +690,60 @@ body.verrouille .brand-nom { display: none; }
 /* commentaires imprimés : texte justifié */
 .impr-feuille .bil-note p, .impr-feuille .mois-d p, .impr-feuille .bil-histo tr.evo-mot td { text-align: justify !important; }
 
-/* ===== guidage ===== */
-.carte.guide { max-width: 640px; margin: 16px auto; border: 2px solid #cbe1b6; }
-.carte.guide h2 { margin: 0 0 12px; text-align: center; }
-.carte.guide ol { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
-.carte.guide li a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; background: #f7f5f9; color: inherit; text-decoration: none; }
-.carte.guide li.suivant a { background: #eef5e7; box-shadow: inset 0 0 0 2px #8fb473; }
-.carte.guide li i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #2E2A2A; font-style: normal; font-weight: 700; }
-.carte.guide li.fait i { background: #cbe1b6; }
-.carte.guide li span { display: flex; flex-direction: column; line-height: 1.25; }
-.carte.guide li small { color: #6f6767; }
-.carte.guide .btn.plein { display: block; text-align: center; }
-.guide-aide { text-align: center !important; margin: 10px 0 0; font-size: .95rem; }
-.guide-aide a { color: inherit; }
-.visite { position: fixed; inset: 0; z-index: 1000; background: rgba(46, 42, 42, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.visite-carte { background: #fff; border-radius: 28px; padding: 28px 22px 16px; max-width: 360px; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: calc(100% - 10px); overflow-y: auto; }
-.visite-icone { font-size: 56px; line-height: 1; width: 104px; height: 104px; border-radius: 50%; background: #cbe1b6; display: grid; place-items: center; }
-.visite-carte h2 { margin: 0; }
-.visite-carte p { margin: 0; line-height: 1.5; text-align: center !important; }
-.visite-points { display: flex; gap: 8px; }
-.visite-points i { width: 10px; height: 10px; border-radius: 50%; background: #e4dcec; }
-.visite-points i.on { background: #8fb473; }
-.visite-carte .btn.plein { width: 100%; }
-.visite-carte .lien { background: none; border: 0; font: inherit; color: #6f6767; text-decoration: underline; padding: 10px; cursor: pointer; }
-.aide-page details.carte { margin-top: 12px; }
-.aide-page #revoir-visite { margin-top: 18px; }
-@media print { .visite { display: none !important; } }
-.carte.guide li span, .carte.guide li small, .carte.guide li b { text-align: left !important; }
 /* mots enregistrés, sous le bilan : texte justifié */
 .liste-notes li { text-align: justify !important; }
+
+/* ===== version allégée ===== */
+.jour-simple, .ma-fleur, .dp { max-width: 560px; margin: 0 auto; }
+.jour-simple .defi { text-align: center; }
+.jour-simple .defi h2 { margin: 10px 0; }
+.jour-simple .defi .consigne { text-align: justify; text-align-last: center; line-height: 1.55; }
+.jour-simple .defi .pc-facons { text-align: left; }
+.jour-simple .defi:has(.jeu-defi) .coche { display: none; }
+.jour-simple .defi .jeu-defi { width: 100%; margin-top: 14px; background: #2E2A2A; color: #fff; }
+.jour-simple .defi .jeu-defi.fait { background: #fff; color: #2E2A2A; }
+.semaine-simple { margin: 18px 0 6px; }
+.semaine-simple .jmsg { font-size: .9rem; color: #6f6767; text-align: center !important; margin: 8px 0 0; }
+.rang-lien { display: flex; align-items: center; gap: 12px; padding: 14px; margin-top: 12px; background: #fff; border: 2px solid #ece7ef; border-radius: 20px; color: inherit; text-decoration: none; min-height: 56px; }
+.rang-lien i { font-style: normal; font-size: 24px; width: 30px; text-align: center; flex: none; }
+.rang-lien span { flex: 1; display: flex; flex-direction: column; line-height: 1.25; text-align: left; min-width: 0; }
+.rang-lien small { color: #6f6767; font-size: .85rem; }
+.rang-lien em { font-style: normal; font-size: 26px; color: #9a929c; }
+.rang-lien.courage { background: #fff6e2; border-color: #f3dca0; }
+.jour-petale { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px 0 0; font-size: .9rem; color: #6f6767; }
+.jour-petale a { color: inherit; }
+.ma-fleur details.carte { margin-top: 12px; }
+.plus-liens { display: grid; gap: 0; grid-column: 1 / -1; margin-bottom: 14px; }
+.plus-liens .rang-lien:first-child { margin-top: 0; }
+.dp { text-align: center; display: flex; flex-direction: column; gap: 14px; }
+.dp h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+.dp .dp-sous { margin: 0; text-align: center !important; line-height: 1.5; }
+.dp-points { display: flex; gap: 8px; justify-content: center; }
+.dp-points i { width: 10px; height: 10px; border-radius: 50%; background: #e4dcec; }
+.dp-points i.on { background: #8fb473; }
+.dp-nb { align-self: center; }
+.dp-nb output { min-width: 48px; font-size: 1.8rem; font-weight: 700; }
+.dp-enfant { margin: 0; display: grid; gap: 10px; }
+.dp-enfant input { font: inherit; padding: 12px; border: 2px solid #e4dcec; border-radius: 16px; width: 100%; box-sizing: border-box; min-width: 0; }
+.dp-ages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dp-ages button { display: flex; align-items: center; gap: 2px; padding: 8px 6px; border-radius: 16px; border: 2px solid #ece7ef; background: #fff; font: inherit; color: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.dp-ages button[aria-pressed=true] { border-color: #8fb473; background: #eef5e7; }
+.dp-ages button span { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.dp-ages button b { font-size: .84rem; }
+.dp-ages button small { font-size: .72rem; color: #6f6767; }
+.dp-err { color: #a33; margin: 0; text-align: center !important; }
+.dp-err:empty { display: none; }
+.dp-lien { background: none; border: 0; font: inherit; color: #6f6767; text-decoration: underline; padding: 8px; cursor: pointer; }
+.dp-fin { font-size: 64px; }
+.dp-pourquoi { text-align: left; }
+.dp-pourquoi summary { text-align: center; text-decoration: underline; color: #6f6767; cursor: pointer; font-size: .9rem; }
+.dp .choix-p[aria-pressed=true] { outline: 3px solid #2E2A2A; outline-offset: 2px; }
+.lumieres p { text-align: justify; line-height: 1.55; }
+.lum { display: flex; gap: 12px; align-items: center; margin: 16px 0; }
+.lum img { flex: none; margin: 0 !important; }
+.lum div { min-width: 0; text-align: left; }
+.lum b { display: block; }
+.lum small { color: #6f6767; }
+.lum p { margin: 4px 0 0; }
+.lumieres .lum-sign { text-align: center !important; font-size: .78rem; color: #6f6767; margin-top: 18px; }
+.aide-page details.carte { margin-top: 12px; }
