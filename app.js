@@ -1337,8 +1337,9 @@
       </aside>
       <div class="defi" data-p="${esc(p.id)}" style="background:${couleur}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
-        <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
+        ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
+        <p class="jour-duree" style="margin:-4px 0 12px;font-size:.82rem;opacity:.75;text-align:center">⏱ ${esc(g.duree)}</p>
         <p class="carte-a-gagner" style="display:table;margin:0 auto 12px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
         <p class="consigne">${esc(g.consigne)}</p>
         ${faconsHtml(g.facons || d.facons)}
