@@ -689,3 +689,31 @@ body.verrouille .brand-nom { display: none; }
 .mois-vs.tres .mois-v span { font-size: 5pt; }
 /* commentaires imprimés : texte justifié */
 .impr-feuille .bil-note p, .impr-feuille .mois-d p, .impr-feuille .bil-histo tr.evo-mot td { text-align: justify !important; }
+
+/* ===== guidage ===== */
+.carte.guide { max-width: 640px; margin: 16px auto; border: 2px solid #cbe1b6; }
+.carte.guide h2 { margin: 0 0 12px; text-align: center; }
+.carte.guide ol { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.carte.guide li a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; background: #f7f5f9; color: inherit; text-decoration: none; }
+.carte.guide li.suivant a { background: #eef5e7; box-shadow: inset 0 0 0 2px #8fb473; }
+.carte.guide li i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #2E2A2A; font-style: normal; font-weight: 700; }
+.carte.guide li.fait i { background: #cbe1b6; }
+.carte.guide li span { display: flex; flex-direction: column; line-height: 1.25; }
+.carte.guide li small { color: #6f6767; }
+.carte.guide .btn.plein { display: block; text-align: center; }
+.guide-aide { text-align: center !important; margin: 10px 0 0; font-size: .95rem; }
+.guide-aide a { color: inherit; }
+.visite { position: fixed; inset: 0; z-index: 1000; background: rgba(46, 42, 42, .55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.visite-carte { background: #fff; border-radius: 28px; padding: 28px 22px 16px; max-width: 360px; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: calc(100% - 10px); overflow-y: auto; }
+.visite-icone { font-size: 56px; line-height: 1; width: 104px; height: 104px; border-radius: 50%; background: #cbe1b6; display: grid; place-items: center; }
+.visite-carte h2 { margin: 0; }
+.visite-carte p { margin: 0; line-height: 1.5; text-align: center !important; }
+.visite-points { display: flex; gap: 8px; }
+.visite-points i { width: 10px; height: 10px; border-radius: 50%; background: #e4dcec; }
+.visite-points i.on { background: #8fb473; }
+.visite-carte .btn.plein { width: 100%; }
+.visite-carte .lien { background: none; border: 0; font: inherit; color: #6f6767; text-decoration: underline; padding: 10px; cursor: pointer; }
+.aide-page details.carte { margin-top: 12px; }
+.aide-page #revoir-visite { margin-top: 18px; }
+@media print { .visite { display: none !important; } }
+.carte.guide li span, .carte.guide li small, .carte.guide li b { text-align: left !important; }

@@ -405,6 +405,71 @@
     if (age < 30) return '';
     return `<p class="petit" style="margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#fff6e8">💾 Pensez à enregistrer une copie de vos données, pour les retrouver si vous changez de téléphone. <a href="#/plus">Je le fais</a></p>`;
   };
+  /* ---------- Guidage : « Par quoi je commence ? », visite guidée, « Comment ça marche » ---------- */
+  function carteGuide() {
+    if (!petalesChoisissables().length) return '';
+    const A = petaleActif();
+    let geste = false, bilan = false;
+    if (A) {
+      const L = defisDe(A.p), nj = Math.max(0, Math.round((jour(new Date()) - new Date(A.debut + 'T00:00:00')) / 864e5)), d = L[Math.floor(nj / 7) % L.length];
+      geste = !!(d && (charger().defisFaits || {})[cleJour(d, nj % 7)]);
+      bilan = ['parent', 'enfant'].some(q => bilansDe(A.p.id, q).some(b => b.w === debutSemaine()));
+    }
+    const etapes = [
+      { fait: !!A, t: 'Je choisis mon pétale', s: A ? A.p.titre : 'Le thème qui parle à ma famille', h: '#/semaine' },
+      { fait: geste, t: 'On fait le geste du jour', s: 'Quelques minutes, en famille', h: '#/semaine' },
+      { fait: bilan, t: 'On fait notre bilan de la semaine', s: 'Une fois par semaine, avec des visages', h: A ? `#/petale/${A.p.id}/bilan` : '#/semaine' }
+    ];
+    const n = etapes.findIndex(e => !e.fait);
+    const bouton = n === 0 ? 'Choisir mon pétale' : n === 1 ? 'Voir le geste du jour' : n === 2 ? 'Faire notre bilan' : 'Revoir ou imprimer notre bilan';
+    return `<div class="carte guide">
+      <h2>${n < 0 ? 'Bravo, tout est fait pour aujourd\'hui' : 'Par quoi je commence ?'}</h2>
+      <ol>${etapes.map((e, k) => `<li class="${e.fait ? 'fait' : k === n ? 'suivant' : ''}"><a href="${e.h}"><i aria-hidden="true">${e.fait ? '✓' : k + 1}</i><span><b>${e.t}</b><small>${esc(e.s)}${e.fait ? ' · fait' : ''}</small></span></a></li>`).join('')}</ol>
+      <a class="btn plein" href="${(etapes[n] || etapes[2]).h}">${bouton}</a>
+      <p class="guide-aide"><a href="#/aide">Comment ça marche ?</a></p>
+    </div>`;
+  }
+  const CLE_VISITE = 'brille-etincelle-visite';
+  function visiteGuidee(forcer) {
+    if (document.querySelector('.visite')) return;
+    if (!forcer) { try { if (localStorage.getItem(CLE_VISITE)) return; } catch { return; } }
+    const E = [
+      ['🌸', 'Choisissez un pétale', 'Chaque pétale est un thème de la vie de votre enfant : ses émotions, ses liens, son équilibre… Commencez par celui qui parle à votre famille.'],
+      ['✨', 'Un petit geste par jour', 'Dans « Aujourd\'hui », un geste simple vous attend, à vivre en famille. Un jour oublié ? Ce n\'est pas grave.'],
+      ['💛', 'Un bilan par semaine', 'Parents et enfants choisissent un visage et laissent un mot. Vous pouvez l\'imprimer et voir le chemin parcouru ensemble.']
+    ];
+    let k = 0;
+    const ov = document.createElement('div'); ov.className = 'visite'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Visite guidée');
+    const fermer = () => { try { localStorage.setItem(CLE_VISITE, '1'); } catch { } ov.remove(); window.removeEventListener('hashchange', fermer); };
+    const dessiner = () => {
+      ov.innerHTML = `<div class="visite-carte"><div class="visite-icone" aria-hidden="true">${E[k][0]}</div><h2>${E[k][1]}</h2><p>${E[k][2]}</p>
+        <div class="visite-points" aria-hidden="true">${E.map((_, j) => `<i${j === k ? ' class="on"' : ''}></i>`).join('')}</div>
+        <button type="button" class="btn plein" data-v="suite">${k < E.length - 1 ? 'Suivant' : 'C\'est parti !'}</button>
+        ${k < E.length - 1 ? '<button type="button" class="lien" data-v="passer">Passer</button>' : ''}</div>`;
+      ov.querySelector('[data-v=suite]').addEventListener('click', () => { if (k < E.length - 1) { k++; dessiner(); } else fermer(); });
+      const p = ov.querySelector('[data-v=passer]'); if (p) p.addEventListener('click', fermer);
+    };
+    dessiner(); document.body.appendChild(ov); window.addEventListener('hashchange', fermer);
+  }
+  function vueAide() {
+    const Q = [
+      ['Par quoi on commence ?', 'Choisissez un pétale dans « Aujourd\'hui », puis faites le geste du jour avec votre enfant. C\'est tout pour le premier jour.'],
+      ['Est-ce qu\'on doit tout faire ?', 'Non. Un seul geste à la fois suffit, et 5 jours sur 7 suffisent pour gagner la carte de la semaine.'],
+      ['Et si on oublie un jour ?', 'Rien n\'est perdu. Dans « Ma semaine », touchez le jour oublié pour le rattraper, ou reprenez simplement aujourd\'hui.'],
+      ['Comment on fait le bilan ?', 'Ouvrez votre pétale, puis « Notre bilan de la semaine ». Chacun choisit un visage, vous pouvez ajouter un mot, puis touchez « Enregistrer notre bilan ».'],
+      ['Comment on imprime ?', 'Dans « Notre bilan de la semaine », deux boutons : « Imprimer le bilan de la semaine » et « Imprimer le bilan du mois ». Pensez à enregistrer votre bilan avant.'],
+      ['On peut changer de pétale ?', 'Oui, quand vous voulez : dans « Aujourd\'hui », touchez « Mon pétale du moment · changer » si plusieurs pétales vous sont ouverts.'],
+      ['Qui voit ce qu\'on écrit ?', 'Personne d\'autre que vous. Tout reste sur votre appareil, je ne le vois pas.']
+    ];
+    return `<section class="vue aide-page">
+      <a class="retour" href="#/">← La fleur</a>
+      <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
+      ${Q.map(([q, r]) => `<details class="carte"><summary>${q}</summary><p>${r}</p></details>`).join('')}
+      <button type="button" class="btn discret plein" id="revoir-visite">Revoir la visite guidée</button>
+    </section>`;
+  }
+  function lierAide() { $app.querySelector('#revoir-visite').addEventListener('click', () => visiteGuidee(true)); }
+
   function vueAccueil() {
     const defi = defiCourant();
     const lignes = D.petales.map(p => {
@@ -426,6 +491,7 @@
           <p class="av-lien">Le lien d'abord,<br>l'épanouissement ensuite.</p>
         </div>
       </aside>
+      ${carteGuide()}
       ${rappelCopie()}
 
       <div class="grille">
@@ -449,6 +515,7 @@
   }
   function lierAccueil() {
     lierFamille();
+    if (!D.admin && petalesChoisissables().length) visiteGuidee(false);
   }
 
   const nomEnfant = (i, k) => famille().enfants[i] || (k === 1 ? 'Mon enfant' : 'Enfant ' + (i + 1));
@@ -1300,6 +1367,7 @@
       <h1><span class="surligne" style="--hl:var(--vert)">Plus</span></h1>
       <div class="grille-cartes">
       ${D.admin ? vueIngenieure() : ''}
+      <div class="carte"><h2 style="margin-top:0">Comment ça marche ?</h2><p>Les réponses aux questions des parents, en quelques lignes.</p><a class="btn plein" href="#/aide">Voir</a></div>
       ${!D.admin && D.details && D.details.constellation ? '<div class="carte" style="background:#1f2a4d;color:#fff"><span class="etiquette">✨ Test en avant-première</span><h2 style="color:#fff">Constellation Étincelle</h2><p>Une aventure à vivre avec des foyers amis, saison après saison.</p><a class="btn plein" href="#/constellation">Ouvrir la Constellation</a></div>' : ''}
       ${D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon essai gratuit</span><p style="margin:0">Votre essai dure jusqu'au <b>${dateLongue(D.fin)}</b> (${joursRestants(D.fin) <= 1 ? 'dernier jour' : joursRestants(D.fin) + ' jours restants'}). Ce que vous notez reste sur votre appareil. Il vous a plu ? ${achatActif() ? 'Retrouvez les accès ci-dessous.' : `Écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a> pour continuer.`}</p></div>` : ''}
       ${!D.admin && !D.essai && D.petales.some(x => x.ouvert) ? `<div class="carte transmettre"><span class="etiquette">🔥 Brilleurs·euses pionnier·ères</span><h2>À vous de transmettre</h2><p style="margin:0 0 10px">Vous avez vécu l'atelier : à votre tour, partagez ce que vous avez appris et reçu avec votre famille et vos proches. Votre accès reste personnel et limité aux pétales que vous avez vécus. Ceux que vous inspirez pourront, eux, ${essaiDispo() ? 'tester gratuitement une semaine' : 'découvrir BRILLE'}.</p><button type="button" class="btn plein" data-partager="">💌 Partager ce que j'ai vécu</button></div>` : ''}
@@ -1917,6 +1985,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
+    else if (r === 'aide') { html = vueAide(); tab = 'plus'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
     else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;
