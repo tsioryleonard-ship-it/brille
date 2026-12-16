@@ -1108,7 +1108,7 @@
       let k = 1; mid.style.zoom = 1;
       while (cad.scrollHeight > cad.clientHeight + 1 && k > 0.55) { k -= 0.03; mid.style.zoom = k.toFixed(2); }
     };
-    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers(data && data.petale) : type === 'tresor' ? htmlTresor(p) : type === 'bon' ? htmlBon(p) : type === 'bilan' ? htmlBilan(p, data) : type === 'mois' ? htmlMois(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
+    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers(data && data.petale) : type === 'tresor' ? htmlTresor(p) : type === 'tresor-cartes' ? tresorEcran(p, true) : type === 'bon' ? htmlBon(p) : type === 'bilan' ? htmlBilan(p, data) : type === 'mois' ? htmlMois(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
     dessiner();
     if (document.fonts) document.fonts.ready.then(ajuster);
     const sm = ov.querySelector('#impr-mois');
@@ -1500,21 +1500,22 @@
     ${champ(184, 'Notre bon pour :')}${champ(216, 'On le vivra le :')}${champ(248, 'Qui prépare avec qui :')}`);
   }
   /* La même carte au trésor, à l'écran : les cartes gagnées s'y collent toutes seules */
-  function tresorEcran(p) {
+  function tresorEcran(p, impression) {
     const pos = [[18, 56], [134, 72], [20, 134], [134, 150], [24, 212]], L = defisDe(p), A = petaleActif();
     let cours = -1;
-    if (A && A.p.id === p.id && L.length) cours = Math.floor(Math.max(0, Math.round((jour(new Date()) - new Date(A.debut + 'T00:00:00')) / 864e5)) / 7) % L.length;
+    if (!impression && A && A.p.id === p.id && L.length) cours = Math.floor(Math.max(0, Math.round((jour(new Date()) - new Date(A.debut + 'T00:00:00')) / 864e5)) / 7) % L.length;
     const colle = L.slice(0, 5).map((x, n) => {
       const nb = nbJoursFaits(x), [a, b] = pos[n];
       if (nb >= SEUIL_CARTE) return `<g class="tresor-colle" style="--i:${n}">${autocollantCarte(p, x, nb).replace('<svg ', `<svg x="${a}" y="${b}" width="58" height="68" `)}</g>`;
       return n === cours ? `<rect x="${a - 2}" y="${b - 2}" width="62" height="72" rx="10" fill="none" stroke="#e0707a" stroke-width="1.6"/><text x="${a + 29}" y="${b + 65}" text-anchor="middle" font-size="4" fill="#c2485a">Cette semaine</text>` : '';
     }).join('');
-    return htmlTresor(p).replace('class="impr-feuille"', 'class="tresor-ecran"').replaceAll('>Colle ta carte ici<', '><').replace('</svg></section>', colle + '</svg></section>');
+    return htmlTresor(p).replace('class="impr-feuille"', impression ? 'class="impr-feuille"' : 'class="tresor-ecran"').replaceAll('>Colle ta carte ici<', '><').replace('</svg></section>', colle + '</svg></section>');
   }
   function coffreTresor(p, ok, total) {
     const T = TRESORS[p.id] || ['un moment en famille', 'à vous de l\'inventer'];
     const carte = `<details class="coffre tresor-voir"><summary>🗺️ Voir notre carte au trésor</summary><div class="coffre-in">${tresorEcran(p)}
-      <button type="button" class="btn discret tresor-impr" data-type="tresor" data-id="${esc(p.id)}">🖨️ Imprimer en A4</button></div></details>`;
+      ${ok ? `<button type="button" class="btn plein tresor-impr" data-type="tresor-cartes" data-id="${esc(p.id)}">🖨️ Imprimer avec nos cartes</button>` : ''}
+      <button type="button" class="btn discret tresor-impr" data-type="tresor" data-id="${esc(p.id)}">✂️ Imprimer vierge, pour coller à la main</button></div></details>`;
     if (ok < total) return `<div class="coffre ferme">🔒 Notre trésor s'ouvrira dans ${total - ok} carte${total - ok > 1 ? 's' : ''}</div>${carte}`;
     return `<details class="coffre"><summary>🎁 Ouvrir notre trésor</summary><div class="coffre-in"><b>Bravo, vous avez ouvert votre trésor !</b>
       <p>À vous de préparer votre moment : <b>${esc(T[0])}</b>.</p><p>Une idée : ${esc(T[1])}. Ou inventez le vôtre.</p>
