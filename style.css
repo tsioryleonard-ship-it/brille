@@ -832,3 +832,8 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 .ma-fleur details > summary b { flex: 1; min-width: 0; font-weight: 700; }
 .ma-fleur details > summary em { font-style: normal; font-size: 26px; font-weight: 400; color: #9a929c; line-height: 1; transition: transform .2s; }
 .ma-fleur details[open] > summary em { transform: rotate(90deg); }
+
+/* Bilan en dégradé, aux couleurs de « Bienvenue » ; jours en initiales */
+.rang-lien.bilan { background: linear-gradient(110deg, #fbd9b8 0%, #dbe7f6 22%, #fbd9db 42%, #e3efd8 62%, #e4dff0 80%, #d7eef5 100%); border: 2px solid transparent; box-shadow: 0 6px 16px rgba(184,174,215,.25); }
+.semaine-simple .jmsg:empty { display: none; }
+.jpuce small { font-size: .9rem !important; font-weight: 600; }

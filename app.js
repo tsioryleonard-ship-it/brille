@@ -1214,7 +1214,7 @@
   }
   const messageSemaine = nb => nb >= SEUIL_CARTE
     ? '🃏 Bravo ! La carte de cette semaine est gagnée. Chaque jour de plus fait briller votre fleur.'
-    : `${nb} jour${nb > 1 ? 's' : ''} sur 7, encore ${SEUIL_CARTE - nb} pour gagner la carte`;
+    : '';
   /* Pétale du moment : la famille choisit celui qu'elle vit ; « Aujourd'hui » suit alors ses défis, dans l'ordre. */
   const defisDe = p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id));
   const petalesChoisissables = () => D.petales.filter(p => p.ouvert && (p.defis || []).length);
@@ -1251,7 +1251,7 @@
     const F = charger().defisFaits || {};
     return NOMS_JOURS.map((_, k) => {
       const nom = nomJourDe(debut, nj, k), f = !!F[cleJour(d, k)], futur = k > auj, cls = 'jpuce' + (f ? ' fait' : '') + (k === i ? ' courant' : '') + (futur ? ' futur' : '');
-      const lib = `<i aria-hidden="true">${f ? '✨' : (futur ? '·' : '○')}</i><small>${nom.slice(0, 3)}.</small>`;
+      const lib = `<i aria-hidden="true">${f ? '✨' : (futur ? '·' : '○')}</i><small>${nom[0].toUpperCase()}</small>`;
       return futur ? `<span class="${cls}" aria-label="${nom}, à venir">${lib}</span>` : `<a class="${cls}" href="#/jour/${k}" aria-label="${nom}${f ? ', fait' : ''}">${lib}</a>`;
     }).join('');
   }
