@@ -43,6 +43,8 @@
   /* Style ajouté ici pour ne pas toucher aux autres fichiers */
   const st = document.createElement('style');
   st.textContent = `
+  .carte.enquete{background:#cbe1b6!important;border:2px solid #9fc07f}
+  .enquete .btn.plein[data-enq="ouvrir"],.enquete .btn.plein[data-enq="envoyer"]{background:#2E2A2A!important;color:#fff!important}
   .enquete .opt{display:block;margin:6px 0;padding:11px 14px;border:2px solid #e7e2ea;border-radius:16px;cursor:pointer;font-weight:500;background:#fff;min-height:44px}
   .enquete .opt input{position:absolute;opacity:0;pointer-events:none}
   .enquete .opt.sel{border-color:#f49f4c;background:#fff3e2}
@@ -99,6 +101,16 @@
   };
 
   const poser = () => {
+    // Toujours disponible dans « Plus », même en accès conceptrice ou après une première réponse
+    if (location.hash === '#/plus' && !document.body.classList.contains('verrouille') && cfg && cfg.actif !== false && String(cfg.serveur || '').trim()) {
+      const titre = app.querySelector('.vue h1');
+      if (titre && !document.getElementById('enquete')) {
+        const c = document.createElement('div');
+        c.className = 'carte enquete'; c.id = 'enquete'; c.innerHTML = html();
+        titre.after(c); brancher(c);
+      }
+      return;
+    }
     const bilan = document.getElementById('bilan');
     if (!bilan || document.getElementById('enquete') || !actif()) return;
     const carte = document.createElement('div');
