@@ -820,3 +820,15 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 .ma-fleur details.carte.sept-petales { background: linear-gradient(110deg, #fbd5d7 0%, #fde3c6 17%, #fbf8d5 34%, #e3efd8 50%, #d9e6f5 67%, #e2ddf0 84%, #f3dfec 100%); border: none; }
 .ma-fleur details.sept-petales > summary { font-weight: 600; color: #2b2430; }
 .ma-fleur details.sept-petales[open] { background: linear-gradient(180deg, #fbd5d7 0, #fde3c6 24px, #fffdf8 70px); }
+
+/* Même format pour les menus de Ma fleur : icône, titre, flèche */
+.rang-lien.bilan { background: #e4eefa; border-color: #c5daf0; }
+.rang-lien.bilan small, .rang-lien.bilan em { color: #4d4646; }
+.ma-fleur details.carte.sept-petales, .ma-fleur details.carte.jeu-hud-boite { padding: 14px !important; margin-top: 12px !important; border-radius: 20px !important; box-shadow: none !important; }
+.ma-fleur details.carte.jeu-hud-boite { background: #fff !important; border: 2px solid #ece7ef !important; }
+.ma-fleur details.sept-petales > summary, .ma-fleur details.jeu-hud-boite > summary { justify-content: flex-start !important; gap: 12px !important; min-height: 28px !important; }
+.ma-fleur details.sept-petales > summary::after, .ma-fleur details.jeu-hud-boite > summary::after { content: none !important; }
+.ma-fleur details > summary i { font-style: normal; font-size: 24px; width: 30px; text-align: center; flex: none; }
+.ma-fleur details > summary b { flex: 1; min-width: 0; font-weight: 700; }
+.ma-fleur details > summary em { font-style: normal; font-size: 26px; font-weight: 400; color: #9a929c; line-height: 1; transition: transform .2s; }
+.ma-fleur details[open] > summary em { transform: rotate(90deg); }

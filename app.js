@@ -490,7 +490,7 @@
       ['Par quoi on commence ?', 'Ouvrez « Aujourd\'hui » : le geste du jour vous attend. Vivez-le en famille, puis touchez « On l\'a fait ». C\'est tout.'],
       ['Est-ce qu\'on doit tout faire ?', 'Non. Un seul geste par jour suffit, et 5 jours sur 7 suffisent pour gagner la carte de la semaine.'],
       ['Et si on oublie un jour ?', 'Rien n\'est perdu. Dans « Ma semaine », touchez le jour oublié pour le rattraper, ou reprenez simplement aujourd\'hui.'],
-      ['Comment on fait le bilan ?', 'Dans « Aujourd\'hui », touchez « Notre bilan de la semaine ». Chacun choisit un visage, vous pouvez ajouter un mot, puis touchez « Enregistrer notre bilan ».'],
+      ['Comment on fait le bilan ?', 'Dans « Aujourd\'hui », touchez « Bilan de la famille ». Chacun choisit un visage, vous pouvez ajouter un mot, puis touchez « Enregistrer notre bilan ».'],
       ['Comment on imprime ?', 'Dans le bilan, deux boutons : « Imprimer le bilan de la semaine » et « Imprimer le bilan du mois ». Pensez à enregistrer votre bilan avant.'],
       ['On peut changer de pétale ?', 'Oui, quand vous voulez, dans « Ma fleur ».'],
       ['Où est le parcours d\'un mois ?', 'Dans « Ma fleur », tout en bas : « Pour les plus courageuses ». Il n\'est pas obligatoire.'],
@@ -503,6 +503,7 @@
     </section>`;
   }
   const rangLien = (href, ico, t, s, cls) => `<a class="rang-lien${cls ? ' ' + cls : ''}" href="${href}"><i aria-hidden="true">${ico}</i><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><em aria-hidden="true">›</em></a>`;
+  const titreBilan = () => { const n = nomDeFamille(); return n ? 'Bilan de la famille ' + esc(n.replace(/^Famille /, '')) : 'Notre bilan'; };
   function vueMaFleur() {
     const A = petaleActif();
     const lignes = D.petales.map(p => `<li><a class="ligne-petale${p.ouvert ? '' : ' ferme'}" href="#/petale/${p.id}" style="background:${p.couleur}">
@@ -516,8 +517,7 @@
       <div class="fleur-carte"><div class="fleur-bloc">${fleurSVG()}</div></div>
       ${choix.length ? '<p class="petit fleur-aide" style="text-align:center;margin:-4px 0 14px">Touchez un pétale pour le découvrir ou le choisir 🌸</p>' : ''}
       ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
-      <details class="carte sept-petales"><summary>🌸 Les sept pétales</summary><ul class="liste-petales">${lignes}</ul></details>
-      ${A ? rangLien(`#/petale/${A.p.id}/bilan`, '🖨️', 'Nos bilans et nos mots', 'Relire, imprimer la semaine ou le mois') : ''}
+      <details class="carte sept-petales"><summary><i aria-hidden="true">🌸</i><b>Les sept pétales</b><em aria-hidden="true">›</em></summary><ul class="liste-petales">${lignes}</ul></details>
       ${choix.length ? rangLien('#/cartes', '🃏', 'Nos cartes gagnées', '') : ''}
       ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
     </section>`;
@@ -660,7 +660,7 @@
 
       </div><div>
       <details class="carte" id="bilan" data-sec="bilan"${ouv(id, 'bilan')}>
-        <summary>Notre bilan de la semaine</summary>
+        <summary>${titreBilan()}</summary>
         ${bilanBloc('parent', p, actP)}
         ${bilanBloc('enfant', p, actE)}
         <label for="note" class="aide">Un mot pour nous, si vous en avez envie (facultatif, il reste sur votre appareil)</label>
@@ -1337,7 +1337,7 @@
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
-      ${rangLien(`#/petale/${p.id}/bilan`, '📝', 'Notre bilan de la semaine', 'Des visages et un petit mot')}
+      ${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), 'Des visages, un mot, à imprimer à la semaine ou au mois', 'bilan')}
       ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
       <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
