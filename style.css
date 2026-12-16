@@ -861,3 +861,5 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 
 /* Saisie des commentaires en texte normal, pas en gras */
 textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
+
+.jour-petale.haut { margin: 0 0 10px; color: #2b2b2b; font-weight: 600; }

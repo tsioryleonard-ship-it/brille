@@ -1259,7 +1259,7 @@
     const F = charger().defisFaits || {};
     return NOMS_JOURS.map((_, k) => {
       const nom = nomJourDe(debut, nj, k), f = !!F[cleJour(d, k)], futur = k > auj, cls = 'jpuce' + (f ? ' fait' : '') + (k === i ? ' courant' : '') + (futur ? ' futur' : '');
-      const lib = `<i aria-hidden="true">${f ? '✨' : (futur ? '·' : '○')}</i><small>${nom[0].toUpperCase()}</small>`;
+      const lib = `<i aria-hidden="true">${f ? '✨' : (futur ? '·' : '○')}</i><small>${k === auj ? 'Auj.' : nom[0].toUpperCase()}</small>`;
       return futur ? `<span class="${cls}" aria-label="${nom}, à venir">${lib}</span>` : `<a class="${cls}" href="#/jour/${k}" aria-label="${nom}${f ? ', fait' : ''}">${lib}</a>`;
     }).join('');
   }
@@ -1335,6 +1335,7 @@
         <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
       <div class="defi" style="background:${couleur}">
+        <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
         <h2>${esc(g.titre)}</h2>
         <p class="consigne">${esc(g.consigne)}</p>
@@ -1345,10 +1346,9 @@
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
-      ${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), 'Des visages, un mot, à imprimer à la semaine ou au mois', 'bilan')}
+      ${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}
       ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
-      <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
     </section>`;
   }
   function lierSemaine() {
