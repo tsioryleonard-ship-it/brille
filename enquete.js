@@ -12,12 +12,12 @@
   const dateLongue = s => { const [a, m, j] = s.split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
   const QUESTIONS = [
-    { id: 'acces', q: 'Comment avez-vous accédé à Étincelle ?', choix: ['Essai gratuit de 7 jours', 'Code d\'une structure partenaire (1 mois)', 'Code d\'atelier (3 mois)', 'J\'ai pris la fleur complète (1 an)'] },
-    { id: 'ouvrir', q: 'Avez-vous réussi à ouvrir l\'application (avec votre code ou pour votre essai gratuit) ?', choix: ['Oui, facilement', 'Oui, avec un petit souci', 'Non, je n\'ai pas réussi'] },
-    { id: 'activite', q: 'Avez-vous déjà fait une activité avec votre enfant ou vos enfants ?', choix: ['Oui', 'En partie', 'Pas encore'] },
-    { id: 'temps', q: 'Le temps demandé par les activités vous a semblé…', choix: ['Trop court', 'Juste bien', 'Trop long'] },
-    { id: 'suite', q: 'À la fin de votre accès (essai, 1 mois ou 3 mois), avez-vous envie de continuer avec la fleur complète ?', choix: ['Oui', 'Peut-être', 'Non'] },
-    { id: 'prix', q: iso(new Date()) <= '2026-12-25' ? 'Pour la fleur complète (les 7 pétales, pendant 1 an) à 50 € en prix de lancement, vous trouveriez ça…' : 'Pour la fleur complète (les 7 pétales, pendant 1 an) à 70 €, vous trouveriez ça…', choix: ['Trop cher', 'Correct', 'Pas cher'] }
+    { id: 'acces', q: 'Depuis combien de temps testez-vous Étincelle ?', choix: ['Quelques jours', '1 à 2 semaines', '3 semaines', '1 mois'] },
+    { id: 'ouvrir', q: 'Avez-vous compris facilement comment l\'utiliser ?', choix: ['Oui, tout de suite', 'Oui, après quelques essais', 'Non, c’est compliqué'] },
+    { id: 'activite', q: 'Faites-vous le défi du jour en famille ?', choix: ['Presque tous les jours', 'Quelques fois par semaine', 'Rarement', 'Pas encore'] },
+    { id: 'temps', q: 'Dans votre quotidien, le temps demandé vous semble…', choix: ['Trop court', 'Juste bien', 'Trop long'] },
+    { id: 'suite', q: 'Étincelle vous a-t-elle permis de vivre un moment de lien avec vos enfants ?', choix: ['Oui, vraiment', 'Un peu', 'Pas encore'] },
+    { id: 'prix', q: 'Après ce mois de test, aimeriez-vous garder Étincelle dans votre quotidien ?', choix: ['Oui', 'Oui, avec des changements', 'Non'] }
   ];
 
   let cfg = null;
@@ -57,13 +57,13 @@
 
   const html = () => `
     <span class="etiquette">💬 Votre avis compte</span>
-    <h2>Aidez-moi à améliorer Étincelle</h2>
+    <h2>Vous testez Étincelle : aidez-moi à la peaufiner</h2>
     <p class="petit" style="margin:0 0 6px">6 petites questions, environ 1 minute. Réponses anonymes : je ne demande ni nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
     <button type="button" class="btn plein" data-enq="ouvrir">Je réponds</button>
     <form data-enq="form" hidden novalidate>
       ${QUESTIONS.map(x => `<fieldset><legend>${esc(x.q)}</legend>${x.choix.map(c => `<label class="opt"><input type="radio" name="${x.id}" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</fieldset>`).join('')}
       <fieldset><legend>Un mot pour m'aider (facultatif)</legend>
-        <label for="enq-libre" class="aide">Ce qui vous a plu, ce qui vous a perdus… Merci de ne pas écrire de prénom ni de nom.</label>
+        <label for="enq-libre" class="aide">Qu'est-ce que vous garderiez, enlèveriez ou changeriez ? Merci de ne pas écrire de prénom ni de nom.</label>
         <textarea id="enq-libre" maxlength="400"></textarea></fieldset>
       <p class="err" role="alert" data-enq="err"></p>
       <div class="rang"><button type="button" class="btn plein" data-enq="envoyer">Envoyer mes réponses</button><button type="button" class="btn" data-enq="plus-tard">Plus tard</button></div>
