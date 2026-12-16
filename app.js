@@ -468,7 +468,7 @@
         const S = charger(), f = famille();
         f.enfants = E.enfants.map(e => e.n.trim().replace(/\s+/g, ' ').slice(0, 24));
         f.ages = E.enfants.map(e => e.a);
-        if (E.petale && !(S.actif && S.actif.id === E.petale)) S.actif = { id: E.petale, debut: iso(jour(new Date())) };
+        if (E.petale && !(S.actif && S.actif.id === E.petale)) choisirPetale(E.petale);
         sauver(); composer(D.petales.filter(p => p.ouvert).map(p => p.id));
         return sortir();
       }
@@ -524,7 +524,7 @@
   function lierMaFleur() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
-      if (!(S.actif && S.actif.id === id)) { S.actif = { id, debut: iso(jour(new Date())) }; sauver(); }
+      if (!(S.actif && S.actif.id === id)) choisirPetale(id);
       location.hash = '#/';
     }));
   }
@@ -1218,9 +1218,31 @@
   /* Pétale du moment : la famille choisit celui qu'elle vit ; « Aujourd'hui » suit alors ses défis, dans l'ordre. */
   const defisDe = p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id));
   const petalesChoisissables = () => D.petales.filter(p => p.ouvert && (p.defis || []).length);
+  /* Chaque pétale garde sa date de départ : on le quitte et on y revient sans perdre sa semaine.
+     Les jours déjà cochés permettent aussi de retrouver le départ s'il a été écrasé. */
+  function debutDe(id, repli) {
+    const S = charger(), c = [], p = petale(id);
+    if (S.debuts && S.debuts[id]) c.push(S.debuts[id]);
+    if (repli) c.push(repli);
+    if (p) {
+      const F = S.defisFaits || {};
+      defisDe(p).forEach((d, idx) => {
+        for (let k = 0; k < 7; k++) {
+          const v = F[cleJour(d, k)]; if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) continue;
+          const t = new Date(v + 'T00:00:00'); t.setDate(t.getDate() - idx * 7 - k); c.push(iso(t));
+        }
+      });
+    }
+    return c.sort()[0] || iso(jour(new Date()));
+  }
+  function choisirPetale(id) {
+    const S = charger(); S.debuts = S.debuts || {};
+    if (S.actif && S.actif.id) S.debuts[S.actif.id] = debutDe(S.actif.id, S.actif.debut);
+    S.actif = { id, debut: debutDe(id) }; S.debuts[id] = S.actif.debut; sauver();
+  }
   function petaleActif() {
     const ouverts = petalesChoisissables(), a = charger().actif, choisi = a && ouverts.find(p => p.id === a.id);
-    if (choisi) return { p: choisi, debut: a.debut };
+    if (choisi) return { p: choisi, debut: debutDe(choisi.id, a.debut) };
     return ouverts.length === 1 ? { p: ouverts[0], debut: D.config.debutDefis } : null;
   }
   const dateJour = (debut, nj, k) => { const d = new Date(debut + 'T00:00:00'); d.setDate(d.getDate() + Math.floor(nj / 7) * 7 + k); return d; };
@@ -1305,7 +1327,7 @@
   function lierSemaine() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
-      if (!(S.actif && S.actif.id === id)) { S.actif = { id, debut: iso(jour(new Date())) }; sauver(); }
+      if (!(S.actif && S.actif.id === id)) choisirPetale(id);
       rendre();
     }));
     const c = $app.querySelector('#fait'); if (!c || !courantJour) return;
@@ -1532,7 +1554,7 @@
       try {
         const d = JSON.parse(await f.text());
         if (!d || typeof d !== 'object' || typeof d.bilans !== 'object') throw new Error('format');
-        memoire = Object.assign(vide(), { actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] }, copie: iso(new Date()) }); sauver();
+        memoire = Object.assign(vide(), { debuts: (d.debuts && typeof d.debuts === 'object') ? d.debuts : {}, actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] }, copie: iso(new Date()) }); sauver();
         if (d.jeu && typeof d.jeu === 'object') { try { localStorage.setItem('brille-etincelle-jeu', JSON.stringify(d.jeu)); } catch { } }
         msg('Vos données ont été récupérées. L\'application se recharge…');
         setTimeout(() => location.reload(), 1200);
@@ -2058,7 +2080,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
   window.addEventListener('hashchange', rendre);
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-vivre]'); if (!b) return;
-    const S = charger(); S.actif = { id: b.dataset.vivre, debut: iso(jour(new Date())) }; sauver();
+    choisirPetale(b.dataset.vivre);
     location.hash = '#/';
   });
   (() => {                                                // trois onglets : Aujourd'hui, Ma fleur, Plus
