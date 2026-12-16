@@ -500,6 +500,14 @@
       <a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
       ${Q.map(([q, r]) => `<details class="carte"><summary>${q}</summary><p>${r}</p></details>`).join('')}
+      ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
+        <p>Pour la retrouver comme une application, sans passer par un magasin d'applications :</p>
+        <button class="btn plein" id="btn-install" type="button" ${invitationInstall ? '' : 'hidden'}>Installer Étincelle</button>
+        <p class="petit"><b>iPhone</b> (Safari) : touchez le bouton Partager, puis « Sur l'écran d'accueil ».<br><b>Android</b> (Chrome) : touchez le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+        <p class="petit">Si l'application vous redemande votre code après l'installation, saisissez-le simplement une fois de plus.</p>
+      </details>`}
+
+      <div class="plus-liens" style="margin-top:12px">${rangLien('#/lumieres', '✨', 'Pourquoi ces lumières ?', 'Lucioles, lanternes, éclaireurs, phares')}</div>
     </section>`;
   }
   const rangLien = (href, ico, t, s, cls) => `<a class="rang-lien${cls ? ' ' + cls : ''}" href="${href}"><i aria-hidden="true">${ico}</i><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><em aria-hidden="true">›</em></a>`;
@@ -1459,23 +1467,13 @@
       <div class="plus-liens">
         ${rangLien('#/famille', '👨‍👩‍👧', 'Ma famille', 'Les prénoms et les âges')}
         ${rangLien('#/aide', '💬', 'Comment ça marche', '')}
-        ${rangLien('#/lumieres', '✨', 'Pourquoi ces lumières ?', 'Lucioles, lanternes, éclaireurs, phares')}
       </div>
       ${!D.admin && D.details && D.details.constellation ? '<div class="carte" style="background:#1f2a4d;color:#fff"><span class="etiquette">✨ Test en avant-première</span><h2 style="color:#fff">Constellation Étincelle</h2><p>Une aventure à vivre avec des foyers amis, saison après saison.</p><a class="btn plein" href="#/constellation">Ouvrir la Constellation</a></div>' : ''}
       ${D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon essai gratuit</span><p style="margin:0">Votre essai dure jusqu'au <b>${dateLongue(D.fin)}</b> (${joursRestants(D.fin) <= 1 ? 'dernier jour' : joursRestants(D.fin) + ' jours restants'}). Ce que vous notez reste sur votre appareil. Il vous a plu ? ${achatActif() ? 'Retrouvez les accès ci-dessous.' : `Écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a> pour continuer.`}</p></div>` : ''}
-      ${!D.admin && !D.essai && D.petales.some(x => x.ouvert) ? `<div class="carte transmettre"><span class="etiquette">🔥 Brilleurs·euses pionnier·ères</span><h2>À vous de transmettre</h2><p style="margin:0 0 10px">Vous avez vécu l'atelier : à votre tour, partagez ce que vous avez appris et reçu avec votre famille et vos proches. Votre accès reste personnel et limité aux pétales que vous avez vécus. Ceux que vous inspirez pourront, eux, ${essaiDispo() ? 'tester gratuitement une semaine' : 'découvrir BRILLE'}.</p><button type="button" class="btn plein" data-partager="">💌 Partager ce que j'ai vécu</button></div>` : ''}
-      ${!D.admin && !D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
       ${achatActif() ? `<details class="carte"><summary>Ouvrir d'autres pétales</summary>
         <p>Vous voulez prolonger d'autres thèmes à la maison ? Découvrez les accès disponibles.</p>
         <a class="btn plein" href="#/acces">Voir les accès</a>
       </details>` : ''}
-      ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
-        <p>Pour la retrouver comme une application, sans passer par un magasin d'applications :</p>
-        <button class="btn plein" id="btn-install" type="button" hidden>Installer Étincelle</button>
-        <p class="petit"><b>iPhone</b> (Safari) : touchez le bouton Partager, puis « Sur l'écran d'accueil ».<br><b>Android</b> (Chrome) : touchez le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
-        <p class="petit">Si l'application vous redemande votre code après l'installation, saisissez-le simplement une fois de plus.</p>
-      </details>`}
-
       <details class="carte"><summary>Besoin d'un soutien ?</summary>
         <p>Vous n'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :</p>
         <ul class="numeros">
@@ -1485,6 +1483,8 @@
         </ul>
       </details>
 
+      <details class="carte"><summary>Infos et réglages</summary>
+      ${!D.admin && !D.essai && D.fin ? `<div class="carte" style="box-shadow:none;border:2px solid #ece7ef"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
       <details class="carte carte-donnees"><summary>Mes données et ma vie privée</summary>
         <p>Vos bilans et vos notes sont enregistrés <b>uniquement sur cet appareil</b> (ordinateur, tablette ou téléphone). Il n'y a ni compte, ni serveur : je ne les vois pas et ne peux pas les récupérer. Seuls un nom de famille et des prénoms sont demandés : n'ajoutez pas d'informations sensibles.</p>
         <p class="petit">Si vous changez d'appareil ou videz les données du navigateur, vous perdez l'historique, sauf si vous l'enregistrez avant. Sur le nouvel appareil, saisissez votre code, puis touchez « Récupérer une copie ».</p>
@@ -1509,17 +1509,8 @@
         ${c.email ? `<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>` : ''}
         ${c.telephone ? `<p><a href="tel:${esc(String(c.telephone).replace(/\s/g, ''))}">${esc(c.telephone)}</a></p>` : ''}
       </details>
-      </div>
-      <details class="carte"><summary>Conditions d'utilisation</summary>
-        <p>Étincelle et ses contenus (textes, activités, illustrations, méthode « QVE ») sont la propriété de BRILLE et protégés par le droit d'auteur.</p>
-        <ul>
-          <li>L'accès est <b>personnel</b> et réservé à la famille ou au groupe à qui le code a été remis.</li>
-          <li>Il est interdit de partager son code, de copier, de capturer pour diffuser, de republier ou de revendre les contenus.</li>
-          <li>L'accès peut être retiré en cas d'usage non conforme.</li>
-        </ul>
-        <p class="petit">Un filigrane au nom de votre accès apparaît sur les pages : il permet de retrouver l'origine d'un contenu diffusé sans autorisation.</p>
       </details>
-
+      </div>
       <p class="pied">Conçue et développée par ${esc(c.nom || 'BRILLE')}<br>© BRILLE · Étincelle · Tous droits réservés<br>${liensLegaux()}</p>
     </section>`;
   }
