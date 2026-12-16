@@ -871,3 +871,18 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
 .jour-simple .semaine-simple { margin: 26px 0 16px; }
 .jour-simple .rang-lien, .jour-simple .coup-pouce { margin-top: 20px; }
 .jour-simple .rang-lien.bilan, .jour-simple .coup-pouce { background: color-mix(in srgb, var(--puce) 22%, #fff); border-color: transparent; box-shadow: none; }
+
+/* Carte au trésor et coffre */
+.tresor-svg { width: 100%; height: 100%; display: block; }
+.coffre { margin-top: 10px; border-radius: 16px; background: #fff; }
+.coffre.ferme { padding: 12px; text-align: center; font-weight: 600; font-size: .9rem; background: rgba(255,255,255,.55); }
+.coffre summary { list-style: none; cursor: pointer; padding: 14px; text-align: center; font-weight: 700; min-height: 48px; }
+.coffre summary::-webkit-details-marker { display: none; }
+.coffre summary::after { content: none !important; }
+.coffre-in { padding: 0 14px 14px; text-align: center; }
+.coffre-in .btn { display: block; width: 100%; margin-top: 8px; }
+.coffre-in p { margin: 8px 0; text-align: center !important; }
+.coffre[open] .coffre-in { animation: coffre-ouvre .6s ease; }
+@keyframes coffre-ouvre { from { opacity: 0; transform: scale(.85) translateY(-8px); } 60% { transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .coffre[open] .coffre-in { animation: none; } }
+.tresor-impr.discret { display: block; width: 100%; margin-top: 8px; }

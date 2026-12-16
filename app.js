@@ -1092,7 +1092,7 @@
         ${type === 'carte' ? `<label>Nom et prénoms de la famille sur la carte <input type="text" id="impr-noms" maxlength="240" value="${esc(nomsCarte(pc))}" placeholder="Ex. Famille Martin : Léo et Inès"></label>` : '<span></span>'}
         ${type === 'mois' ? `<label>Mois à imprimer <select id="impr-mois">${moisDispo(p, data).map(m => `<option value="${m}">${nomMois(m)}</option>`).join('')}</select></label>` : ''}
         <button type="button" class="btn plein" id="impr-go">🖨️ Imprimer</button><button type="button" class="btn gris" id="impr-x">Fermer</button></div>
-      <p class="impr-aide">${type === 'bilan' || type === 'mois' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : (type === 'stickers' ? 'Idéal sur du papier autocollant A4 ; sinon, du papier épais et un bâton de colle. ' : 'Imprimez sur du papier A4, de préférence épais. ')}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
+      <p class="impr-aide">${type === 'bilan' || type === 'mois' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : (type === 'stickers' ? 'Idéal sur du papier autocollant A4 ; sinon, du papier épais et un bâton de colle. Choisissez « Taille réelle » ou « 100 % » pour que les cartes rentrent dans les cases de la carte au trésor. ' : 'Imprimez sur du papier A4, de préférence épais. ')}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
       <div class="impr-feuilles"></div>`;
     document.body.appendChild(ov); document.body.classList.add('impr-on');
     const zone = ov.querySelector('.impr-feuilles');
@@ -1108,7 +1108,7 @@
       let k = 1; mid.style.zoom = 1;
       while (cad.scrollHeight > cad.clientHeight + 1 && k > 0.55) { k -= 0.03; mid.style.zoom = k.toFixed(2); }
     };
-    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers() : type === 'bilan' ? htmlBilan(p, data) : type === 'mois' ? htmlMois(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
+    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers(data && data.petale) : type === 'tresor' ? htmlTresor(p) : type === 'bon' ? htmlBon(p) : type === 'bilan' ? htmlBilan(p, data) : type === 'mois' ? htmlMois(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
     dessiner();
     if (document.fonts) document.fonts.ready.then(ajuster);
     const sm = ov.querySelector('#impr-mois');
@@ -1429,13 +1429,73 @@
     </svg>`;
   }
   const cartesGagnees = () => D.petales.filter(p => p.ouvert).flatMap(p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id)).map(x => ({ p, x, nb: nbJoursFaits(x) }))).filter(o => o.nb >= SEUIL_CARTE);
-  function htmlStickers() {
-    const l = cartesGagnees(), pages = [];
+  function htmlStickers(seul) {
+    const l = cartesGagnees().filter(o => !seul || o.p.id === seul), pages = [];
     for (let i = 0; i < l.length; i += 9) pages.push(l.slice(i, i + 9));
     return pages.map((pg, n) => `<section class="impr-feuille stk-feuille"><h1>Mes cartes étincelles</h1>
       <p class="aff-sous">Découpez chaque carte le long du trait. Collez-la sur votre fleur d'aventure, dans un cahier ou sur le frigo.${pages.length > 1 ? ` (feuille ${n + 1} sur ${pages.length})` : ''}</p>
       <div class="stk-grille">${pg.map(o => autocollantCarte(o.p, o.x, o.nb)).join('')}</div>
       <p class="aff-sous stk-pied">${esc(nomsFamille() || 'Notre famille')} · © BRILLE, tous droits réservés</p></section>`).join('');
+  }
+
+  /* ----- Carte au trésor : une par pétale, 5 cases mystère, un coffre et un bon à remplir en famille ----- */
+  const TRESORS = {
+    emotions: ['une soirée cocon', 'une cabane de coussins, un plaid et un chocolat chaud'],
+    organisation: ['une matinée sans se presser', 'un petit-déjeuner de fête préparé ensemble'],
+    apprentissages: ['une sortie découverte choisie par l\'enfant', 'la bibliothèque, une ferme ou un musée'],
+    liens: ['un rendez-vous en tête à tête', 'une heure rien que le parent et l\'enfant'],
+    droits: ['la journée « c\'est moi qui décide »', 'l\'enfant choisit le menu, le jeu et le film'],
+    equilibre: ['un pique-nique sans écran', 'dehors quand il fait beau, par terre dans le salon l\'hiver'],
+    briller: ['une soirée spectacle', 'l\'enfant montre son talent, toute la famille applaudit']
+  };
+  const parchemin = (contenu, [fond, bord] = ['#f8ecd0', '#b98f58']) => `<section class="impr-feuille"><svg class="tresor-svg" viewBox="0 0 210 297" font-family="Quicksand, sans-serif" font-weight="700" fill="#5a3d24">
+    <rect x="5" y="5" width="200" height="287" rx="10" fill="${fond}" stroke="${bord}" stroke-width="1.2"/>${contenu}
+    <text x="105" y="288" text-anchor="middle" font-size="2.6" opacity=".75">© BRILLE, tous droits réservés · Rindra Tsiory</text></svg></section>`;
+  const enTetePetale = p => { const l = coupe(p.titre, 34, 2); return `<image href="p-${esc(p.id)}.png" x="100.5" y="30" width="9" height="9"/>${l.map((t, i) => `<text x="105" y="${46 + i * 6}" text-anchor="middle" font-size="5.6">${esc(t)}</text>`).join('')}`; };
+  const DECORS = {
+    emotions: ['L\'île des émotions', ['🌈', '🎈', '🐚', '🌴']],
+    organisation: ['Le village bien rangé', ['🏡', '⏰', '🌻', '🐓']],
+    apprentissages: ['La forêt des savoirs', ['🦉', '🌲', '✏️', '🍄']],
+    liens: ['La clairière des liens', ['🏕️', '🐝', '🌼', '🦊']],
+    droits: ['Le royaume des droits', ['🏰', '👑', '🐉', '🛡️']],
+    equilibre: ['La montagne du calme', ['🏔️', '🦋', '🌸', '🌙']],
+    briller: ['La galaxie des étoiles', ['🚀', '🪐', '⭐', '🛸']]
+  };
+  const melange = (h, k, base) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * k + base * (1 - k)).toString(16).padStart(2, '0')).join('');
+  function htmlTresor(p) {
+    const [nom, D4] = DECORS[p.id] || [p.titre, ['🧭', '⛵', '🐚', '🌴']];
+    const c = /^#[0-9a-f]{6}$/i.test(p.couleur) ? p.couleur : '#f49f4c', trait = melange(c, .5, 0), q = p.id === 'liens' ? '#e3c93a' : c;
+    const cases = [[18, 56], [134, 72], [20, 134], [134, 150], [24, 212]];
+    return parchemin(`<text x="105" y="24" text-anchor="middle" font-size="12">Notre carte au trésor</text>${enTetePetale({ id: p.id, titre: nom })}
+    <path d="M76 90 C105 70 108 100 134 104 C170 135 115 140 78 162 C100 187 110 168 134 184 C125 228 105 228 82 244 C105 278 125 278 158 256" fill="none" stroke="${trait}" stroke-width="1.3" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+    ${cases.map(([x, y], n) => `<rect x="${x}" y="${y}" width="58" height="68" rx="8" fill="#fffaf0" stroke="${trait}" stroke-width=".8" stroke-dasharray="2.6 2"/>
+      <text x="${x + 29}" y="${y + 43}" text-anchor="middle" font-size="32" fill="${q}">?</text>
+      <text x="${x + 29}" y="${y + 58}" text-anchor="middle" font-size="3.6" opacity=".7">Colle ta carte ici</text>
+      <circle cx="${x + 5}" cy="${y + 5}" r="7" fill="${esc(p.couleur)}" stroke="#fff" stroke-width="1"/><text x="${x + 5}" y="${y + 7.4}" text-anchor="middle" font-size="7">${n + 1}</text>`).join('')}
+    <text x="172" y="264" text-anchor="middle" font-size="27">🎁</text>
+    <text x="171" y="277" text-anchor="middle" font-size="4.6">Notre trésor nous attend…</text>
+    <text x="105" y="62" text-anchor="middle" font-size="10">${D4[0]}</text><text x="102" y="203" font-size="10">${D4[3]}</text><text x="184" y="55" font-size="10">${D4[1]}</text><text x="86" y="128" font-size="8">${D4[2]}</text>`, [melange(c, .28, 255), trait]);
+  }
+  function htmlBon(p) {
+    const T = TRESORS[p.id] || ['un moment en famille', 'à vous de l\'inventer'], idee = coupe(T[1], 46, 3);
+    const champ = (y, t) => `<text x="28" y="${y}" font-size="6">${t}</text><line x1="28" x2="182" y1="${y + 16}" y2="${y + 16}" stroke="#a0784a" stroke-width=".5" stroke-dasharray="1.6 1.6"/>`;
+    return parchemin(`<text x="105" y="24" text-anchor="middle" font-size="12">Notre trésor</text>${enTetePetale(p)}
+    <text x="105" y="94" text-anchor="middle" font-size="34">🎁</text>
+    <text x="105" y="116" text-anchor="middle" font-size="5.2">À nous de préparer notre moment :</text>
+    <text x="105" y="128" text-anchor="middle" font-size="7" fill="#a0522d">${esc(T[0])}</text>
+    ${idee.map((t, i) => `<text x="105" y="${141 + i * 6}" text-anchor="middle" font-size="4.6" font-weight="500">${esc(t)}</text>`).join('')}
+    <text x="105" y="162" text-anchor="middle" font-size="4.2" font-weight="500" opacity=".8">… ou inventons le nôtre !</text>
+    ${champ(184, 'Notre bon pour :')}${champ(216, 'On le vivra le :')}${champ(248, 'Qui prépare avec qui :')}`);
+  }
+  function coffreTresor(p, ok, total) {
+    const T = TRESORS[p.id] || ['un moment en famille', 'à vous de l\'inventer'];
+    const carte = `<button type="button" class="btn discret tresor-impr" data-type="tresor" data-id="${esc(p.id)}">🗺️ Imprimer notre carte au trésor</button>`;
+    if (ok < total) return `<div class="coffre ferme">🔒 Notre trésor s'ouvrira dans ${total - ok} carte${total - ok > 1 ? 's' : ''}</div>${carte}`;
+    return `<details class="coffre"><summary>🎁 Ouvrir notre trésor</summary><div class="coffre-in"><b>Bravo, vous avez ouvert votre trésor !</b>
+      <p>À vous de préparer votre moment : <b>${esc(T[0])}</b>.</p><p>Une idée : ${esc(T[1])}. Ou inventez le vôtre.</p>
+      <p>Vos 5 cartes sont découvertes : imprimez-les, découpez-les et collez-les sur votre carte au trésor.</p>
+      <button type="button" class="btn plein tresor-impr" data-type="stickers" data-id="${esc(p.id)}" data-petale="1">🃏 Imprimer nos 5 cartes</button>
+      <button type="button" class="btn plein tresor-impr" data-type="bon" data-id="${esc(p.id)}">🖨️ Imprimer notre bon</button></div></details>${carte}`;
   }
 
   /* ----- Ma collection de cartes ----- */
@@ -1448,7 +1508,7 @@
       return `<div class="coll-petale" style="--c:${p.couleur}"><h2><img src="p-${p.id}.png" alt="" width="32" height="32"> ${esc(p.titre)} <small>${ok}/${liste.length}</small></h2>
         <div class="coll-cartes">${liste.map(x => { const o = nbJoursFaits(x) >= SEUIL_CARTE; return o
           ? `<div class="coll-carte gagnee"><span aria-hidden="true">${dessinCarte(p, x)}</span><b>${esc(x.titre)}</b></div>`
-          : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div></div>`;
+          : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div>${coffreTresor(p, ok, liste.length)}</div>`;
     }).join('');
     return `<section class="vue">
       <h1><span class="surligne" style="--hl:var(--vert)">Ma collection</span></h1>
@@ -1458,7 +1518,7 @@
       <a class="btn discret cartes-retour" href="#/">← Retour à aujourd'hui</a>
     </section>`;
   }
-  function lierCartes() { const b = $app.querySelector('#cartes-impr'); if (b) b.addEventListener('click', () => { const o = D.petales.find(q => q.ouvert); if (o) ouvrirImpression('stickers', o.id); }); }
+  function lierCartes() { $app.querySelectorAll('.tresor-impr').forEach(t => t.addEventListener('click', () => ouvrirImpression(t.dataset.type, t.dataset.id, t.dataset.petale ? { petale: t.dataset.id } : undefined))); const b = $app.querySelector('#cartes-impr'); if (b) b.addEventListener('click', () => { const o = D.petales.find(q => q.ouvert); if (o) ouvrirImpression('stickers', o.id); }); }
 
   /* ----- Plus ----- */
   let invitationInstall = null;

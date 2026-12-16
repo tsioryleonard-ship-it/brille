@@ -412,7 +412,7 @@
           if (nb >= 5 && !S.cartes[id]) { S.cartes[id] = iso(new Date()); S.nCartes++; gain += 10; carte = true; }
         }
         gagner(gain, cb, 'mute');
-        if (carte) setTimeout(() => { sfx('niveau'); bandeau('Nouvelle carte gagnée ! 🃏', 'Elle rejoint votre collection.'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 1000);
+        if (carte) setTimeout(() => { sfx('niveau'); const pet = cle.split('@')[0].replace(/-\d+$/, ''), plein = Object.keys(S.cartes).filter(k => k.replace(/-\d+$/, '') === pet).length >= 5; if (plein) bandeau('🎁 Vos 5 cartes sont réunies !', 'Ouvrez votre trésor dans « Ma collection » pour les imprimer.'); else bandeau('Nouvelle carte gagnée ! 🃏', 'Elle rejoint votre collection.'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 1000);
       } else { bandeau('Déjà relevé 👏', 'Chaque essai compte !'); }
     } else {
       const id = idPetale(), aujourd = iso(new Date());
