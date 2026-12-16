@@ -815,3 +815,8 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 
 .coup-pouce li.cp-age, .coup-pouce li.cp-age span { font-weight: 400 !important; }
 .coup-pouce li.cp-age b { font-weight: 700 !important; }
+
+/* Menu « Les sept pétales » aux couleurs de la fleur */
+.ma-fleur details.carte.sept-petales { background: linear-gradient(110deg, #fbd5d7 0%, #fde3c6 17%, #fbf8d5 34%, #e3efd8 50%, #d9e6f5 67%, #e2ddf0 84%, #f3dfec 100%); border: none; }
+.ma-fleur details.sept-petales > summary { font-weight: 600; color: #2b2430; }
+.ma-fleur details.sept-petales[open] { background: linear-gradient(180deg, #fbd5d7 0, #fde3c6 24px, #fffdf8 70px); }

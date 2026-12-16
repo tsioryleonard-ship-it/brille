@@ -516,7 +516,7 @@
       <div class="fleur-carte"><div class="fleur-bloc">${fleurSVG()}</div></div>
       ${choix.length ? '<p class="petit fleur-aide" style="text-align:center;margin:-4px 0 14px">Touchez un pétale pour le découvrir ou le choisir 🌸</p>' : ''}
       ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
-      <details class="carte"><summary>Les sept pétales</summary><ul class="liste-petales">${lignes}</ul></details>
+      <details class="carte sept-petales"><summary>🌸 Les sept pétales</summary><ul class="liste-petales">${lignes}</ul></details>
       ${A ? rangLien(`#/petale/${A.p.id}/bilan`, '🖨️', 'Nos bilans et nos mots', 'Relire, imprimer la semaine ou le mois') : ''}
       ${choix.length ? rangLien('#/cartes', '🃏', 'Nos cartes gagnées', '') : ''}
       ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
