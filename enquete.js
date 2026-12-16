@@ -111,11 +111,6 @@
       }
       return;
     }
-    const bilan = document.getElementById('bilan');
-    if (!bilan || document.getElementById('enquete') || !actif()) return;
-    const carte = document.createElement('div');
-    carte.className = 'carte enquete'; carte.id = 'enquete'; carte.innerHTML = html();
-    bilan.after(carte); brancher(carte);
   };
 
   fetch('enquete.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(c => { cfg = c; poser(); }).catch(() => { });

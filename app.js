@@ -683,7 +683,7 @@
         ${notes ? `<ul class="liste-notes">${notes}</ul>` : ''}
       </details>
 
-      <details class="carte" data-sec="intro"${ouv(id, 'intro')}><summary>Pour y voir plus clair</summary><p style="margin:0">${esc(p.intro)}</p></details>
+      <details class="carte" data-sec="intro"${ouv(id, 'intro')}><summary>💛 Un mot pour vous, parent</summary><p style="margin:0">${esc(p.intro)}</p></details>
       </div></div>
       ${suivant && suivant !== p ? `<a class="btn discret plein" href="#/petale/${suivant.id}">Pétale suivant : ${esc(suivant.titre)} →</a>` : ''}
     </section>`;
