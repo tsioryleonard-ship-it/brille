@@ -812,3 +812,6 @@ body.verrouille .brand-nom { display: none; }
 .plus-liens a.rang-lien[href="#/aide"] { background: #d3eef5; }
 .plus-liens a.rang-lien[href="#/lumieres"] { background: #fff1b8; }
 details.carte.carte-donnees { background: #e4def2 !important; }
+
+.coup-pouce li.cp-age, .coup-pouce li.cp-age span { font-weight: 400 !important; }
+.coup-pouce li.cp-age b { font-weight: 700 !important; }
