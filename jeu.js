@@ -380,9 +380,9 @@
 
   /* ---------- Page « Aujourd'hui » : geste du jour ---------- */
   const BRAVOS = {
-    organisation: '🤝 Bravo, quelle belle équipe !', emotions: '❤️ Bravo, vos émotions ont eu leur place !',
+    organisation: '🤝 Bravo, quelle belle équipe !', emotions: '🤗 Bravo, vos émotions ont eu leur place !',
     apprentissages: '🌱 Bravo, vous grandissez ensemble !', liens: '💞 Bravo, votre lien grandit !',
-    droits: '⚖️ Bravo, chacun a été respecté !', equilibre: '🌿 Bravo, vous avez pris soin de vous !',
+    droits: '🙌 Bravo, chacun a été respecté !', equilibre: '🌿 Bravo, vous avez pris soin de vous !',
     briller: '✨ Bravo, vous avez brillé ensemble !'
   };
   function ameliorerSemaine() {

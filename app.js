@@ -1291,6 +1291,7 @@
     </details>`;
   }
   let courantJour = null;
+  const texteCarte = (p, d) => { const nb = nbJoursFaits(d); return dessinCarte(p, d) + (nb >= SEUIL_CARTE ? ' Carte gagnée !' : ` Carte à gagner · ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}`); };
   function vueSemaine(param, jr) {
     const A = petaleActif(); if (!A) return vueChoixPetale();
     const { p, debut } = A, L = defisDe(p), n = L.length; if (!n) return vueIntrouvable();
@@ -1338,6 +1339,7 @@
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
         <h2>${esc(g.titre)}</h2>
+        <p class="carte-a-gagner" style="display:table;margin:0 auto 12px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
         <p class="consigne">${esc(g.consigne)}</p>
         ${faconsHtml(g.facons || d.facons)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
@@ -1363,6 +1365,7 @@
       const S = charger(), cle = cleJour(d, i); if (c.checked) S.defisFaits[cle] = iso(new Date()); else delete S.defisFaits[cle]; sauver();
       const bande = $app.querySelector('.jpuces'); if (bande) bande.innerHTML = pucesSemaine(d, i, auj, debut, nj);
       const m = $app.querySelector('.jmsg'); if (m) m.textContent = messageSemaine(nbJoursFaits(d));
+      const g = $app.querySelector('.carte-a-gagner'), A = petaleActif(); if (g && A) g.textContent = texteCarte(A.p, d);
     });
   }
 
