@@ -1652,18 +1652,20 @@
         const fm = formuleDe(f);
         if (fm === 'fleur12') return ['1', 'Fleur entière · 12 mois', '#bdbdbd'];
         if (fm === 'fleur5') return ['2', 'Accès 5 ans', '#1a1a1a'];
-        if (fm === 'petale' || (f.petales || []).length === 1) { const id = f.petales[0], k = (D.vitrine || []).findIndex(v => v.id === id); return ['3' + String(k < 0 ? 99 : k).padStart(2, '0'), '1 pétale · ' + titreEnfant(id), k < 0 ? '' : D.vitrine[k].couleur]; }
+        if (fm === 'petale' || (f.petales || []).length === 1) { const id = f.petales[0], k = (D.vitrine || []).findIndex(v => v.id === id); return ['3', 'Pétales individuels', '#fff8d6']; }
         return ['4', 'Autres codes de vente'];
       }
       return ['5', 'Ateliers, familles et groupes', '#e9e9e9'];
     };
     const dossiers = {};
     carnet.familles.forEach((f, i) => { if (!f.actif) return; const [k, t, col] = categorie(f); (dossiers[k] = dossiers[k] || { titre: t, col: col || '', items: [] }).items.push([f, i]); });
+    const rangP = f => { const k = (D.vitrine || []).findIndex(v => v.id === f.petales[0]); return k < 0 ? 99 : k; };
+    if (dossiers['3']) dossiers['3'].items.sort((x, y) => rangP(x[0]) - rangP(y[0]));
     const cles = Object.keys(dossiers).sort();
     if (dossierActif && !dossiers[dossierActif]) dossierActif = '';
     const resumeDe = d => { const vend = d.items.some(([f]) => f.vente), envoyes = d.items.filter(([f]) => f.envoye).length, dispo = d.items.length - envoyes; return vend ? `<b>${dispo}</b> dispo · ${envoyes} envoyé${envoyes > 1 ? 's' : ''}` : `<b>${d.items.length}</b> accès`; };
     const tuiles = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">` + cles.map(k => { const d = dossiers[k]; return `<button type="button" class="tuile" data-k="${k}" aria-pressed="${dossierActif === k}" style="text-align:left;border:0;cursor:pointer;font:inherit;color:${d.col === '#1a1a1a' ? '#fff' : '#000'};padding:12px 14px;border-radius:16px;background:${d.col || '#fff'};box-shadow:0 2px 8px rgba(0,0,0,.08);${dossierActif === k ? 'outline:3px solid #f49f4c;outline-offset:2px' : ''}"><span style="display:block;font-weight:700;font-size:.92em">📁 ${esc(d.titre)}</span><span class="petit" style="display:block;margin-top:4px;color:inherit;opacity:.85">${resumeDe(d)}</span></button>`; }).join('') + `</div>`;
-    const contenuDossier = dossierActif ? `<div id="contenu-dossier" style="margin-top:16px"><h3 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px">📁 ${esc(dossiers[dossierActif].titre)} <button type="button" class="btn petit-btn gris" id="fermer-dossier">Fermer le dossier</button></h3><div class="grille-cartes">${dossiers[dossierActif].items.map(([f, i]) => ligneFam(f, i, /^3/.test(dossierActif) ? dossiers[dossierActif].col : '')).join('')}</div></div>` : '<p class="petit" style="margin-top:12px">Touchez un dossier pour voir ses codes.</p>';
+    const contenuDossier = dossierActif ? `<div id="contenu-dossier" style="margin-top:16px"><h3 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px">📁 ${esc(dossiers[dossierActif].titre)} <button type="button" class="btn petit-btn gris" id="fermer-dossier">Fermer le dossier</button></h3><div class="grille-cartes">${dossiers[dossierActif].items.map(([f, i]) => ligneFam(f, i, dossierActif === '3' ? ((D.vitrine || []).find(v => v.id === f.petales[0]) || {}).couleur || '' : '')).join('')}</div></div>` : '<p class="petit" style="margin-top:12px">Touchez un dossier pour voir ses codes.</p>';
     return `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Gérer les familles</span></h1>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start"><div style="display:flex;flex-direction:column;gap:14px">
