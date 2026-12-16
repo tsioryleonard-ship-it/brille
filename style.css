@@ -858,3 +858,6 @@ details.carte.carte-donnees { background: #e4def2 !important; }
   .jour-simple .defi h2 { font-size: 2.1rem; }
   .jour-simple .defi .consigne { font-size: 1.3rem; }
 }
+
+/* Saisie des commentaires en texte normal, pas en gras */
+textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
