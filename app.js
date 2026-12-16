@@ -545,6 +545,7 @@
         <textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea>
         <button class="btn plein" id="enregistrer" type="button" style="margin-top:14px">Enregistrer notre bilan</button>
         <button class="btn" id="imprimer-bilan" type="button" style="margin-top:10px">🖨️ Imprimer le bilan de la semaine</button>
+        <button class="btn" id="imprimer-mois" type="button" style="margin-top:10px">🗓️ Imprimer le bilan du mois</button>
         <p class="petit" style="margin:8px 0 0">Un bilan par semaine, à garder : chaque semaine peut être différente. Imprimez-le ou enregistrez-le en PDF pour l'archiver.</p>
         <p class="ok" id="retour-ok" role="status"></p>
         ${graphique(id, 'parent', 'Mon évolution')}
@@ -855,6 +856,78 @@
   }
   /* ---------- Bilan de la semaine, imprimable et archivable ---------- */
   const plusJours = (w, n) => { const [a, m, j] = w.split('-').map(Number), d = new Date(a, m - 1, j); d.setDate(d.getDate() + n); return iso(d); };
+  function htmlEvolution(p, data) {
+    const t = {};
+    bilansDe(p.id, 'parent').forEach(b => { (t[b.w] = t[b.w] || {}).p = b; });
+    bilansDe(p.id, 'enfant').forEach(b => { (t[b.w] = t[b.w] || {}).e = b; });
+    const c = t[data.sem] = t[data.sem] || {};            // la semaine imprimée, même si elle n'est pas encore enregistrée
+    if (data.parent || data.parent2) c.p = { s: data.parent || 0, s2: data.parent2 || 0 };
+    const ve = (data.v || []).filter(Boolean);
+    if (ve.length || data.enfant) c.e = { s: ve.length ? Math.round(ve.reduce((a, x) => a + x, 0) / ve.length) : data.enfant, k: data.k };
+    const sems = Object.keys(t).filter(w => t[w].p || t[w].e).sort();
+    if (sems.length < 2) return '';
+    const vus = sems.slice(-12), W = 520, H = 190, x = i => 40 + i * (W - 70) / (vus.length - 1), y = s => 150 - (s - 1) * 32;
+    const serie = (f, col, tirets, dy) => {
+      const pts = vus.map((w, i) => { const s = f(t[w]); return s ? [x(i), y(s) + dy] : null; }).filter(Boolean);
+      return (pts.length > 1 ? `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${tirets ? ' stroke-dasharray="6 5"' : ''}/>` : '') + pts.map(q => `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${col}"/>`).join('');
+    };
+    const pas = Math.ceil(vus.length / 6);
+    const svg = `<svg class="evo-courbe" viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe de l'évolution">${[1, 2, 3, 4, 5].map(s => `<line x1="34" x2="${W - 20}" y1="${y(s)}" y2="${y(s)}" stroke="#e4dfe8"/><text x="18" y="${y(s) + 4}" font-size="12" text-anchor="middle" fill="#6f6767">${s}</text>`).join('')}${vus.map((w, i) => (vus.length - 1 - i) % pas ? '' : `<text x="${x(i)}" y="178" font-size="10.5" text-anchor="middle" fill="#6f6767">${dateLongue(w).slice(0, 5)}</text>`).join('')}${serie(o => o.p && scoreDe(o.p), '#2f7f9d', false, -2.5)}${serie(o => o.e && o.e.s, '#d0646c', true, 2.5)}</svg>`;
+    const case_ = s => s ? `<span class="evo-case">${visage(s - 1)}${s} sur 5</span>` : '—';
+    const motDe = w => (w === data.sem && data.note) || (t[w].p && t[w].p.n) || (t[w].e && t[w].e.n) || '';
+    const poids = w => { const m = motDe(w); return 1 + (m ? 0.25 + 0.55 * Math.ceil(m.length / 85) : 0); };   // un commentaire prend de la place : pagination en conséquence
+    const pages = [[]]; let pris = 0;
+    sems.forEach(w => { const h = poids(w); if (pris + h > (pages.length > 1 ? 17 : 11) && pages[pages.length - 1].length) { pages.push([]); pris = 0; } pages[pages.length - 1].push(w); pris += h; });
+    return pages.map((l, n) => `<section class="impr-feuille bil evo" style="--pc:${p.couleur}">
+      <div class="bil-cadre">
+        <p class="bil-sur">Notre évolution${n ? ' (suite)' : ''}</p>
+        <h1>${esc(p.titre)}</h1>
+        <p class="bil-famille"><b>Notre famille :</b> ${esc(nomsFamille())}</p>
+        ${n ? '' : svg + '<p class="evo-leg"><span><i style="background:#2f7f9d"></i>Parent(s)</span><span><i style="background:#d0646c"></i>Enfant(s)</span></p>'}
+        <div class="bil-histo"><b>${n ? 'Nos semaines, la suite' : 'Toutes nos semaines'}</b><table><thead><tr><th>Semaine du</th><th>Parent(s)</th><th>Enfant(s)</th></tr></thead><tbody>${l.map(w => `<tr${motDe(w) ? ' class="avec-mot"' : ''}><td>${dateLongue(w)}</td><td>${t[w].p ? case_(scoreDe(t[w].p)) : '—'}</td><td>${t[w].e ? case_(t[w].e.s) : '—'}</td></tr>${motDe(w) ? `<tr class="evo-mot"><td colspan="3"><b>Notre mot :</b> ${esc(motDe(w))}</td></tr>` : ''}`).join('')}</tbody></table></div>
+        <p class="bil-pied">Chaque semaine peut être différente : ce qui compte, c'est le chemin parcouru ensemble. Avec deux parents ou plusieurs enfants, la note indiquée est la moyenne.<br>BRILLE · Étincelle · Rindra Tsiory · © BRILLE, tous droits réservés</p>
+      </div></section>`).join('');
+  }
+  const NOMS_MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const nomMois = m => NOMS_MOIS[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
+  function moisDispo(p, data) {
+    const l = new Set([data.sem.slice(0, 7)]);
+    ['parent', 'enfant'].forEach(q => bilansDe(p.id, q).forEach(b => l.add(b.w.slice(0, 7))));
+    return [...l].sort().reverse();
+  }
+  function htmlMois(p, data) {
+    const m = data.mois || data.sem.slice(0, 7), [an, mo] = m.split('-').map(Number), lundis = [];
+    for (let j = 1, fin = new Date(an, mo, 0).getDate(); j <= fin; j++) { const d = new Date(an, mo - 1, j); if (d.getDay() === 1) lundis.push(iso(d)); }
+    const par = {}, enf = {};
+    bilansDe(p.id, 'parent').forEach(b => { par[b.w] = b; if (b.w.slice(0, 7) === m && !lundis.includes(b.w)) lundis.push(b.w); });
+    bilansDe(p.id, 'enfant').forEach(b => { enf[b.w] = b; if (b.w.slice(0, 7) === m && !lundis.includes(b.w)) lundis.push(b.w); });
+    lundis.sort();
+    const petit = (s, lib) => `<span class="mois-v">${s ? visage(s - 1) : '<i>—</i>'}<span>${esc(lib)}</span></span>`;
+    const cases = lundis.map(w => {
+      let a = par[w], e = enf[w], mot = (a && a.n) || (e && e.n) || '';
+      if (w === data.sem) {                                 // la semaine en cours, même si elle n'est pas encore enregistrée
+        if (data.parent || data.parent2) a = { s: data.parent || 0, s2: data.parent2 || 0 };
+        if (data.enfant) e = { s: data.enfant, k: data.k, v: data.v };
+        mot = data.note || mot;
+      }
+      const vis = [];
+      if (a && a.s2) vis.push(petit(a.s, 'Parent 1'), petit(a.s2, 'Parent 2')); else vis.push(petit(a && a.s, 'Parent'));
+      const v = ((e && e.v) || []).slice(0, e && e.k);
+      if (e && v.length > 1) v.forEach((x, i) => vis.push(petit(x, nomEnfant(i, e.k))));
+      else vis.push(petit(e && e.s, e && e.k > 1 ? e.k + ' enfants' : 'Enfant'));
+      return `<div class="mois-case"><div class="mois-g"><b>Semaine du ${dateLongue(w).slice(0, 5)}</b><div class="mois-vs${vis.length > 12 ? ' tres' : vis.length > 4 ? ' serre' : ''}">${vis.join('')}</div></div>
+        <div class="mois-d"><b>Notre mot</b>${mot ? `<p>${esc(mot)}</p>` : '<i></i><i></i><i></i>'}</div></div>`;
+    }).join('');
+    return `<section class="impr-feuille bil mois" style="--pc:${p.couleur}">
+      <div class="bil-cadre">
+        <div class="bil-tete"><img class="bil-logo" src="logo-brille.png" alt="BRILLE"><img class="bil-icone" src="p-${esc(p.id)}.png" alt=""></div>
+        <p class="bil-sur">Notre mois de ${nomMois(m)}</p>
+        <h1>${esc(p.titre)}</h1>
+        <p class="bil-famille"><b>Notre famille :</b> ${esc(nomsFamille())}</p>
+        <div class="mois-cases">${cases}</div>
+        <p class="bil-pied">Chaque semaine peut être différente : ce qui compte, c'est le chemin parcouru ensemble.<br>BRILLE · Étincelle · Rindra Tsiory · © BRILLE, tous droits réservés</p>
+      </div></section>`;
+  }
   function htmlBilan(p, data) {
     const noms = nomsFamille(), sem = data.sem, k = Math.min(MAX_ENFANTS, Math.max(1, data.k || 1));
     const grand = k > 3, dense = grand;                    // familles nombreuses : les enfants passent sur toute la largeur, en grille
@@ -863,10 +936,7 @@
     const vv = (data.v || []).slice(0, k);
     const rangsBil = vv.length > 1 ? `<div class="bil-rangs${grand ? ' dense' : ''}" style="--cols:${cols};--fs:${fs}mm">${vv.map((x, i) => `<div class="bil-rang">${x ? visage(x - 1) : '<div class="bil-rien">—</div>'}<b>${esc(nomEnfant(i, k))}</b><span>${x ? VISAGES[x - 1].t : 'Pas de réponse'}</span></div>`).join('')}</div>` : gros(data.enfant);
     const rangsParents = data.parent2 ? `<div class="bil-rangs par">${[['Parent 1', data.parent], ['Parent 2', data.parent2]].map(([n, x]) => `<div class="bil-rang">${x ? visage(x - 1) : '<div class="bil-rien">—</div>'}<b>${n}</b><span>${x ? VISAGES[x - 1].t : 'Pas de réponse'}</span></div>`).join('')}</div>` : gros(data.parent);
-    const avant = {};
-    bilansDe(p.id, 'parent').forEach(b => { if (b.w !== sem) (avant[b.w] = avant[b.w] || {}).p = b; });
-    bilansDe(p.id, 'enfant').forEach(b => { if (b.w !== sem) (avant[b.w] = avant[b.w] || {}).e = b; });
-    const lignes = Object.keys(avant).sort().reverse().slice(0, dense ? 2 : 8).map(w => { const a = avant[w]; return `<tr><td>${dateLongue(w)}</td><td>${a.p ? (a.p.s2 ? 'Parent 1 : ' + (a.p.s || '—') + ' · Parent 2 : ' + a.p.s2 : a.p.s + ' sur 5') : '—'}</td><td>${a.e ? a.e.s + ' sur 5' + (a.e.k > 1 ? ' · ' + a.e.k + ' enfants' : '') : '—'}</td></tr>`; }).join('');
+    const evolution = htmlEvolution(p, data);
     return `<section class="impr-feuille bil${dense ? ' dense' : ''}" style="--pc:${p.couleur}">
       <div class="bil-cadre">
         <div class="cert-bandeau">${D.petales.map(x => `<i style="background:${x.couleur}"></i>`).join('')}</div>
@@ -880,9 +950,9 @@
           <div class="bil-bloc"><span class="bil-tag">${k > 1 ? 'Mes enfants · ' + k + ' ont répondu' : 'Mon enfant'}</span><p class="bil-q">${esc(p.questionEnfant)}</p>${rangsBil}</div>
         </div>
         <div class="bil-note"><b>Un mot pour nous</b>${data.note ? `<p>${esc(data.note)}</p>` : ''}<i></i><i></i></div>
-        <div class="bil-histo"><b>Les semaines précédentes</b>${lignes ? `<table><thead><tr><th>Semaine du</th><th>Parent</th><th>Enfant(s)</th></tr></thead><tbody>${lignes}</tbody></table>` : '<p>Premier bilan de ce pétale : bravo, c\'est le début de votre histoire !</p>'}</div>
+        <div class="bil-histo">${evolution ? '<p>Notre évolution semaine après semaine est à la page suivante.</p>' : '<b>Notre évolution</b><p>Premier bilan de ce pétale : bravo, c\'est le début de votre histoire !</p>'}</div>
         <p class="bil-pied">Un bilan par semaine, à garder : chaque semaine peut être différente.${k > 1 ? ' Plusieurs enfants : le faire en groupe, c\'est ça aussi, une famille épanouie ensemble.' : ''}<br>BRILLE · Étincelle · usage personnel</p>
-      </div></section>`;
+      </div></section>${evolution}`;
   }
   function ouvrirImpression(type, id, data) {
     if (document.querySelector('.impr-ov')) return;
@@ -891,18 +961,29 @@
     const ov = document.createElement('div'); ov.className = 'impr-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     ov.innerHTML = `<div class="impr-bar">
         ${type === 'carte' ? `<label>Nom et prénoms de la famille sur la carte <input type="text" id="impr-noms" maxlength="240" value="${esc(nomsCarte(pc))}" placeholder="Ex. Famille Martin : Léo et Inès"></label>` : '<span></span>'}
+        ${type === 'mois' ? `<label>Mois à imprimer <select id="impr-mois">${moisDispo(p, data).map(m => `<option value="${m}">${nomMois(m)}</option>`).join('')}</select></label>` : ''}
         <button type="button" class="btn plein" id="impr-go">🖨️ Imprimer</button><button type="button" class="btn gris" id="impr-x">Fermer</button></div>
-      <p class="impr-aide">${type === 'bilan' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : (type === 'stickers' ? 'Idéal sur du papier autocollant A4 ; sinon, du papier épais et un bâton de colle. ' : 'Imprimez sur du papier A4, de préférence épais. ')}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
+      <p class="impr-aide">${type === 'bilan' || type === 'mois' ? 'Pour l\'archiver : dans la fenêtre d\'impression, choisissez « Enregistrer au format PDF », ou imprimez sur du papier A4 et rangez la feuille dans un classeur. ' : (type === 'stickers' ? 'Idéal sur du papier autocollant A4 ; sinon, du papier épais et un bâton de colle. ' : 'Imprimez sur du papier A4, de préférence épais. ')}Dans la fenêtre d'impression, choisissez « Marges : aucune » et cochez « Graphiques d'arrière-plan » pour garder les couleurs.</p>
       <div class="impr-feuilles"></div>`;
     document.body.appendChild(ov); document.body.classList.add('impr-on');
     const zone = ov.querySelector('.impr-feuilles');
     const ajuster = () => {                               // réduit le milieu de la carte si les textes sont longs, pour que tout tienne sur la page
+      zone.querySelectorAll('.mois-case').forEach(c => {   // bilan du mois : rien ne doit être coupé, on réduit le texte ou les visages si besoin
+        [[c.querySelector('.mois-d'), c.querySelector('.mois-d p')], [c.querySelector('.mois-g'), c.querySelector('.mois-vs')]].forEach(([boite, el]) => {
+          if (!boite || !el) return;
+          let z = 1; el.style.zoom = 1;
+          while (boite.scrollHeight > boite.clientHeight + 1 && z > 0.45) { z -= 0.04; el.style.zoom = z.toFixed(2); }
+        });
+      });
       const cad = zone.querySelector('.cert-cadre'), mid = zone.querySelector('.cert-mid'); if (!cad || !mid) return;
       let k = 1; mid.style.zoom = 1;
       while (cad.scrollHeight > cad.clientHeight + 1 && k > 0.55) { k -= 0.03; mid.style.zoom = k.toFixed(2); }
     };
-    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers() : type === 'bilan' ? htmlBilan(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
+    const dessiner = () => { zone.innerHTML = type === 'carte' ? htmlCarte(p, pc) : type === 'petales' ? htmlPetales() : type === 'stickers' ? htmlStickers() : type === 'bilan' ? htmlBilan(p, data) : type === 'mois' ? htmlMois(p, data) : htmlAffiche(); const z = Math.min(1, (innerWidth - 24) / 794); zone.style.setProperty('--z', z); ajuster(); };
     dessiner();
+    if (document.fonts) document.fonts.ready.then(ajuster);
+    const sm = ov.querySelector('#impr-mois');
+    if (sm) { sm.value = data.sem.slice(0, 7); sm.addEventListener('change', () => { data.mois = sm.value; dessiner(); }); }
     const nm = ov.querySelector('#impr-noms');
     if (nm) nm.addEventListener('input', () => { const v = nm.value.trim().slice(0, 240); pc.noms = v === nomsFamille() ? '' : v; sauver(); dessiner(); });
     const fermer = () => { ov.remove(); pg.remove(); document.body.classList.remove('impr-on'); document.removeEventListener('keydown', cle); const t = $app.querySelector('#pc-noms'); if (t) t.value = nomsCarte(pc); };
@@ -965,6 +1046,9 @@
       if (!choix.parent && !choix.parent2 && !choix.enfant) { ok.style.color = '#a33'; ok.textContent = 'Choisissez au moins un visage, pour vous ou pour votre enfant, avant d\'imprimer.'; return; }
       ok.textContent = '';
       ouvrirImpression('bilan', id, { sem, parent: choix.parent, parent2: choix.parent2, enfant: choix.enfant, k: lireNb(), v: vE.slice(0, lireNb()), note: $app.querySelector('#note').value.trim() });
+    });
+    $app.querySelector('#imprimer-mois').addEventListener('click', () => {
+      ouvrirImpression('mois', id, { sem, parent: choix.parent, parent2: choix.parent2, enfant: choix.enfant, k: lireNb(), v: vE.slice(0, lireNb()), note: $app.querySelector('#note').value.trim() });
     });
     $app.querySelector('#enregistrer').addEventListener('click', () => {
       const ok = $app.querySelector('#retour-ok');

@@ -643,3 +643,49 @@ body.verrouille .brand-nom { display: none; }
 .choix-petale{background:#fff;border-radius:16px;padding:8px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(0,0,0,.08);max-width:100%;box-sizing:border-box}
 .choix-petale summary{cursor:pointer;line-height:1.4}
 @media(max-width:560px){.choix-p{flex:0 0 calc(50% - 5px)}.choix-p:last-child:nth-child(odd){flex-basis:100%}}
+
+/* ===== page « Notre évolution » du bilan imprimé ===== */
+.bil.evo .bil-sur { margin-top: 6mm !important; }
+.bil.evo .bil-famille { margin-top: 5mm !important; }
+.evo-courbe { width: 100%; height: auto; flex: none; }
+.evo-leg { display: flex; gap: 10mm; justify-content: center; font-size: 10pt; margin: 1mm 0 0; }
+.evo-leg span { display: inline-flex; align-items: center; gap: 2mm; }
+.evo-leg i { width: 4mm; height: 4mm; border-radius: 50%; }
+.evo-case { display: inline-flex; align-items: center; gap: 2mm; }
+.evo-case svg { width: 6mm; height: 6mm; }
+.bil-histo tr.avec-mot td { border-bottom: 0; }
+.bil-histo td.evo-mot, .bil-histo tr.evo-mot td { padding-top: 0; font-size: 9pt; line-height: 1.35; color: #4f4848; overflow-wrap: anywhere; }
+
+/* ===== bilan du mois : une page, une case par semaine ===== */
+.bil.mois .bil-cadre { padding: 4mm 10mm 4mm; }
+.bil.mois .bil-tete { margin-top: 0; }
+.bil.mois .bil-logo { height: 11mm; }
+.bil.mois .bil-icone { height: 16mm; width: 16mm; }
+.bil.mois h1 { font-size: 26pt; }
+.impr-feuille .bil.mois p.bil-famille, .bil.mois .bil-famille { margin: 3mm 0 3mm !important; font-size: 11pt !important; }
+.mois-cases { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2.5mm; margin-bottom: 2.5mm; }
+.mois-case { flex: 1 1 0; min-height: 0; max-height: 46mm; display: grid; grid-template-columns: 58mm 1fr; border: .4mm solid var(--pc); border-radius: 4mm; overflow: hidden; text-align: left; }
+.mois-g { background: color-mix(in srgb, var(--pc) 16%, #fff); padding: 2.5mm 3mm; display: flex; flex-direction: column; gap: 2mm; justify-content: center; }
+.mois-g > b { font-size: 10pt; text-align: center; }
+.mois-vs { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5mm 2mm; }
+.mois-v { display: flex; flex-direction: column; align-items: center; width: 16mm; }
+.mois-v svg { width: 9mm; height: 9mm; }
+.mois-v i { width: 9mm; height: 9mm; display: grid; place-items: center; font-style: normal; color: #999; }
+.mois-v span { font-size: 7pt; color: #6f6767; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.mois-d { padding: 2.5mm 4mm; min-width: 0; }
+.mois-d b { font-size: 9pt; color: #6f6767; }
+.impr-feuille .mois-d p { text-align: left; margin: 1mm 0 0; font-size: 10pt; line-height: 1.35; overflow-wrap: anywhere; }
+.mois-d i { display: block; border-bottom: .3mm solid #cfc9d6; height: 8mm; }
+#impr-mois { font: inherit; padding: 8px 10px; border-radius: 12px; border: 2px solid #e4dcec; background: #fff; }
+.mois-g, .mois-d { min-height: 0; overflow: hidden; }
+.mois-case { grid-template-rows: minmax(0, 1fr); }
+.mois-vs.serre, .mois-vs.tres { gap: 1mm; }
+.mois-vs.serre .mois-v { width: 12mm; }
+.mois-vs.serre svg, .mois-vs.serre .mois-v i { width: 7.5mm; height: 7.5mm; }
+.mois-vs.serre .mois-v span { font-size: 6.5pt; }
+.mois-vs.tres { gap: .6mm; }
+.mois-vs.tres .mois-v { width: 8.2mm; }
+.mois-vs.tres svg, .mois-vs.tres .mois-v i { width: 5.5mm; height: 5.5mm; }
+.mois-vs.tres .mois-v span { font-size: 5pt; }
+/* commentaires imprimés : texte justifié */
+.impr-feuille .bil-note p, .impr-feuille .mois-d p, .impr-feuille .bil-histo tr.evo-mot td { text-align: justify !important; }
