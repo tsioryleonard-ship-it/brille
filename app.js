@@ -1329,12 +1329,12 @@
     courantJour = { d, i, auj, debut, nj };
     const etiquette = i === auj ? 'Le défi du jour' : 'À rattraper · ' + nomJourDe(debut, nj, i);
     const we = ens && [0, 6].includes(new Date().getDay());
-    return `<section class="vue jour-simple">
+    return `<section class="vue jour-simple" style="--puce:${esc(couleur)}">
       <aside class="bienvenue-simple" aria-label="Bienvenue">
         <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
         <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
-      <div class="defi" style="background:${couleur}">
+      <div class="defi" data-p="${esc(p.id)}" style="background:${couleur}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
         <h2>${esc(g.titre)}</h2>

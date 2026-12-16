@@ -863,3 +863,11 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
 
 .jour-petale.haut { margin: 0 0 10px; color: #2b2b2b; font-weight: 600; }
+
+/* Aujourd'hui : harmonie (16 déc. 2026) — couleur du pétale, Bienvenue côte à côte, plus d'espace */
+.jour-simple .bienvenue-simple { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; }
+.jour-simple .bienvenue-simple h1, .jour-simple .bienvenue-simple h1 .av-brille { font-size: 1.6rem !important; margin: 0; }
+.jour-simple .bienvenue-simple p.lien-fort { margin: 0; padding: 6px 11px; font-size: .88rem; white-space: nowrap; }
+.jour-simple .semaine-simple { margin: 26px 0 16px; }
+.jour-simple .rang-lien, .jour-simple .coup-pouce { margin-top: 20px; }
+.jour-simple .rang-lien.bilan, .jour-simple .coup-pouce { background: color-mix(in srgb, var(--puce) 22%, #fff); border-color: transparent; box-shadow: none; }

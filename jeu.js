@@ -373,10 +373,16 @@
   }
 
   /* ---------- Page « Aujourd'hui » : geste du jour ---------- */
+  const BRAVOS = {
+    organisation: '🤝 Bravo, quelle belle équipe !', emotions: '❤️ Bravo, vos émotions ont eu leur place !',
+    apprentissages: '🌱 Bravo, vous grandissez ensemble !', liens: '💞 Bravo, votre lien grandit !',
+    droits: '⚖️ Bravo, chacun a été respecté !', equilibre: '🌿 Bravo, vous avez pris soin de vous !',
+    briller: '✨ Bravo, vous avez brillé ensemble !'
+  };
   function ameliorerSemaine() {
     const defi = app.querySelector('.defi'), cb = document.getElementById('fait'); if (!defi || !cb || defi.querySelector('.jeu-defi')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn plein jeu-defi';
-    const maj = () => { b.innerHTML = cb.checked ? '✅ Fait en famille, bravo !' : 'On l\'a fait ✨'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
+    const maj = () => { b.innerHTML = cb.checked ? (BRAVOS[defi.dataset.p] || '✅ Fait en famille, bravo !') : 'On l\'a fait ✨'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
     b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { cb.click(); });
     cb.addEventListener('change', maj); maj();
     defi.insertBefore(b, defi.querySelector('.coche'));
