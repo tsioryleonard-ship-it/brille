@@ -514,11 +514,11 @@
     return `<section class="vue ma-fleur">
       <h1><span class="surligne" style="--hl:var(--vert)">Ma fleur</span></h1>
       <div class="fleur-carte"><div class="fleur-bloc">${fleurSVG()}</div></div>
-      ${choix.length ? `<details class="carte choix-petale"${A ? '' : ' open'}><summary><span>${A ? 'Notre pétale : <b>' + esc(A.p.titre) + '</b>' : 'Choisir notre pétale du moment'}</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
+      ${choix.length ? `<details class="carte choix-petale"${A ? '' : ' open'}><summary><span>${A ? 'Changer de pétale' : 'Choisir notre pétale'}</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
       <details class="carte"><summary>Les sept pétales</summary><ul class="liste-petales">${lignes}</ul></details>
       ${A ? rangLien(`#/petale/${A.p.id}/bilan`, '🖨️', 'Nos bilans et nos mots', 'Relire, imprimer la semaine ou le mois') : ''}
       ${choix.length ? rangLien('#/cartes', '🃏', 'Nos cartes gagnées', '') : ''}
-      ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '⭐', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
+      ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
     </section>`;
   }
   function lierMaFleur() {
@@ -635,6 +635,9 @@
     const notes = bilansDe(id, 'parent').filter(b => b.n).slice(-3).reverse().map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
     return `<section class="vue" style="--puce:${p.couleur}">
       <a class="retour" href="#/fleur">← Ma fleur</a>
+      ${petalesChoisissables().some(x => x.id === p.id) ? (petaleActif() && petaleActif().p.id === p.id
+        ? '<a class="btn plein vivre-petale" href="#/">Voir le défi du jour</a>'
+        : `<button type="button" class="btn plein vivre-petale" data-vivre="${esc(p.id)}">Choisir ce pétale et voir ses défis</button>`) : ''}
       <div class="grille2"><div>
       <div class="hero-petale" style="background:${p.couleur}">
         <div class="icone"><img src="p-${p.id}.png" alt=""></div>
@@ -1276,9 +1279,13 @@
     const auj = nj % 7, i = (jr !== undefined && jr >= 0 && jr <= auj) ? jr : auj;
     const g = geste(d, i), F = charger().defisFaits || {}, fait = !!F[cleJour(d, i)], nb = nbJoursFaits(d);
     courantJour = { d, i, auj, debut, nj };
-    const etiquette = i === auj ? 'Aujourd\'hui, en famille' : 'À rattraper · ' + nomJourDe(debut, nj, i);
+    const etiquette = i === auj ? 'Le défi du jour' : 'À rattraper · ' + nomJourDe(debut, nj, i);
     const we = ens && [0, 6].includes(new Date().getDay());
     return `<section class="vue jour-simple">
+      <aside class="bienvenue-simple" aria-label="Bienvenue">
+        <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
+        <p>Le lien avant tout.</p>
+      </aside>
       <div class="defi" style="background:${couleur}">
         <span class="etiquette">${etiquette} · ${esc(g.duree)}</span>
         <h2>${esc(g.titre)}</h2>
@@ -1290,9 +1297,9 @@
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
-      ${rangLien(`#/petale/${p.id}/bilan`, '💛', 'Notre bilan de la semaine', 'Des visages et un petit mot')}
+      ${rangLien(`#/petale/${p.id}/bilan`, '📝', 'Notre bilan de la semaine', 'Des visages et un petit mot')}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
-      <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · <a href="#/fleur">changer</a></p>
+      <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · <a href="#/fleur/choix">changer</a></p>
     </section>`;
   }
   function lierSemaine() {
@@ -1386,7 +1393,7 @@
       <p class="petit" style="margin-top:0">${gagnees} carte${gagnees > 1 ? 's' : ''} sur ${total}. Une carte se gagne chaque semaine, dès ${SEUIL_CARTE} jours vécus en famille.</p>
       ${blocs}
       ${gagnees ? '<button type="button" class="btn plein" id="cartes-impr">🖨️ Imprimer mes cartes</button>' : ''}
-      <a class="btn discret" href="#/semaine">← Retour à aujourd'hui</a>
+      <a class="btn discret cartes-retour" href="#/">← Retour à aujourd'hui</a>
     </section>`;
   }
   function lierCartes() { const b = $app.querySelector('#cartes-impr'); if (b) b.addEventListener('click', () => { const o = D.petales.find(q => q.ouvert); if (o) ouvrirImpression('stickers', o.id); }); }
@@ -2026,7 +2033,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     if (secDemandee === 'parcours' || secDemandee === 'ensemble') sectionsOuvertes.add(param + ':' + secDemandee);
     if ((!r && departAProposer()) || r === 'demarrer') { html = vueDemarrer(); tab = 'semaine'; apres = lierDemarrer; }
     else if (!r && petalesChoisissables().length) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
-    else if (!r || r === 'fleur') { html = vueMaFleur(); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
+    else if (!r || r === 'fleur') { html = vueMaFleur(); if (param === 'choix') html = html.replace('<details class="carte choix-petale">', '<details class="carte choix-petale" open>'); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
     else if (r === 'famille') { html = vueFamille(); tab = 'plus'; apres = lierFamille; titre = 'Ma famille · Étincelle'; }
     else if (r === 'lumieres') { html = vueLumieres(); tab = 'plus'; titre = 'Pourquoi ces lumières · Étincelle'; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
@@ -2049,6 +2056,11 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     premiere = false;
   }
   window.addEventListener('hashchange', rendre);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-vivre]'); if (!b) return;
+    const S = charger(); S.actif = { id: b.dataset.vivre, debut: iso(jour(new Date())) }; sauver();
+    location.hash = '#/';
+  });
   (() => {                                                // trois onglets : Aujourd'hui, Ma fleur, Plus
     const nav = document.querySelector('.tabbar'); if (!nav) return;
     const f = nav.querySelector('[data-tab=fleur]'), s = nav.querySelector('[data-tab=semaine]'); if (!f || !s) return;
