@@ -849,3 +849,12 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 @media screen and (min-width: 1100px) {
   .acces, .achat, .jour-simple, .ma-fleur, .dp { max-width: min(1500px, 90%); }
 }
+
+/* Tablette : « Aujourd'hui » occupe toute la hauteur, le défi prend la place restante */
+@media screen and (min-width: 700px) and (min-height: 900px) {
+  .jour-simple { display: flex; flex-direction: column; min-height: calc(100vh - 195px); min-height: calc(100dvh - 195px); }
+  .jour-simple .defi { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .jour-simple .defi > .etiquette { align-self: center; }
+  .jour-simple .defi h2 { font-size: 2.1rem; }
+  .jour-simple .defi .consigne { font-size: 1.3rem; }
+}
