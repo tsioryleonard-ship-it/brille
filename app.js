@@ -1401,6 +1401,17 @@
           <circle cx="82" cy="30" r="12" fill="#8cc36b"/><path d="M76 30l4 4 8-8" fill="none" stroke="#fff" stroke-width="3.4"/></g>${visageCarte(50, 62)}`;
     }
   }
+  /* Une illustration par défi (dans l'ordre : -1 à -5), l'icône du pétale dans le coin. */
+  const DESSINS_CARTES = {
+    emotions: ['⛅', '🎈', '🎨', '🤗', '🎵'],
+    organisation: ['🎒', '🎶', '⏱️', '👟', '👏'],
+    apprentissages: ['🎓', '💬', '🤔', '📖', '💪'],
+    liens: ['👑', '😂', '🍝', '📸', '🤫'],
+    droits: ['⚖️', '🗳️', '✋', '🛡️', '👂'],
+    equilibre: ['☕', '🌳', '🐱', '🚶', '🌙'],
+    briller: ['🏆', '🚀', '🎤', '🦸', '⚡']
+  };
+  const dessinCarte = (p, x) => (DESSINS_CARTES[p.id] || [])[Number((/-(\d+)$/.exec(x.id) || [])[1]) - 1] || '🃏';
   /* Une carte étincelle = un sticker rectangulaire à découper (58 x 68 mm). Doré si les 7 jours ont été vécus. */
   function autocollantCarte(p, x, nb) {
     const or = nb >= 7, l = coupe(x.titre, 17, 4);
@@ -1409,7 +1420,9 @@
     return `<svg viewBox="0 0 200 234" class="stk" role="img" aria-label="Carte ${esc(x.titre)}">
       <rect x="3" y="3" width="194" height="228" rx="26" fill="#fff" stroke="${or ? '#e0a400' : '#8d8795'}" stroke-width="${or ? 5 : 2.4}"${or ? '' : ' stroke-dasharray="9 7"'}/>
       <rect x="12" y="12" width="176" height="210" rx="20" fill="${p.couleur}" fill-opacity=".38"/>
-      <g transform="translate(36 18) scale(1.28)">${personnage(p.id, p.couleur)}</g>
+      <circle cx="92" cy="84" r="54" fill="#fff" fill-opacity=".75"/>
+      <text x="92" y="109" text-anchor="middle" font-size="72">${dessinCarte(p, x)}</text>
+      <image href="p-${esc(p.id)}.png" x="142" y="97" width="42" height="42"/>
       <rect x="18" y="146" width="164" height="62" rx="18" fill="#fff"/>
       ${l.slice(0, 3).map((t, i) => `<text x="100" y="${(y0 + i * ih).toFixed(1)}" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="${fs}" font-weight="700" fill="#2E2A2A">${esc(t)}</text>`).join('')}
       <text x="100" y="222" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="600" fill="${or ? '#b07d00' : '#6f6767'}">${or ? '★ 7 jours sur 7 · © BRILLE' : 'Étincelle · © BRILLE'}</text>
@@ -1434,7 +1447,7 @@
       const liste = p.defis.slice().sort((a, b) => a.id.localeCompare(b.id)), ok = liste.filter(x => nbJoursFaits(x) >= SEUIL_CARTE).length;
       return `<div class="coll-petale" style="--c:${p.couleur}"><h2><img src="p-${p.id}.png" alt="" width="32" height="32"> ${esc(p.titre)} <small>${ok}/${liste.length}</small></h2>
         <div class="coll-cartes">${liste.map(x => { const o = nbJoursFaits(x) >= SEUIL_CARTE; return o
-          ? `<div class="coll-carte gagnee"><span aria-hidden="true">🃏</span><b>${esc(x.titre)}</b></div>`
+          ? `<div class="coll-carte gagnee"><span aria-hidden="true">${dessinCarte(p, x)}</span><b>${esc(x.titre)}</b></div>`
           : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div></div>`;
     }).join('');
     return `<section class="vue">
