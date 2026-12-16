@@ -317,7 +317,7 @@
       return `<a href="#/petale/${p.id}" class="petale${p.ouvert ? '' : ' ferme'}" aria-label="${esc(lab)}">
         <g class="forme" transform="translate(${f.cx} ${f.cy}) scale(${s}) translate(${-f.cx} ${-f.cy})">
           <path d="${f.d}" fill="${p.couleur}"/>
-          <image href="p-${p.id}.png" x="${ic.x}" y="${ic.y}" width="${ic.w}" height="${ic.h}"${ic.rot ? ` transform="rotate(${ic.rot} ${ic.x + ic.w / 2} ${ic.y + ic.h / 2})"` : ''} style="pointer-events:none"/>
+          <image href="p-${p.id}.png" x="${ic.x + ic.w / 2 - 102}" y="${ic.y + ic.h / 2 - 102}" width="204" height="204" style="pointer-events:none"/>
           <circle cx="${t.x}" cy="${t.y}" r="${t.r}" fill="#fff"/>
           ${!p.ouvert ? `<g transform="translate(${t.x} ${t.y}) scale(1.15)" style="pointer-events:none"><rect x="-9" y="-3" width="18" height="14" rx="3.5" fill="#8d8795"/><path d="M-5.2 -3 v-4.2 a5.2 5.2 0 0 1 10.4 0 v4.2" fill="none" stroke="#8d8795" stroke-width="3" stroke-linecap="round"/></g>` : b ? `<text x="${t.x}" y="${t.y}" text-anchor="middle" dominant-baseline="central" font-family="Quicksand, sans-serif" font-weight="600" font-size="46" fill="#000" style="pointer-events:none">${b.s}</text>` : ''}
         </g>
@@ -514,7 +514,8 @@
     return `<section class="vue ma-fleur">
       <h1><span class="surligne" style="--hl:var(--vert)">Ma fleur</span></h1>
       <div class="fleur-carte"><div class="fleur-bloc">${fleurSVG()}</div></div>
-      ${choix.length ? `<details class="carte choix-petale"${A ? '' : ' open'}><summary><span>${A ? 'Changer de pétale' : 'Choisir notre pétale'}</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
+      ${choix.length ? '<p class="petit fleur-aide" style="text-align:center;margin:-4px 0 14px">Touchez un pétale pour le découvrir ou le choisir 🌸</p>' : ''}
+      ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
       <details class="carte"><summary>Les sept pétales</summary><ul class="liste-petales">${lignes}</ul></details>
       ${A ? rangLien(`#/petale/${A.p.id}/bilan`, '🖨️', 'Nos bilans et nos mots', 'Relire, imprimer la semaine ou le mois') : ''}
       ${choix.length ? rangLien('#/cartes', '🃏', 'Nos cartes gagnées', '') : ''}
@@ -1339,7 +1340,7 @@
       ${rangLien(`#/petale/${p.id}/bilan`, '📝', 'Notre bilan de la semaine', 'Des visages et un petit mot')}
       ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
-      <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · <a href="#/fleur/choix">changer</a></p>
+      <p class="jour-petale"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · <a href="#/fleur">changer</a></p>
     </section>`;
   }
   function lierSemaine() {
