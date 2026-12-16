@@ -29,24 +29,24 @@
   const sauver = () => { if (estAdmin()) return; try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { } };
 
   const NIVEAUX = [
-    { p: 0, n: 'Graine', e: '🌱' }, { p: 20, n: 'Pousse', e: '🌿' }, { p: 50, n: 'Bourgeon', e: '🌷' },
-    { p: 100, n: 'Fleur', e: '🌸' }, { p: 180, n: 'Jardin', e: '🌻' }, { p: 300, n: 'Étincelle', e: '✨' }
+    { p: 0, n: 'Graine', e: '🌱' }, { p: 60, n: 'Pousse', e: '🌿' }, { p: 120, n: 'Bourgeon', e: '🌷' },
+    { p: 240, n: 'Fleur', e: '🌸' }, { p: 480, n: 'Jardin', e: '🌻' }, { p: 840, n: 'Étincelle', e: '✨' }
   ];
   const niveauDe = pts => { let k = 0; NIVEAUX.forEach((x, i) => { if (pts >= x.p) k = i; }); return k; };
 
   const BADGES = [
-    { id: 'bilan', e: '💧', n: 'Premier bilan', ok: () => S.nBilans >= 1 },
-    { id: 'mission', e: '🚀', n: 'Première mission', ok: () => S.nMissions >= 1 },
-    { id: 'defi', e: '🎯', n: 'Défi relevé', ok: () => S.nDefis >= 1 },
-    { id: 'trois', e: '🏅', n: '3 missions', ok: () => S.nMissions >= 3 },
-    { id: 'cinq', e: '🔥', n: '5 défis', ok: () => S.nDefis >= 5 },
-    { id: 'semaine', e: '🗓️', n: 'Une semaine du parcours', ok: () => S.nSemaines >= 1 },
-    { id: 'mois', e: '🏆', n: 'Un mois ensemble', ok: () => S.nParcours >= 1 },
-    { id: 'carte', e: '🃏', n: 'Première carte', ok: () => S.nCartes >= 1 },
-    { id: 'fleur', e: '🌸', n: 'Tous mes pétales', ok: () => S.ouverts.length > 0 && S.ouverts.every(id => S.missions[id]) },
-    { id: 'p100', e: '💐', n: 'Famille en fleur', ok: () => S.pts >= 100 },
-    { id: 'p180', e: '🌻', n: 'Famille jardin', ok: () => S.pts >= 180 },
-    { id: 'p300', e: '🌟', n: 'Famille étincelante', ok: () => S.pts >= 300 }
+    { id: 'bilan', b: 5, e: '💧', n: 'Premier bilan', ok: () => S.nBilans >= 1 },
+    { id: 'mission', b: 10, e: '🚀', n: 'Première mission', ok: () => S.nMissions >= 1 },
+    { id: 'defi', b: 5, e: '🎯', n: 'Défi relevé', ok: () => S.nDefis >= 1 },
+    { id: 'trois', b: 15, e: '🏅', n: '3 missions', ok: () => S.nMissions >= 3 },
+    { id: 'cinq', b: 15, e: '🔥', n: '5 défis', ok: () => S.nDefis >= 5 },
+    { id: 'semaine', b: 15, e: '🗓️', n: 'Une semaine du parcours', ok: () => S.nSemaines >= 1 },
+    { id: 'mois', b: 30, e: '🏆', n: 'Un mois ensemble', ok: () => S.nParcours >= 1 },
+    { id: 'carte', b: 10, e: '🃏', n: 'Première carte', ok: () => S.nCartes >= 1 },
+    { id: 'fleur', b: 50, e: '🌸', n: 'Tous mes pétales', ok: () => S.ouverts.length > 0 && S.ouverts.every(id => S.missions[id]) },
+    { id: 'p100', e: '💐', n: 'Famille en fleur', ok: () => S.pts >= 240 },
+    { id: 'p180', e: '🌻', n: 'Famille jardin', ok: () => S.pts >= 480 },
+    { id: 'p300', e: '🌟', n: 'Famille étincelante', ok: () => S.pts >= 840 }
   ];
 
   /* ---------- Sons (Web Audio : aucun fichier à télécharger) ---------- */
@@ -186,14 +186,15 @@
     const avant = niveauDe(S.pts); S.pts += n;
     const { x, y } = centre(el); if (raison !== 'fin') flotte(`+${n} ✨`, x, y);
     if (!calme && raison !== 'mute' && raison !== 'fin') petalesVolants(x, y, 8);
-    const apres = niveauDe(S.pts);
-    const nouveaux = BADGES.filter(b => !S.badges.includes(b.id) && b.ok());
-    nouveaux.forEach(b => S.badges.push(b.id));
+    const nouveaux = []; // chaque cadenas ouvert rapporte son bonus, qui peut lui-même ouvrir un palier
+    for (let lot; (lot = BADGES.filter(b => !S.badges.includes(b.id) && b.ok())).length;) lot.forEach(b => { S.badges.push(b.id); S.pts += b.b || 0; nouveaux.push(b); });
+    const bonus = nouveaux.reduce((t, b) => t + (b.b || 0), 0);
     sauver();
+    const apres = niveauDe(S.pts);
     const palier = nouveaux.filter(b => ['p100', 'p180', 'p300'].includes(b.id)).pop();
-    if (palier) { setTimeout(() => { sfx('niveau'); bandeau(...{ p100: ['💐 100 étincelles : vous êtes une famille en fleur !', 'Prochain objectif : 180 ✨, famille jardin.'], p180: ['🌻 180 étincelles : vous êtes une famille jardin !', 'Prochain objectif : 300 ✨, famille étincelante.'], p300: ['🌟 300 étincelles : vous êtes une famille étincelante !', 'Bravo, votre lien brille.'] }[palier.id]); petalesVolants(innerWidth / 2, innerHeight / 3, 30); }, 600); }
+    if (palier) { setTimeout(() => { sfx('niveau'); bandeau(...{ p100: ['💐 240 étincelles : vous êtes une famille en fleur !', 'Prochain objectif : 480 ✨, famille jardin.'], p180: ['🌻 480 étincelles : vous êtes une famille jardin !', 'Prochain objectif : 840 ✨, famille étincelante.'], p300: ['🌟 840 étincelles : vous êtes une famille étincelante !', 'Bravo, votre lien brille.'] }[palier.id]); petalesVolants(innerWidth / 2, innerHeight / 3, 30); }, 600); }
     else if (apres > avant) { setTimeout(() => { sfx('niveau'); bandeau(`Niveau « ${NIVEAUX[apres].n} » ${NIVEAUX[apres].e}`, 'Votre fleur grandit !'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 600); }
-    else if (nouveaux.length) { setTimeout(() => { sfx('etincelle'); bandeau(`Badge : ${nouveaux[0].n} ${nouveaux[0].e}`); }, 600); }
+    else if (nouveaux.length) { setTimeout(() => { sfx('etincelle'); bandeau(`Badge : ${nouveaux[0].n} ${nouveaux[0].e}`, bonus ? `+${bonus} ✨ de bonus` : ''); }, 600); }
     majHud();
     return nouveaux;
   }
@@ -217,7 +218,7 @@
         <div><b>Niveau « ${nv.n} »</b><small>${S.pts} étincelle${S.pts > 1 ? 's' : ''} ✨</small></div></div>
       <div class="jeu-barre" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
       <p class="jeu-aide">${suiv ? `Encore ${reste} ✨ pour devenir « ${suiv.n} » ${suiv.e}. Chaque mission vécue ensemble en rapporte !` : 'Votre fleur brille de mille feux !'}${estAdmin() ? ' <b>Mode conceptrice : vos étincelles de test ne sont pas enregistrées.</b>' : ''}</p>
-      <div class="jeu-badges" aria-label="Badges">${BADGES.map(b => { const a = S.badges.includes(b.id); return `<span class="jeu-badge${a ? ' on' : ''}" title="${esc(b.n)}"><i aria-hidden="true">${a ? b.e : '🔒'}</i><small>${esc(b.n)}${({ p100: '<br>100 ✨', p180: '<br>180 ✨', p300: '<br>300 ✨' })[b.id] || ''}</small></span>`; }).join('')}</div>`;
+      <div class="jeu-badges" aria-label="Badges">${BADGES.map(b => { const a = S.badges.includes(b.id); return `<span class="jeu-badge${a ? ' on' : ''}" title="${esc(b.n)}"><i aria-hidden="true">${a ? b.e : '🔒'}</i><small>${esc(b.n)}${({ p100: '<br>240 ✨', p180: '<br>480 ✨', p300: '<br>840 ✨' })[b.id] || ''}</small></span>`; }).join('')}</div>`;
   }
   function majHud() { const h = app.querySelector('.jeu-hud'); if (h) h.innerHTML = htmlHud(); }
   /* Médaille sur les pétales dont le parcours d'un mois est terminé (fleur et liste) */
