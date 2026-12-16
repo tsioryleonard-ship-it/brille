@@ -837,3 +837,6 @@ details.carte.carte-donnees { background: #e4def2 !important; }
 .rang-lien.bilan { background: linear-gradient(110deg, #fbd9b8 0%, #dbe7f6 22%, #fbd9db 42%, #e3efd8 62%, #e4dff0 80%, #d7eef5 100%); border: 2px solid transparent; box-shadow: 0 6px 16px rgba(184,174,215,.25); }
 .semaine-simple .jmsg:empty { display: none; }
 .jpuce small { font-size: .9rem !important; font-weight: 600; }
+
+/* « lien » en dégradé, sans surlignage */
+.bienvenue-simple p.lien-fort em { background: linear-gradient(90deg, #e8873a, #e0707a 50%, #8f7fc0); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0; font-size: 1.15em; }
