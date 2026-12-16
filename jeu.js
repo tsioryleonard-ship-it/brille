@@ -241,7 +241,7 @@
     const place = app.querySelector('.fleur-carte') || app.querySelector('.hero-accueil'); if (!place) return;
     const d = document.createElement('div'); d.className = 'jeu-hud carte'; d.innerHTML = htmlHud();
     const bx = document.createElement('details'); bx.className = 'carte jeu-hud-boite'; bx.innerHTML = '<summary>Nos niveaux et nos badges</summary>';
-    d.classList.remove('carte'); bx.appendChild(d); place.insertAdjacentElement('afterend', bx);
+    d.classList.remove('carte'); bx.appendChild(d); (app.querySelector('.ma-fleur details:has(.liste-petales)') || place).insertAdjacentElement('afterend', bx);
     // pétales déjà « vécus » : une petite pastille ✨ sur la liste
     app.querySelectorAll('a.ligne-petale:not(.ferme)').forEach(a => {
       const id = (a.getAttribute('href') || '').split('/').pop();
