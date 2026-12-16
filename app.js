@@ -129,7 +129,7 @@
     const f = document.createElement('div'); f.id = 'filigrane'; f.setAttribute('aria-hidden', 'true');
     const poser = police => {                          // la police Quicksand est embarquée dans l'image (une image SVG ne voit pas les polices de la page)
       const css = police ? `<style>@font-face{font-family:'QS';src:url(data:font/woff2;base64,${police}) format('woff2');font-weight:600}</style>` : '';
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">${css}<text x="90" y="200" transform="rotate(-20 320 180)" font-family="${police ? "'QS', " : ''}Quicksand, sans-serif" font-size="14" font-weight="600" fill="#000" fill-opacity="0.06">${xmlesc(txt)}</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">${css}<text x="90" y="200" transform="rotate(-20 320 180)" font-family="${police ? "'QS', " : ''}Quicksand, sans-serif" font-size="14" font-weight="600" fill="#000" fill-opacity="0.03">${xmlesc(txt)}</text></svg>`;
       f.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
     };
     poser('');
