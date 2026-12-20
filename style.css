@@ -894,3 +894,20 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
 .tresor-voir[open] .tresor-colle { animation: tresor-colle .6s ease both; animation-delay: calc(var(--i) * .25s); }
 @keyframes tresor-colle { from { opacity: 0; transform: scale(1.5) rotate(-12deg); } 70% { opacity: 1; transform: scale(.94) rotate(2deg); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tresor-voir[open] .tresor-colle { animation: none; } }
+
+/* Ordinateur et tablette : Aujourd'hui plus grand, qui remplit l'écran (20 déc. 2026) */
+@media screen and (min-width: 700px) {
+  .jour-simple { display: flex; flex-direction: column; min-height: calc(100vh - 170px); min-height: calc(100dvh - 170px); }
+  .jour-simple .defi { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; align-items: stretch; padding: 34px 44px; }
+  .jour-simple .bienvenue-simple { gap: 12px 18px; margin-bottom: 18px; }
+  .jour-simple .bienvenue-simple h1, .jour-simple .bienvenue-simple h1 .av-brille { font-size: 2.6rem !important; }
+  .jour-simple .bienvenue-simple p.lien-fort { font-size: 1.15rem; padding: 9px 20px; }
+  .jour-simple .defi .jour-petale.haut { font-size: 1.15rem; }
+  .jour-simple .defi h2 { font-size: 2.8rem; margin: 14px 0; }
+  .jour-simple .defi .jour-duree { font-size: 1.05rem !important; margin: 0 0 16px !important; }
+  .jour-simple .defi .carte-a-gagner { font-size: 1.05rem !important; padding: 10px 22px !important; }
+  .jour-simple .defi .consigne { font-size: 1.5rem; }
+  .jour-simple .defi .jeu-defi { font-size: 1.25rem; padding: 18px; }
+  .jour-simple .jpuces { gap: 12px; }
+  .jour-simple .jpuces > * { padding-top: 16px; padding-bottom: 16px; }
+}
