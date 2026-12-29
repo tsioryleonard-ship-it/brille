@@ -1563,3 +1563,7 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
   .tabbar { max-width: 640px; }
   .aide-page, .lumieres-page { max-width: 640px; }
 }
+
+/* 30 déc : cartes de la page Plus espacées (plus collées) */
+details.carte.carte-soutien, details.carte.carte-reglages, details.carte.carte-donnees { margin-top: 0 !important; margin-bottom: 14px !important; }
+details.carte.carte-soutien + details.carte, .grille-cartes + details.carte { margin-top: 14px !important; }
