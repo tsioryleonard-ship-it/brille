@@ -1108,3 +1108,6 @@ details.coll-petale[open] > summary h2::after { content: '–'; }
 /* Plus : « Ma famille » et « Comment ça marche » en fond blanc, contour vert (29 déc. 2026) */
 .plus-liens a.rang-lien[href="#/famille"], .plus-liens a.rang-lien[href="#/aide"] { background: #fff; border: 2px solid #9fc07f; box-shadow: none; }
 .plus-liens a.rang-lien[href="#/famille"] i, .plus-liens a.rang-lien[href="#/aide"] i { background: #eef5e6; }
+
+/* « Pour les plus courageuses » : contour vert en tirets (29 déc. 2026) */
+.ma-fleur .rang-lien.courage { border: 2px dashed #9fc07f; }
