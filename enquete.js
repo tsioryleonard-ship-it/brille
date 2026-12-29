@@ -49,12 +49,12 @@
   .enquete p.petit{text-align:justify;hyphens:auto;line-height:1.5}
   .enquete .btn.plein[data-enq="ouvrir"],.enquete .btn.plein[data-enq="envoyer"]{background:#e6f0da!important;color:#2E2A2A!important;border-radius:12px}
   .enquete .enq-signe{margin:8px 0 0;font-size:.8rem;font-style:italic;opacity:.7;text-align:right}
-  .enquete .opt{display:block;margin:6px 0;padding:11px 14px;border:2px solid #e7e2ea;border-radius:16px;cursor:pointer;font-weight:500;background:#fff;min-height:44px}
+  .enquete .opt{display:block;margin:6px 0;padding:11px 14px;border:2px solid #e7e2ea;border-radius:16px;cursor:pointer;font-weight:300!important;background:#fff;min-height:44px}
   .enquete .opt input{position:absolute;opacity:0;pointer-events:none}
   .enquete .opt.sel{border-color:#f49f4c;background:#fff3e2}
   .enquete .opt:focus-within{outline:3px solid #a4c2e7}
   .enquete fieldset{border:0;margin:14px 0 0;padding:0}
-  .enquete legend{font-weight:600;margin-bottom:4px;padding:0}
+  .enquete legend{font-weight:700!important;margin-bottom:4px;padding:0}
   .enquete textarea{width:100%;min-height:80px;border:2px solid #e7e2ea;border-radius:16px;padding:10px;font:inherit;box-sizing:border-box}
   .enquete .rang{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   .enquete .rang .btn{flex:1;min-width:140px}

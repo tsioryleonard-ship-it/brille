@@ -484,17 +484,17 @@
   }
   /* Mots surlignés de chaque lumière (couleur de la tranche d'âge) */
   const HLC = { t: '#faee9a', p: '#fcd3a2', e: '#b4dff0', a: '#cdc4ea' };
-  const MOTS_LUM = { t: ['petite et fragile', 'Je m\'approche'], p: ['grandit', 'On la porte ensemble'], e: ['explorer', 'je suis là'], a: ['brille loin', 'trouve sa direction', 'revenir'] };
+  const MOTS_LUM = { t: ['Une lumière toute petite et fragile'], p: ['Une lumière qui grandit'], e: ['Une lumière qui part explorer'], a: ['Une lumière qui brille loin et trouve sa direction'] };
   const surligne = (html, mots) => mots.reduce((h, m) => h.replace(esc(m), x => '<mark class="lum-hl">' + x + '</mark>'), html);
   const vueLumieres = () => {
     const T = { t: 'Une lumière toute petite et fragile. Je m\'approche pour la voir.', p: 'Une lumière qui grandit mais qui a besoin d\'être tenue. On la porte ensemble.', e: 'Une lumière qui part explorer, et se retourne pour vérifier que je suis là.', a: 'Une lumière qui brille loin et trouve sa direction. Je reste le port où revenir.' };
     const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]};--hl:${HLC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b><p>${surligne(esc(T[k]), MOTS_LUM[k])}</p></div></div>`).join('');
     return `<section class="vue lumieres-page"><a class="retour" href="#/aide">← Comment ça marche</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1>
-      <p class="lum-intro">Chaque enfant porte une lumière. Elle ne brille pas de la même façon à chaque âge, et ma place de parent change avec elle.</p>
+      <p class="lum-intro">Chaque enfant porte une lumière, qui change avec l'âge.</p>
       <div class="lum-rail" tabindex="0" aria-label="Les quatre lumières, faites défiler vers la droite">${cartes}</div>
       <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
-      <p class="lum-fin">✨ Aucune n'est plus belle que l'autre. Ensemble, elles font briller la famille.</p>
+      <p class="lum-fin">Aucune n'est plus belle que l'autre.<br><span class="lum-fin-fort"><b style="--k:#f08c2e">Ensemble,</b> <b style="--k:#2fa6cf">elles</b> <b style="--k:#8b73c9">font</b> <b style="--k:#d9a800">briller</b> <b style="--k:#5f8f3c">la famille.</b></span></p>
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p>
     </section>`;
   };
@@ -543,6 +543,12 @@
     briller: "Vous avez de vraies forces, et de belles réussites, même petites ! Prenez le temps de les fêter : cette confiance rayonne, et votre enfant la reçoit comme un cadeau.",
     organisation: "Quelques repères simples, et la vie à la maison devient plus légère ! Chacun trouve sa place, votre enfant gagne en autonomie, et vous n'avez plus à tout porter seul. Place à la bonne humeur !"
   };
+  function motParentHtml(t) {
+    const m = String(t).match(/^(.+?[!?.])\s+([\s\S]+)$/);
+    if (!m) return `<p class="mp-accroche">${esc(t)}</p>`;
+    const reste = m[2].split(/(?<=[!?.])\s+/).map((x, i) => `<p class="mp-ligne"><i>${['🌱', '✨', '🌈', '💫'][i % 4]}</i><span>${esc(x)}</span></p>`).join('');
+    return `<p class="mp-accroche">${esc(m[1])}</p>${reste}`;
+  }
   const titreBilan = () => { const n = nomDeFamille(); return n ? 'Bilan de la famille ' + esc(n.replace(/^Famille /, '')) : 'Notre bilan'; };
   function vueMaFleur() {
     const A = petaleActif();
@@ -630,7 +636,7 @@
     const s2 = (actuel && actuel.s2) || 0;                 // bilan du parent 2 déjà enregistré cette semaine
     return `<div class="bloc-bilan" data-qui="${qui}">
       <span class="etiquette"${parent ? ' id="etiq-parent"' : ''}>${parent ? (s2 ? 'Nous, parents' : 'Moi, parent') : (famille().enfants.length > 1 ? 'Mes enfants' : 'Mon enfant')}</span>
-      ${parent ? '' : '<p class="petit" style="margin:0 0 6px">Chaque enfant choisit lui-même son visage, ou posez-lui la question : une ligne par enfant.</p>'}
+      ${parent ? '' : '<p class="petit" style="margin:0 0 6px">Un visage par enfant.</p>'}
       <p style="margin:0"><b>${esc(parent ? p.question : p.questionEnfant)}</b></p>
       ${parent ? `<p class="parent-lib" id="lib-p1"${s2 ? '' : ' hidden'}><b>Parent 1</b></p>
         <div class="echelle" role="group" aria-label="Mon bilan sur 5" data-qui="parent">${echelleDe(actuel && actuel.s)}</div>
@@ -638,9 +644,8 @@
           <div class="echelle" role="group" aria-label="Bilan du parent 2 sur 5" data-qui="parent2">${echelleDe(s2)}</div>
           <button type="button" class="lien" id="p2-retirer">Retirer le parent 2</button></div>
         <button type="button" class="btn discret petit-btn" id="p2-ajouter"${s2 ? ' hidden' : ''}>＋ Ajouter un second parent</button>` : '<div class="rangs" id="rangs"></div>'}
-      ${parent ? '' : `<div class="nb-enfants"><label for="nb-enfants">Combien d'enfants ont répondu ?</label>
-        <div class="stepper"><button type="button" id="nb-moins" aria-label="Un enfant de moins">−</button><input id="nb-enfants" type="number" inputmode="numeric" min="1" max="${MAX_ENFANTS}" value="${k0}"><button type="button" id="nb-plus" aria-label="Un enfant de plus">+</button></div>
-        <p class="petit" style="margin:0">Vous avez plusieurs enfants ? C'est bien de le faire en groupe : c'est ça aussi, une famille épanouie ensemble. (${MAX_ENFANTS} enfants au maximum.)</p></div>`}
+      ${parent ? '' : `<div class="nb-enfants"><label for="nb-enfants">Combien d'enfants ?</label>
+        <div class="stepper"><button type="button" id="nb-moins" aria-label="Un enfant de moins">−</button><input id="nb-enfants" type="number" inputmode="numeric" min="1" max="${MAX_ENFANTS}" value="${k0}"><button type="button" id="nb-plus" aria-label="Un enfant de plus">+</button></div></div>`}
     </div>`;
   }
   function graphique(id, qui, titre) {
@@ -730,7 +735,7 @@
         </div>
       </details>`}
 
-      <details class="carte mot-parent" data-sec="intro"${ouv(id, 'intro')} style="--puce:${esc(p.couleur)}"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro)}</p></details>
+      <details class="carte mot-parent" data-sec="intro"${ouv(id, 'intro')} style="--puce:${esc(p.couleur)}"><summary>💌 Un mot pour vous, parent</summary><div class="mp-bulle">${motParentHtml(MOTS_PARENT[p.id] || p.intro)}</div></details>
       </div></div>
     </section>`;
   }
@@ -2326,7 +2331,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     secDemandee = r === 'petale' ? (sec || '') : '';
     if (secDemandee === 'parcours' || secDemandee === 'ensemble') sectionsOuvertes.add(param + ':' + secDemandee);
     if ((!r && departAProposer()) || r === 'demarrer') { html = vueDemarrer(); tab = 'semaine'; apres = lierDemarrer; }
-    else if (!r && petalesChoisissables().length) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
+    else if (!r && petalesChoisissables().length && charger().actif && petaleActif()) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
     else if (!r || r === 'fleur') { html = vueMaFleur(); if (param === 'choix') html = html.replace('<details class="carte choix-petale">', '<details class="carte choix-petale" open>'); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
     else if (r === 'famille') { html = vueFamille(); tab = 'fleur'; apres = () => { lierFamille(); $app.addEventListener('toggle', e => { if (e.target && e.target.id === 'carte-famille' && !e.target.open && location.hash.startsWith('#/famille')) location.hash = '#/fleur'; }, true); }; titre = 'Ma famille · Étincelle'; }
     else if (r === 'lumieres') { html = vueLumieres(); tab = 'fleur'; titre = 'Pourquoi ces lumières · Étincelle'; }
