@@ -681,8 +681,8 @@
     const e = p.ensemble;
     const fait = !!charger().ensembleFaits[id];
     const notes = bilansDe(id, 'parent').filter(b => b.n).slice(-3).reverse().map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
-    return `<section class="vue${secDemandee === 'bilan' ? ' solo-bilan' : ''}" style="--puce:${p.couleur}">
-      ${secDemandee === 'bilan' ? '<a class="retour" href="#/semaine">← Aujourd\'hui</a>' : '<a class="retour" href="#/fleur">← Ma fleur</a>'}
+    return `<section class="vue${secDemandee === 'bilan' ? ' solo-bilan' : secDemandee === 'parcours' ? ' solo-parcours' : ''}" style="--puce:${p.couleur}">
+      ${secDemandee === 'bilan' ? '<a class="retour" href="#/semaine">← Aujourd\'hui</a>' : secDemandee === 'parcours' ? '<a class="retour" href="#/plus">← Plus</a>' : '<a class="retour" href="#/fleur">← Ma fleur</a>'}
       ${petalesChoisissables().some(x => x.id === p.id) ? (petaleActif() && petaleActif().p.id === p.id
         ? '<a class="btn plein vivre-petale" href="#/">Voir le défi du jour</a>'
         : `<button type="button" class="btn plein vivre-petale" data-vivre="${esc(p.id)}">Choisir ce pétale et voir ses défis</button>`) : ''}
@@ -702,7 +702,7 @@
         <label class="coche"><input type="checkbox" id="fait" ${fait ? 'checked' : ''}> Nous l'avons fait ensemble</label>
       </details>` : ''}
 
-      ${secDemandee !== 'parcours' ? '' : p.parcours ? `<details class="carte parcours parcours-c" data-sec="parcours"${ouv(id, 'parcours')} style="--puce:${p.couleur}"><summary>Parcours d'un mois</summary><div id="parcours">${parcoursHtml(p)}</div></details>` : (D.essai ? `<div class="carte"><span class="etiquette">🔒 Parcours d'un mois</span><p style="margin:0">Le parcours d'un mois (4 semaines, une mission par semaine) est réservé aux familles qui ont un accès complet à ce pétale.</p></div>` : '')}
+      ${secDemandee !== 'parcours' ? '' : p.parcours ? `<details class="carte parcours parcours-c" data-sec="parcours"${secDemandee === 'parcours' ? ' open' : ouv(id, 'parcours')} style="--puce:${p.couleur}"><summary>Parcours d'un mois</summary><div id="parcours">${parcoursHtml(p)}</div></details>` : (D.essai ? `<div class="carte"><span class="etiquette">🔒 Parcours d'un mois</span><p style="margin:0">Le parcours d'un mois (4 semaines, une mission par semaine) est réservé aux familles qui ont un accès complet à ce pétale.</p></div>` : '')}
 
 
       </div><div>
@@ -808,8 +808,10 @@
       return `<details class="pc-sem${fait ? ' fait' : ''}${n === cur ? ' sel' : ''}" data-n="${n}" open>
         <summary><span class="pc-num">${fait ? '✓' : n}</span><span><b>Semaine ${n}</b> · ${esc(w.titre)}${n === cur && !fait ? ' <em>(cette semaine)</em>' : ''}${fait ? `<br><small class="pc-mot-sem">${esc(MOTS_SEMAINE[i] || '')}</small>` : ''}</span></summary>
         <p class="pc-mission">${esc(w.mission)}</p>
-        <div class="pc-duo">${faconsHtml(w.facons).replace('<summary>', '<summary aria-label="À chacun sa façon" title="À chacun sa façon">')}<details class="pc-etapes"><summary aria-label="Les étapes (${w.etapes.length})" title="Les étapes">📋</summary><ol class="etapes">${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>${fait ? '' : `<button type="button" class="pc-lancer pc-de" data-n="${n}" aria-label="Lancer la mission (${w.etapes.length} étapes)" title="Lancer la mission">🎲</button>`}</div>
-        <label class="coche"><input type="checkbox" class="pc-fait" data-n="${n}" ${fait ? 'checked' : ''} ${pc.sem[n + 1] ? 'disabled' : ''}> Nous l'avons vécue ensemble</label>
+        <div class="pc-rang"><button type="button" class="pc-faitbtn${fait ? ' fait' : ''}" data-n="${n}" aria-pressed="${fait ? 'true' : 'false'}"${pc.sem[n + 1] ? ' disabled' : ''}>${fait ? '<span class="rond ok" aria-hidden="true">✓</span>' : '<span class="rond" aria-hidden="true"></span>'}Fait en famille</button>${w.facons ? '<button type="button" class="facons-btn pc-fb" aria-expanded="false" aria-label="À chacun sa façon" title="À chacun sa façon">▶</button>' : ''}${fait ? '' : `<button type="button" class="pc-lancer pc-de" data-n="${n}" aria-label="Lancer la mission (${w.etapes.length} étapes)" title="Lancer la mission">🎲</button>`}</div>
+        ${w.facons ? `<div class="facons-panneau pc-panneau" hidden>${faconsHtml(w.facons, true)}</div>` : ''}
+        <ol class="etapes" hidden>${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+        <label class="coche pc-cache"><input type="checkbox" class="pc-fait" data-n="${n}" ${fait ? 'checked' : ''} ${pc.sem[n + 1] ? 'disabled' : ''}> Nous l'avons vécue ensemble</label>
         <details class="parler pc-parler"><summary>▾ Pour en parler ensuite</summary><ul>${w.enParler.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
       </details>`;
     }).join('');
@@ -843,6 +845,8 @@
     const b = zone.querySelector('#pc-debut');
     zone.querySelectorAll('.pc-pas:not([disabled])').forEach(x => x.addEventListener('click', () => { const n = x.dataset.n; zone.querySelectorAll('.pc-pas').forEach(y => y.classList.toggle('sel', y === x)); zone.querySelectorAll('.pc-sem').forEach(y => y.classList.toggle('sel', y.dataset.n === n)); }));
     if (b) b.addEventListener('click', () => { if (precedentAVivre(id)) return; const pc = parcoursDe(id); pc.debut = iso(new Date()); sauver(); redessiner(); });
+    zone.querySelectorAll('.pc-faitbtn').forEach(x => x.addEventListener('click', () => { const c = zone.querySelector('.pc-fait[data-n="' + x.dataset.n + '"]'); if (c && !c.disabled) c.click(); }));
+    zone.querySelectorAll('.pc-fb').forEach(x => x.addEventListener('click', () => { const pn = x.closest('.pc-sem').querySelector('.pc-panneau'); if (!pn) return; pn.hidden = !pn.hidden; x.setAttribute('aria-expanded', String(!pn.hidden)); }));
     zone.querySelectorAll('.pc-fait').forEach(c => c.addEventListener('change', () => {
       const pc = parcoursDe(id), n = c.dataset.n;
       if (c.checked) pc.sem[n] = iso(new Date()); else delete pc.sem[n];

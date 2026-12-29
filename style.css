@@ -1352,3 +1352,22 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .carte.famille ul.puces-enfants .nom-enf { grid-column: 1 / -1; font-size: 1.05rem; }
 .carte.famille ul.puces-enfants li:has(.age-pick) { flex-basis: min(300px, 86%); }
 .carte.famille ul.puces-enfants:not(:empty)::after { content: ''; flex: 0 0 2px; }
+
+/* Parcours : mêmes gestes qu'Aujourd'hui — Fait en famille, ▶ À chacun sa façon, 🎲 (29 déc. 2026) */
+.parcours-c .pc-rang { display: flex; gap: 8px; align-items: stretch; margin: 10px 0; }
+.parcours-c .pc-faitbtn { flex: 1; min-width: 0; box-sizing: border-box; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--puce) 38%, #fff); color: #2E2A2A; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; box-shadow: none; white-space: nowrap; }
+.parcours-c .pc-faitbtn.fait { background: color-mix(in srgb, var(--puce) 60%, #fff); }
+.parcours-c .pc-faitbtn[disabled] { opacity: .7; cursor: default; }
+.parcours-c .pc-faitbtn .rond { margin-right: 0; }
+.parcours-c .pc-rang .facons-btn { flex: none; width: 46px; margin: 0; padding: 0; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--puce) 22%, #fff); font-size: 1.05rem; cursor: pointer; display: grid; place-items: center; }
+.parcours-c .pc-rang .facons-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--puce) 45%, #fff); }
+.parcours-c .pc-rang > .pc-de { flex: none; width: 54px; min-height: 0; margin: 0; font-size: 1.5rem; }
+.parcours-c .pc-panneau { margin: 0 0 12px; }
+.parcours-c .pc-panneau .pc-facons { margin: 0; }
+.parcours-c .pc-panneau .pc-facons > summary { display: none; }
+.parcours-c .pc-cache { display: none; }
+/* Pour les plus courageuses : la page n'affiche que le parcours */
+.vue.solo-parcours > .vivre-petale, .vue.solo-parcours > .btn.discret.plein { display: none; }
+.vue.solo-parcours .grille2 > div > *:not(.parcours) { display: none !important; }
+.vue.solo-parcours .parcours > summary { pointer-events: none; }
+.vue.solo-parcours .parcours > summary::after { display: none; }
