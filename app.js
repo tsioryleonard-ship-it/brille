@@ -526,7 +526,7 @@
       ${choix.length ? '<p class="petit fleur-aide" style="text-align:center;margin:-4px 0 14px">Touchez un pétale pour le découvrir ou le choisir 🌸</p>' : ''}
       ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
       <details class="carte sept-petales"><summary><i aria-hidden="true">🌸</i><b>Les sept pétales</b><em aria-hidden="true">›</em></summary><ul class="liste-petales">${lignes}</ul></details>
-      ${choix.length ? rangLien('#/cartes', '🃏', 'Nos cartes gagnées', '') : ''}
+      ${A ? `<div class="bilan-fleur" style="--puce:${esc(A.p.couleur)}">${rangLien(`#/petale/${A.p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}</div>` : ''}
       ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
     </section>`;
   }
@@ -1293,7 +1293,7 @@
   let courantJour = null;
   const texteCarte = (p, d) => { const nb = nbJoursFaits(d); return dessinCarte(p, d) + (nb >= SEUIL_CARTE ? ' Carte gagnée !' : ` Carte à gagner · ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}`); };
   /* Carte à gagner : 5 petits ronds qui se remplissent, au lieu d'une pastille de texte */
-  const carteDots = (p, d) => { const nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE; return `<span aria-hidden="true">${dessinCarte(p, d)}</span> ` + (ok ? '<b>Carte gagnée</b>' : `<span aria-hidden="true" class="pts">${[...Array(SEUIL_CARTE)].map((_, k) => `<i class="pt${k < nb ? ' plein' : ''}"></i>`).join('')}</span> <span class="lib" aria-hidden="true">carte à gagner</span><span class="sr">Carte à gagner : ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}</span>`); };
+  const carteDots = (p, d) => { const nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE; return `<span aria-hidden="true">${dessinCarte(p, d)}</span> ` + (ok ? '<b>Carte gagnée</b><span class="sr"> · voir mes cartes</span>' : `<span aria-hidden="true" class="pts">${[...Array(SEUIL_CARTE)].map((_, k) => `<i class="pt${k < nb ? ' plein' : ''}"></i>`).join('')}</span> <span class="lib" aria-hidden="true">carte à gagner</span><span class="sr">Carte à gagner : ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE} · voir mes cartes</span>`) + ' <span class="chev" aria-hidden="true">›</span>'; };
   function vueSemaine(param, jr) {
     const A = petaleActif(); if (!A) return vueChoixPetale();
     const { p, debut } = A, L = defisDe(p), n = L.length; if (!n) return vueIntrouvable();
@@ -1346,13 +1346,12 @@
         <div class="rang-aide">${faconsHtml(g.facons || d.facons)}${OBJECTIFS[d.id] ? '<button type="button" class="pourquoi" aria-expanded="false">🎯 Pourquoi ?</button>' : ''}</div>
         ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
         <div class="rang-fait"><label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> Fait en famille</label>
-        <p class="carte-a-gagner" aria-live="polite">${carteDots(p, d)}</p></div>
+        <a class="carte-a-gagner" href="#/cartes" aria-live="polite">${carteDots(p, d)}</a></div>
       </div>
       <div class="semaine-simple">
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
-      ${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}
       ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
     </section>`;

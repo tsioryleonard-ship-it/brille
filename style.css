@@ -1019,5 +1019,11 @@ a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
 /* Retouches de l'écran du jour (29 déc. 2026) : action principale plus visible, carte gagnée en simple texte, 🔊 allégé */
 .jour-simple .defi .rang-fait .jeu-defi { background: color-mix(in srgb, var(--puce) 38%, #fff); }
 .jour-simple .defi .rang-fait .jeu-defi.fait { background: color-mix(in srgb, var(--puce) 60%, #fff); }
-.jour-simple .defi .rang-fait .carte-a-gagner:has(b) { background: none; color: #555; font-weight: 600; }
 .topbar .jeu-son { width: 32px; height: 32px; font-size: 15px; border: 0; background: color-mix(in srgb, #b9aed8 22%, #fff); box-shadow: none; }
+
+/* La carte à gagner est un bouton : elle ouvre « Ma collection » et les cartes au trésor (29 déc. 2026) */
+a.carte-a-gagner { text-decoration: none; color: inherit; cursor: pointer; }
+.carte-a-gagner .chev { opacity: .55; font-size: 1.1em; margin-left: 2px; }
+
+/* Le bilan de la famille se trouve dans Ma fleur (29 déc. 2026) */
+.bilan-fleur .rang-lien.bilan { background: color-mix(in srgb, var(--puce) 22%, #fff); border-color: transparent; box-shadow: none; }
