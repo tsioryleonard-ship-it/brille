@@ -483,8 +483,8 @@
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p></div>`;
   }
   /* Mots surlignés de chaque lumière (couleur de la tranche d'âge) */
-  const HLC = { t: '#f7e34f', p: '#f9b45c', e: '#7cc7e0', a: '#a595d6' };
-  const MOTS_LUM = { t: ['petite et fragile', 'Je m\'approche'], p: ['grandit', 'besoin', 'tenue'], e: ['explorer', 'je suis là'], a: ['trouve sa direction', 'Je reste'] };
+  const HLC = { t: '#faee9a', p: '#fcd3a2', e: '#b4dff0', a: '#cdc4ea' };
+  const MOTS_LUM = { t: ['petite et fragile', 'Je m\'approche'], p: ['grandit', 'On la porte ensemble'], e: ['explorer', 'je suis là'], a: ['brille loin', 'trouve sa direction', 'revenir'] };
   const surligne = (html, mots) => mots.reduce((h, m) => h.replace(esc(m), x => '<mark class="lum-hl">' + x + '</mark>'), html);
   const vueLumieres = () => {
     const T = { t: 'Une lumière toute petite et fragile. Je m\'approche pour la voir.', p: 'Une lumière qui grandit mais qui a besoin d\'être tenue. On la porte ensemble.', e: 'Une lumière qui part explorer, et se retourne pour vérifier que je suis là.', a: 'Une lumière qui brille loin et trouve sa direction. Je reste le port où revenir.' };
@@ -707,7 +707,7 @@
 
 
       </div><div>
-      <details class="carte" id="bilan" data-sec="bilan"${ouv(id, 'bilan')}>
+      ${secDemandee !== 'bilan' ? '' : `<details class="carte" id="bilan" data-sec="bilan"${ouv(id, 'bilan')}>
         <summary>${titreBilan()}</summary>
         <div class="bil-pas" role="group" aria-label="Étapes du bilan"><button type="button" class="bil-pill on" data-go="1">1 · Les visages</button><span aria-hidden="true">›</span><button type="button" class="bil-pill" data-go="2">2 · Un mot</button></div>
         <div class="bil-etape" data-e="1">
@@ -731,7 +731,7 @@
         ${notes ? `<ul class="liste-notes">${notes}</ul>` : ''}
           <button type="button" class="bil-retour" data-go="1">‹ Revenir aux visages</button>
         </div>
-      </details>
+      </details>`}
 
       <details class="carte mot-parent" data-sec="intro"${ouv(id, 'intro')} style="--puce:${esc(p.couleur)}"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro)}</p></details>
       </div></div>
