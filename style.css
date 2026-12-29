@@ -965,3 +965,14 @@ a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
 .jour-simple .defi .rang-aide .pourquoi { flex: none; width: auto; height: auto; margin: 0; padding: 10px 14px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; background: color-mix(in srgb, var(--puce) 22%, #fff); color: inherit; }
 .jour-simple .defi .rang-aide .pourquoi[aria-expanded="true"] { background: color-mix(in srgb, var(--puce) 45%, #fff); }
 @media screen and (min-width: 700px) { .jour-simple .defi .rang-aide .pourquoi { padding: 14px 24px; } }
+
+/* « À chacun sa façon » et « Pourquoi ? » : même taille de texte, chacun sur une ligne (29 déc. 2026) */
+.jour-simple .defi .rang-aide { align-items: stretch; }
+.jour-simple .defi .rang-aide .pc-facons, .jour-simple .defi .rang-aide .pourquoi { font-size: .9rem; line-height: 1.3; padding: 10px 12px; }
+.jour-simple .defi .rang-aide .pc-facons summary, .jour-simple .defi .rang-aide .pourquoi { font-size: .9rem; font-weight: 700; white-space: nowrap; }
+.jour-simple .defi .rang-aide .pc-facons li { font-size: .95rem; white-space: normal; }
+@media screen and (min-width: 700px) {
+  .jour-simple .defi .rang-aide .pc-facons, .jour-simple .defi .rang-aide .pourquoi { padding: 14px 24px; }
+  .jour-simple .defi .rang-aide .pc-facons summary, .jour-simple .defi .rang-aide .pourquoi { font-size: 1.1rem; }
+  .jour-simple .defi .rang-aide .pc-facons li { font-size: 1.15rem; }
+}
