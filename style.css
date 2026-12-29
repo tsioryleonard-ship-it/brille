@@ -1500,3 +1500,6 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
 .micro { border-color: var(--puce, #9fc07f) !important; }
 .bq mark.bq-mot { background: linear-gradient(transparent 50%, color-mix(in srgb, var(--puce, #9fc07f) 70%, #fff) 50%) !important; }
 .bq .bq-intro { color: #8a8590; }
+
+/* 29 déc : boutons Suivant et Imprimer du bilan aux couleurs du pétale */
+.bil-suiv, #imprimer-bilan, #imprimer-mois, .bil-retour, .bilan-imprimer .btn { border: 2px solid var(--puce, #9fc07f) !important; background: #fff !important; box-shadow: none !important; }
