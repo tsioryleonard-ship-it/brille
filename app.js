@@ -674,11 +674,11 @@
         <label for="note" class="aide">Un mot pour nous, si vous en avez envie (facultatif, il reste sur votre appareil)</label>
         <textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea>
         <button class="btn plein" id="enregistrer" type="button" style="margin-top:14px">Enregistrer notre bilan</button>
-        <p class="bilan-imprimer-titre">Imprimer le bilan</p>
         <div class="bilan-imprimer">
           <button class="btn" id="imprimer-bilan" type="button">🖨️ Semaine</button>
           <button class="btn" id="imprimer-mois" type="button">🗓️ Mois</button>
         </div>
+        <p class="bilan-imprimer-titre" style="margin:6px 0 0">Imprimer le bilan</p>
         <p class="petit" style="margin:8px 0 0">Un bilan par semaine, à garder : chaque semaine peut être différente. Imprimez-le ou enregistrez-le en PDF pour l'archiver.</p>
         <p class="ok" id="retour-ok" role="status"></p>
         ${graphique(id, 'parent', 'Mon évolution')}

@@ -1039,3 +1039,12 @@ a.carte-a-gagner { text-decoration: none; color: inherit; cursor: pointer; }
   .jour-simple:not(.passee) .semaine-simple { margin: 18px 0 8px; }
   .jour-simple:not(.passee) .rang-lien, .jour-simple:not(.passee) .coup-pouce { margin-top: 14px; }
 }
+
+/* « Choisir ce pétale et voir ses défis » : contour vert uniquement (29 déc. 2026) */
+.btn.plein.vivre-petale { background: #fff !important; border: 2px solid #9fc07f; box-shadow: none; color: #2E2A2A; }
+
+/* Boutons du bilan : « Enregistrer » principal, 2 petits boutons d'impression (29 déc. 2026) */
+#enregistrer.btn.plein { width: 100%; box-sizing: border-box; }
+.bilan-imprimer-titre { margin: 12px 0 6px; text-align: center; font-size: .85rem; color: #6b6464; }
+.bilan-imprimer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bilan-imprimer .btn { width: 100%; box-sizing: border-box; margin: 0 !important; justify-content: center; text-align: center; background: #fff; border: 2px solid #9fc07f; box-shadow: none; color: #2E2A2A; min-height: 46px; font-size: .95rem; }
