@@ -1344,3 +1344,11 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 
 /* Aujourd'hui : bilan d'abord, puis « Quand ça coince », puis le mot du parent (29 déc. 2026) */
 .jour-simple .mot-jour { margin: 14px 0 0; }
+
+/* Ma famille : les enfants en une rangée à faire glisser, au lieu d'une pile (29 déc. 2026) */
+.carte.famille ul.puces-enfants { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 8px; margin: 6px 0 4px; }
+.carte.famille ul.puces-enfants::-webkit-scrollbar { display: none; }
+.carte.famille ul.puces-enfants li { flex: 0 0 148px; scroll-snap-align: start; grid-template-columns: 1fr auto; padding: 12px; border-radius: 20px; box-sizing: border-box; align-content: start; }
+.carte.famille ul.puces-enfants .nom-enf { grid-column: 1 / -1; font-size: 1.05rem; }
+.carte.famille ul.puces-enfants li:has(.age-pick) { flex-basis: min(300px, 86%); }
+.carte.famille ul.puces-enfants:not(:empty)::after { content: ''; flex: 0 0 2px; }
