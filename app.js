@@ -1341,10 +1341,10 @@
       <div class="defi defi-cadre" data-p="${esc(p.id)}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · ⏱ ${esc(g.duree)}</p>
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
-        <h2>${esc(g.titre)}${OBJECTIFS[d.id] ? ' <button type="button" class="pourquoi" aria-expanded="false" aria-label="Pour quoi faire ?">🎯</button>' : ''}</h2>
-        ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
+        <h2>${esc(g.titre)}</h2>
         <p class="consigne">${esc(g.consigne)}</p>
-        ${faconsHtml(g.facons || d.facons)}
+        <div class="rang-aide">${faconsHtml(g.facons || d.facons)}${OBJECTIFS[d.id] ? '<button type="button" class="pourquoi" aria-expanded="false">🎯 Pourquoi ?</button>' : ''}</div>
+        ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
         <p class="carte-a-gagner" aria-live="polite">${carteDots(p, d)}</p>
       </div>

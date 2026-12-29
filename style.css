@@ -957,3 +957,11 @@ a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
 .passee-bilan { margin: 0 0 8px; font-weight: 700; text-align: center; }
 .passee-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
 .jour-simple.passee { min-height: 0; }
+
+/* Rang « À chacun sa façon » + « Pourquoi ? » côte à côte (29 déc. 2026) */
+.jour-simple .defi .rang-aide { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; justify-content: center; margin: 8px 0; }
+.jour-simple .defi .rang-aide .pc-facons { flex: 1 1 0; min-width: 0; margin: 0; }
+.jour-simple .defi .rang-aide:has(.pc-facons[open]) .pc-facons { flex-basis: 100%; }
+.jour-simple .defi .rang-aide .pourquoi { flex: none; width: auto; height: auto; margin: 0; padding: 10px 14px; border: 0; border-radius: 14px; font: inherit; font-weight: 700; cursor: pointer; background: color-mix(in srgb, var(--puce) 22%, #fff); color: inherit; }
+.jour-simple .defi .rang-aide .pourquoi[aria-expanded="true"] { background: color-mix(in srgb, var(--puce) 45%, #fff); }
+@media screen and (min-width: 700px) { .jour-simple .defi .rang-aide .pourquoi { padding: 14px 24px; } }
