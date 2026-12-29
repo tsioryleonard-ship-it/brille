@@ -639,12 +639,22 @@
     bil.querySelectorAll('.bil-pill').forEach(x => x.classList.toggle('on', x.getAttribute('data-go') === n));
     const t = bil.querySelector('.bil-pas'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest' });
   });
+  const MOTS_BILAN = ['présent·e', 'calme', 'accueilli mes émotions', 'émotions de parent', 'voix douce', 'présence complète', 'sans écran', 'laissé mon enfant explorer', 'curiosité', 'sans mettre la pression', 'sans chercher à ce qu\'il réussisse', 'écouter et de parler', 'écoutant', 'cadre clair', 'cadre simple', 'forces', 'réussites', 'fêté', 'repères du quotidien', 'organisation familiale', 'autonomie', 'sans le sermonner', 'échanger', 'sans m\'énerver ni le juger', 'soin de mon énergie', 'énergie', 'projets',
+    'rassuré par nos repères', 'apaisé', 'regard', 'petit exploit', 'sûr de ce qui venait après', 'bien dormi', 'jouer dehors', 'choses nouvelles', 'mettre des mots', 'dire ce que je ressentais', 'écouté·e', 'fier·ère', 'm\'organiser', 'règles de la maison', 'mon avis a compté', 'aidé·e à me calmer', 'joué avec moi', 'envie d\'apprendre', 'ce que j\'apprends', 'ce que j\'avais le droit', 'bien dans mon corps', 'plutôt bien', 'ce qu\'on allait faire', 'aidé à ranger', 'exploré, touché, répété', 'quelque chose de nouveau'];
   function phraseBilan(t) {
     t = String(t || '');
-    const m = t.match(/^(Cette semaine,)\s+([\s\S]+)$/);
-    const intro = m ? m[1] : '', reste = m ? m[2] : t;
-    const c = reste.match(/^(.+?)\s+((?:face aux|sans|tout en|pendant|avec|en jouant|\()[\s\S]*)$/);
-    return `<div class="bq">${intro ? `<p class="bq-intro">${esc(intro)}</p>` : ''}<p class="bq-fort">${esc(c ? c[1] : reste)}</p>${c ? `<p class="bq-fin">${esc(c[2])}</p>` : ''}</div>`;
+    const choix = [];
+    for (const m of MOTS_BILAN) {
+      if (choix.length >= 3) break;
+      const d = t.indexOf(m); if (d < 0) continue;
+      if (choix.some(c => d < c.f && d + m.length > c.d)) continue;
+      choix.push({ d, f: d + m.length });
+    }
+    choix.sort((a, b) => a.d - b.d);
+    let out = '', pos = 0;
+    for (const c of choix) { out += esc(t.slice(pos, c.d)) + '<mark class="bq-mot">' + esc(t.slice(c.d, c.f)) + '</mark>'; pos = c.f; }
+    out += esc(t.slice(pos));
+    return `<div class="bq"><p class="bq-c">${out}</p></div>`;
   }
   function bilanBloc(qui, p, actuel) {
     const parent = qui === 'parent', k0 = Math.min(MAX_ENFANTS, (actuel && actuel.k) || Math.max(1, famille().enfants.length));

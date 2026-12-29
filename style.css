@@ -1482,3 +1482,7 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .aide-pas { border: 3px solid #9fc07f !important; overflow: hidden !important; border-radius: 20px; }
 .aide-cadre, .aide-bande { display: none !important; }
 .aide-carte b { font-size: 1.25rem !important; }
+
+/* 29 déc : phrase du bilan, texte léger + mots-clés surlignés */
+.bq .bq-c { font-size: 1.05rem; font-weight: 300 !important; line-height: 1.6; text-align: left !important; hyphens: none !important; margin: 0; color: #2E2A2A; }
+.bq mark.bq-mot { background: linear-gradient(transparent 50%, #cfe3b8 50%); color: inherit; font-weight: 700; padding: 0 2px; }
