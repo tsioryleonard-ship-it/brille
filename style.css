@@ -1398,3 +1398,12 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .page-famille #carte-famille input[type=text] { border: 2px solid #9fc07f !important; }
 .page-famille #carte-famille input[type=text]:focus-visible { border-color: #5f8f3c !important; outline: none; }
 .page-famille #carte-famille input[type=text]::placeholder { color: #8aa874; }
+
+/* Lumières : introduction courte, phrase finale en couleurs (29 déc. 2026) */
+.lumieres-page .lum-intro { text-align: left !important; }
+.lumieres-page .lum-fin { text-align: center !important; font-weight: 400; margin: 14px 0 8px; }
+.lumieres-page .lum-fin-fort { display: inline-block; margin-top: 6px; font-size: 1.3rem; line-height: 1.35; }
+.lumieres-page .lum-fin-fort b { color: var(--k); font-weight: 800; }
+
+/* Commentaire (note de soutien) : couleurs du pétale concerné (29 déc. 2026) */
+.note-soutien { background: color-mix(in srgb, var(--puce, #f8f4b8) 22%, #fff) !important; border: 2px dashed var(--puce, #f8f4b8); box-sizing: border-box; }
