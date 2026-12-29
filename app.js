@@ -554,9 +554,9 @@
       ${choix.length ? '<p class="petit fleur-aide" style="text-align:center;margin:-4px 0 14px">Touchez un pétale pour le découvrir ou le choisir 🌸</p>' : ''}
       ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
       <details class="carte sept-petales"><summary><i aria-hidden="true">🌸</i><b>Les sept pétales</b><em aria-hidden="true">›</em></summary><ul class="liste-petales">${lignes}</ul></details>
+      ${rangLien('#/aide', '💬', 'Comment ça marche', 'Les étapes, simplement', 'aide-lien')}
       ${A ? `<div class="bilan-fleur" style="--puce:${esc(A.p.couleur)}">${rangLien(`#/petale/${A.p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}</div>` : ''}
       ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
-      ${rangLien('#/aide', '💬', 'Comment ça marche', 'Les étapes, simplement', 'aide-lien')}
     </section>`;
   }
   function lierMaFleur() {

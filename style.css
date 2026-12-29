@@ -1252,3 +1252,6 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .jour-simple .defi .pourquoi-bulle, .jour-simple .defi .jeu-bravo-bulle { margin: 14px 0 6px; }
 .jour-simple .defi .facons-panneau:not([hidden]) { margin: 14px 0 6px; }
 .jour-simple .defi .rang-c { margin-bottom: 4px; }
+
+/* Ma fleur : bilan sans arc-en-ciel, blanc avec contour vert (29 déc. 2026) */
+.bilan-fleur .rang-lien.bilan { background: #fff !important; border: 2px solid #9fc07f !important; box-shadow: none !important; }
