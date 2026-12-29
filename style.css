@@ -1385,3 +1385,16 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .page-famille .fam-accroche.age { background: #fff6e2; font-weight: 500; font-size: .92rem; margin: 6px 0 10px; }
 .page-famille #carte-famille label.aide { font-weight: 700; color: #5f8f3c; margin-top: 6px; display: block; }
 .page-famille #carte-famille .fam-ajout .btn { background: #fff; border: 2px dashed #9fc07f; box-shadow: none; color: #2E2A2A; }
+
+/* Parcours : introduction courte, mots-clés surlignés, plus d'aventure ni de reprise (29 déc. 2026) */
+.pc-intro { text-align: left !important; font-size: 1.02rem; line-height: 1.6; margin: 6px 0 10px; }
+.pc-intro mark.pc-hl { background: linear-gradient(transparent 40%, color-mix(in srgb, var(--puce, #fdd5a5) 60%, #fff) 40%, color-mix(in srgb, var(--puce, #fdd5a5) 60%, #fff) 92%, transparent 92%); color: inherit; font-weight: 700; padding: 0 2px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pc-mots { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.pc-mots span { padding: 7px 12px; border-radius: 999px; background: #fff; border: 2px dashed var(--puce, #9fc07f); font-weight: 700; font-size: .9rem; }
+.vue.solo-parcours .parcours > summary { display: none; }
+
+/* Ma famille : phrase d'accroche en light, champs en vert (29 déc. 2026) */
+.page-famille .fam-accroche:not(.age) { font-weight: 300 !important; }
+.page-famille #carte-famille input[type=text] { border: 2px solid #9fc07f !important; }
+.page-famille #carte-famille input[type=text]:focus-visible { border-color: #5f8f3c !important; outline: none; }
+.page-famille #carte-famille input[type=text]::placeholder { color: #8aa874; }

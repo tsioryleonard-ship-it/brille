@@ -787,13 +787,28 @@
   // Petit mot affiché quand une semaine du parcours est vécue (aussi lu par jeu.js)
   const MOTS_SEMAINE = ['🌱 La graine est plantée : premier pas fait ensemble.', '🌿 La tige pousse : votre fleur prend racine.', '🌷 Le bourgeon se prépare : toute la famille a trouvé son rythme.', '🌸 La fleur s\'ouvre : bravo, ce mois, vous l\'avez vécu ensemble !'];
   window.BRILLE_MOTS_SEM = MOTS_SEMAINE;
+  /* Introduction courte du parcours : l'essentiel, avec les mots-clés surlignés ([[ ]]) */
+  const INTRO_PC = {
+    emotions: ['Un mois pour [[aider]] votre enfant à [[reconnaître]] ses émotions et à [[s\'apaiser]].', ['🗣️ Nommer', '🤗 Câliner', '🌬️ Respirer']],
+    organisation: ['Un mois pour [[construire]] une organisation qui vous ressemble : [[plus d\'autonomie]] pour lui, [[moins de charge]] pour vous.'],
+    apprentissages: ['Un mois pour [[nourrir]] l\'envie d\'apprendre, par la [[curiosité]], pas par la pression.'],
+    liens: ['Un mois pour [[renforcer le lien]] par l\'[[écoute]] et la [[parole]].'],
+    droits: ['Un mois pour poser un [[cadre clair]] qui [[rassure]] et laisse sa place à la [[parole de l\'enfant]].'],
+    equilibre: ['Un mois pour prendre soin de votre [[énergie]] : [[recharger]], [[alléger]], à votre rythme.'],
+    briller: ['Un mois pour [[célébrer]] vos [[forces]] et vos [[réussites]], même petites.']
+  };
+  const introPc = (id, texte) => {
+    const c = INTRO_PC[id]; if (!c) return `<p class="pc-intro">${esc(texte)}</p>`;
+    const t = esc(c[0]).replace(/\[\[(.+?)\]\]/g, '<mark class="pc-hl">$1</mark>');
+    return `<p class="pc-intro">${t}</p>${c[1] ? `<div class="pc-mots">${c[1].map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}`;
+  };
   function parcoursHtml(p) {
     const pr = p.parcours, pc = parcoursDe(p.id), faites = Object.keys(pc.sem).length, cur = semCourante(pc);
     const garde = pr.garde || {};
     const barre = `<div class="pc-pas-rang" role="group" aria-label="${faites} semaine(s) sur 4 vécue(s)">${[1, 2, 3, 4].map(n => { const fait = pc.sem[n], ouv = n === 1 || !!pc.sem[n - 1]; return `<button type="button" class="pc-pas${fait ? ' fait' : ''}${n === cur ? ' sel' : ''}${ouv ? '' : ' verrou'}" data-n="${n}" ${ouv ? '' : 'disabled'} aria-label="Semaine ${n}"><i>${fait ? '✓' : ouv ? n : '🔒'}</i><small>Sem. ${n}</small></button>`; }).join('')}</div>`;
-    const entete = `<span class="etiquette">Parcours d'un mois</span><h2>${esc(pr.titre)}</h2><p class="pc-intro">${esc(pr.intro)}</p>`;
+    const entete = `<span class="etiquette">Parcours d'un mois</span><h2>${esc(pr.titre)}</h2>${introPc(p.id, pr.intro)}`;
     const aventure = petalesAventure(), rang = aventure.findIndex(q => q.id === p.id) + 1, nbf = aventure.filter(q => parcoursFini(q.id)).length;
-    const cadre = aventure.length > 1 ? `<p class="pc-aventure">🗺️ Aventure BRILLE · ${nbf} pétale${nbf > 1 ? 's' : ''} terminé${nbf > 1 ? 's' : ''} sur ${aventure.length}</p>` : '';
+    const cadre = '';
     if (!pc.debut) {
       const avant = precedentAVivre(p.id);
       if (avant) return `${entete}${cadre}<div class="pc-verrou-petale"><span class="pc-num" aria-hidden="true">🔒</span><p>Ce parcours s'ouvre quand vous aurez terminé le mois précédent de votre aventure : <b>« ${esc(avant.parcours.titre)} »</b> (pétale « ${esc(avant.titre)} »).</p></div><a class="btn plein" href="#/petale/${esc(avant.id)}">Aller au mois en cours</a>`;
@@ -832,7 +847,7 @@
       <button type="button" class="btn" id="pc-enreg">Garder</button><p class="ok" id="pc-ok" role="status"></p></div>` : '';
     const dernier = Object.values(pc.sem).concat([pc.debut]).filter(Boolean).sort().pop();
     const ecart = dernier ? Math.round((new Date(iso(new Date()) + 'T00:00:00') - new Date(dernier + 'T00:00:00')) / JOUR) : 0;
-    const reprise = (faites < 4 && ecart >= 8) ? `<div class="reprise" role="status"><b>🌱 On reprend là où on s'était arrêtés.</b><br>La semaine ${cur} vous attend. Rien à rattraper, aucun retard : votre étincelle est toujours là, vous la rallumez quand vous voulez.</div>` : '';
+    const reprise = '';
     return `${entete}${cadre}${barre}${reprise}<p class="petit">${faites} semaine${faites > 1 ? 's' : ''} sur 4 · commencé le ${dateCourte(pc.debut)}</p>${sem}${souvenir}${rituel}`;
   }
   function lierParcours(id) {
