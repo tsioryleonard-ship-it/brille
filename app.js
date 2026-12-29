@@ -681,8 +681,8 @@
     const e = p.ensemble;
     const fait = !!charger().ensembleFaits[id];
     const notes = bilansDe(id, 'parent').filter(b => b.n).slice(-3).reverse().map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
-    return `<section class="vue" style="--puce:${p.couleur}">
-      <a class="retour" href="#/fleur">← Ma fleur</a>
+    return `<section class="vue${secDemandee === 'bilan' ? ' solo-bilan' : ''}" style="--puce:${p.couleur}">
+      ${secDemandee === 'bilan' ? '<a class="retour" href="#/semaine">← Aujourd\'hui</a>' : '<a class="retour" href="#/fleur">← Ma fleur</a>'}
       ${petalesChoisissables().some(x => x.id === p.id) ? (petaleActif() && petaleActif().p.id === p.id
         ? '<a class="btn plein vivre-petale" href="#/">Voir le défi du jour</a>'
         : `<button type="button" class="btn plein vivre-petale" data-vivre="${esc(p.id)}">Choisir ce pétale et voir ses défis</button>`) : ''}
@@ -1421,8 +1421,9 @@
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
-      ${coupDePouce(p)}
       <div class="bilan-jour">${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan-j')}</div>
+      <details class="carte mot-parent mot-jour"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro || '')}</p></details>
+      ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
     </section>`;
   }

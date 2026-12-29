@@ -1334,3 +1334,13 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .jour-simple .bilan-jour .rang-lien i { background: color-mix(in srgb, var(--puce) 28%, #fff); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
 .plus-liens .rang-lien.courage { background: #fff !important; border: 2px dashed #9fc07f !important; box-shadow: none !important; }
 .ma-fleur a.rang-lien.aide-lien + a.rang-lien.aide-lien { margin-top: 10px; }
+
+/* Bilan de la famille : la page n'affiche que le bilan (29 déc. 2026) */
+.vue.solo-bilan > .vivre-petale, .vue.solo-bilan > .btn.discret.plein { display: none; }
+.vue.solo-bilan .grille2 > div > *:not(#bilan) { display: none !important; }
+.vue.solo-bilan #bilan > summary { pointer-events: none; }
+.vue.solo-bilan #bilan > summary::after { display: none; }
+.vue.solo-bilan #bilan { border: 2px solid var(--puce); }
+
+/* Aujourd'hui : bilan d'abord, puis « Quand ça coince », puis le mot du parent (29 déc. 2026) */
+.jour-simple .mot-jour { margin: 14px 0 0; }
