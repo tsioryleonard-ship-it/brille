@@ -510,17 +510,26 @@
     ['🗺️', '5 cartes, et le trésor s\'ouvre !', '', 3]
   ];
   function lierAide() {
-    const r = $app.querySelector('.aide-rail'), pts = $app.querySelectorAll('.aide-pts i'); if (!r || !pts.length) return;
-    const maj = () => { const max = r.scrollWidth - r.clientWidth, k = max > 0 ? Math.round(r.scrollLeft / max * (pts.length - 1)) : 0; pts.forEach((x, i) => x.classList.toggle('on', i === k)); };
-    r.addEventListener('scroll', maj, { passive: true }); maj();
+    const r = $app.querySelector('.aide-rail'), pas = $app.querySelectorAll('.aide-pas'), ong = $app.querySelectorAll('.aide-ong'); if (!r || !pas.length) return;
+    const premier = [0, 1, 3, 5];
+    const pos = i => pas[i].offsetLeft - r.offsetLeft;
+    const maj = () => {
+      let k = 0, best = 1e9; pas.forEach((p, i) => { const d = Math.abs(pos(i) - r.scrollLeft); if (d < best) { best = d; k = i; } });
+      const per = ETAPES_AIDE[k][3];
+      ong.forEach((o, n) => { o.classList.toggle('on', n === per); o.setAttribute('aria-selected', n === per ? 'true' : 'false'); o.querySelectorAll('.aide-pt').forEach((d, j) => d.classList.toggle('f', n === per && premier[n] + j === k)); });
+    };
+    r.style.position = 'relative';
+    r.addEventListener('scroll', maj, { passive: true });
+    ong.forEach((o, n) => o.addEventListener('click', () => r.scrollTo({ left: pos(premier[n]), behavior: 'smooth' })));
+    maj();
   }
   function vueAide() {
     const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><svg class="aide-cadre" aria-hidden="true"><rect/></svg><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b></div></div>`).join('');
     return `<section class="vue aide-page">
       <a class="retour" href="#/fleur">← Ma fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
+      <div class="aide-onglets" role="tablist">${PERIODES_AIDE.map((p, n) => { const k = ETAPES_AIDE.filter(e => e[3] === n).length; return `<button type="button" role="tab" class="aide-ong${n === 0 ? ' on' : ''}" aria-selected="${n === 0}"><span>${p[0]} ${p[1].replace('Pour commencer', 'Début').replace('Chaque jour', 'Jour').replace('Chaque semaine', 'Semaine').replace('Au fil du mois', 'Mois')}</span><span class="aide-pts2" aria-hidden="true">${k > 1 ? Array.from({ length: k }, () => '<i class="aide-pt"></i>').join('') : ''}</span></button>`; }).join('')}</div>
       <div class="aide-rail" tabindex="0" aria-label="Les étapes, faites défiler vers la droite">${frise}</div>
-      <div class="aide-pts" aria-hidden="true">${ETAPES_AIDE.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
       <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
       <details class="aide-bon"><summary>💡 Bon à savoir</summary><p>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».</p><a class="btn discret petit-btn aide-prive" href="#/plus/donnees">🔒 Mes données et ma vie privée</a></details>
       ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
