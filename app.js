@@ -319,7 +319,7 @@
           <path d="${f.d}" fill="${p.couleur}"/>
           <image href="fl-${p.id}.png" x="${ic.x}" y="${ic.y}" width="${ic.w}" height="${ic.h}"${ic.rot ? ` transform="rotate(${ic.rot} ${ic.x + ic.w / 2} ${ic.y + ic.h / 2})"` : ''} style="pointer-events:none"/>
           <circle cx="${t.x}" cy="${t.y}" r="${t.r}" fill="#fff"/>
-          ${!p.ouvert ? `<g transform="translate(${t.x} ${t.y}) scale(1.15)" style="pointer-events:none"><rect x="-9" y="-3" width="18" height="14" rx="3.5" fill="#8d8795"/><path d="M-5.2 -3 v-4.2 a5.2 5.2 0 0 1 10.4 0 v4.2" fill="none" stroke="#8d8795" stroke-width="3" stroke-linecap="round"/></g>` : b ? `<text x="${t.x}" y="${t.y}" text-anchor="middle" dominant-baseline="central" font-family="Quicksand, sans-serif" font-weight="600" font-size="46" fill="#000" style="pointer-events:none">${b.s}</text>` : ''}
+          ${!p.ouvert ? `<g transform="translate(${t.x} ${t.y}) scale(1.15)" style="pointer-events:none"><rect x="-9" y="-3" width="18" height="14" rx="3.5" fill="#8d8795"/><path d="M-5.2 -3 v-4.2 a5.2 5.2 0 0 1 10.4 0 v4.2" fill="none" stroke="#8d8795" stroke-width="3" stroke-linecap="round"/></g>` : `<text x="${t.x}" y="${t.y}" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(t.r * 1.05)}" style="pointer-events:none">📝</text>${b ? `<circle cx="${t.x + t.r * 0.78}" cy="${t.y - t.r * 0.78}" r="${Math.round(t.r * 0.42)}" fill="#8fb86a" stroke="#fff" stroke-width="3" style="pointer-events:none"/><text x="${t.x + t.r * 0.78}" y="${t.y - t.r * 0.74}" text-anchor="middle" dominant-baseline="central" font-size="${Math.round(t.r * 0.46)}" font-weight="800" fill="#fff" style="pointer-events:none">✓</text>` : ''}`}
         </g>
       </a>`;
     }).join('');
@@ -511,7 +511,7 @@
     r.addEventListener('scroll', maj, { passive: true }); maj();
   }
   function vueAide() {
-    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
+    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><svg class="aide-cadre" aria-hidden="true"><rect/></svg><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
     return `<section class="vue aide-page">
       <a class="retour" href="#/fleur">← Ma fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>

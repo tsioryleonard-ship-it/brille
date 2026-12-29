@@ -1255,3 +1255,21 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 
 /* Ma fleur : bilan sans arc-en-ciel, blanc avec contour vert (29 déc. 2026) */
 .bilan-fleur .rang-lien.bilan { background: #fff !important; border: 2px solid #9fc07f !important; box-shadow: none !important; }
+
+/* Espace sûr entre la rangée de boutons et les bulles (29 déc. 2026) */
+.jour-simple .defi .rang-c { margin-bottom: 14px !important; }
+.jour-simple .defi .pourquoi-bulle:not([hidden]), .jour-simple .defi .jeu-bravo-bulle { margin: 0 0 14px !important; }
+.jour-simple .defi .facons-panneau:not([hidden]) { margin: 0 0 14px !important; }
+
+/* Comment ça marche : cadres en tirets selon la période, vert de la charte (29 déc. 2026) */
+.aide-pas { position: relative; border: 0 !important; overflow: visible; border-radius: 18px; }
+.aide-cadre { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.aide-cadre rect { x: 1.5px; y: 1.5px; width: calc(100% - 3px); height: calc(100% - 3px); rx: 17px; fill: none; stroke: #9fc07f; stroke-width: 3px; }
+.aide-pas.p1 .aide-cadre rect { stroke-dasharray: 4 5; }
+.aide-pas.p2 .aide-cadre rect { stroke-dasharray: 16 10; }
+.aide-pas.p3 .aide-cadre rect { stroke-dasharray: 26 16; }
+.aide-bande { margin: 7px 7px 0; border-radius: 12px; color: #2E2A2A !important; }
+.aide-pas.p0 .aide-bande { background: #e9f3dd; }
+.aide-pas.p1 .aide-bande { background: #dcebcb; }
+.aide-pas.p2 .aide-bande { background: #cfe2b9; }
+.aide-pas.p3 .aide-bande { background: #c2daa8; }
