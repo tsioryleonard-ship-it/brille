@@ -1247,3 +1247,8 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .jour-simple .rang-lien em { display: none; }
 .jour-simple .rang-lien span { flex: none; }
 .jour-simple .rang-lien small { display: none; }
+
+/* Bulles sous la rangée de boutons : un peu d'air (29 déc. 2026) */
+.jour-simple .defi .pourquoi-bulle, .jour-simple .defi .jeu-bravo-bulle { margin: 14px 0 6px; }
+.jour-simple .defi .facons-panneau:not([hidden]) { margin: 14px 0 6px; }
+.jour-simple .defi .rang-c { margin-bottom: 4px; }
