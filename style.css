@@ -1327,3 +1327,10 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .parcours-c .pc-duo:has(.pc-de) > details.pc-etapes { display: none; }
 .parcours-c .pc-duo > details.pc-facons > summary { display: flex; justify-content: center; align-items: center; min-height: 44px; }
 .parcours-c .pc-duo > .pc-de { background: #fff !important; border: 2px dashed var(--puce) !important; border-radius: 12px; box-shadow: none !important; min-height: 60px; font-size: 1.9rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; margin: 0; }
+
+/* Réorganisation des liens (29 déc. 2026) : bilan sur Aujourd'hui, contour de la couleur du pétale ; courageuses dans Plus */
+.jour-simple .bilan-jour { margin: 14px 0 0; }
+.jour-simple .bilan-jour .rang-lien { background: #fff !important; border: 2px solid var(--puce) !important; box-shadow: none !important; }
+.jour-simple .bilan-jour .rang-lien i { background: color-mix(in srgb, var(--puce) 28%, #fff); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
+.plus-liens .rang-lien.courage { background: #fff !important; border: 2px dashed #9fc07f !important; box-shadow: none !important; }
+.ma-fleur a.rang-lien.aide-lien + a.rang-lien.aide-lien { margin-top: 10px; }

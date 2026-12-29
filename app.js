@@ -37,7 +37,7 @@
     return f;
   };
   const alignerAges = () => { const f = famille(); if (!Array.isArray(f.ages)) f.ages = []; while (f.ages.length < f.enfants.length) f.ages.push(null); f.ages.length = f.enfants.length; };
-  const MAX_ENFANTS = 20;                                   // nombre maximum d'enfants par famille
+  const MAX_ENFANTS = 10;                                   // nombre maximum d'enfants par famille
   const jointNoms = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : (l[0] || ''));
   const nomDeFamille = () => { const p = famille().parents.trim().replace(/^famille\s+/i, ''); return p ? 'Famille ' + p : ''; };   // « parents » contient désormais le nom de famille
   const nomsFamille = () => { const n = nomDeFamille(), e = jointNoms(famille().enfants); return n && e ? n + ' : ' + e : (n || e); };
@@ -498,7 +498,7 @@
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p>
     </section>`;
   };
-  const vueFamille = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
+  const vueFamille = () => `<section class="vue"><a class="retour" href="#/fleur">← Ma fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
   const PERIODES_AIDE = [['🌱', 'Pour commencer'], ['☀️', 'Chaque jour'], ['📅', 'Chaque semaine'], ['🏆', 'Au fil du mois']];
   const ETAPES_AIDE = [
@@ -559,8 +559,7 @@
       ${choix.length && !A ? `<details class="carte choix-petale" open><summary><span>Choisir notre pétale</span></summary><div class="choix-grille">${boutonsPetales(A ? A.p.id : '')}</div></details>` : ''}
       <details class="carte sept-petales"><summary><i aria-hidden="true">🌸</i><b>Les sept pétales</b><em aria-hidden="true">›</em></summary><ul class="liste-petales">${lignes}</ul></details>
       ${rangLien('#/aide', '💬', 'Comment ça marche', 'Les étapes, simplement', 'aide-lien')}
-      ${A ? `<div class="bilan-fleur" style="--puce:${esc(A.p.couleur)}">${rangLien(`#/petale/${A.p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}</div>` : ''}
-      ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
+      ${rangLien('#/famille', '👨‍👩‍👧', 'Ma famille', 'Les prénoms et les âges', 'aide-lien')}
     </section>`;
   }
   function lierMaFleur() {
@@ -1423,6 +1422,7 @@
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
       ${coupDePouce(p)}
+      <div class="bilan-jour">${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan-j')}</div>
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
     </section>`;
   }
@@ -1710,7 +1710,7 @@
       <div class="grille-cartes">
       ${D.admin ? vueIngenieure() : ''}
       <div class="plus-liens">
-        ${rangLien('#/famille', '👨‍👩‍👧', 'Ma famille', 'Les prénoms et les âges')}
+        ${(() => { const A = petaleActif(), cour = (A && A.p.parcours) ? A.p : D.petales.find(p => p.ouvert && p.parcours); return cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''; })()}
       </div>
       ${!D.admin && D.details && D.details.constellation ? '<div class="carte" style="background:#1f2a4d;color:#fff"><span class="etiquette">✨ Test en avant-première</span><h2 style="color:#fff">Constellation Étincelle</h2><p>Une aventure à vivre avec des foyers amis, saison après saison.</p><a class="btn plein" href="#/constellation">Ouvrir la Constellation</a></div>' : ''}
       ${D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon essai gratuit</span><p style="margin:0">Votre essai dure jusqu'au <b>${dateLongue(D.fin)}</b> (${joursRestants(D.fin) <= 1 ? 'dernier jour' : joursRestants(D.fin) + ' jours restants'}). Ce que vous notez reste sur votre appareil. Il vous a plu ? ${achatActif() ? 'Retrouvez les accès ci-dessous.' : `Écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a> pour continuer.`}</p></div>` : ''}
@@ -2312,7 +2312,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     if ((!r && departAProposer()) || r === 'demarrer') { html = vueDemarrer(); tab = 'semaine'; apres = lierDemarrer; }
     else if (!r && petalesChoisissables().length) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
     else if (!r || r === 'fleur') { html = vueMaFleur(); if (param === 'choix') html = html.replace('<details class="carte choix-petale">', '<details class="carte choix-petale" open>'); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
-    else if (r === 'famille') { html = vueFamille(); tab = 'plus'; apres = () => { lierFamille(); $app.addEventListener('toggle', e => { if (e.target && e.target.id === 'carte-famille' && !e.target.open && location.hash.startsWith('#/famille')) location.hash = '#/plus'; }, true); }; titre = 'Ma famille · Étincelle'; }
+    else if (r === 'famille') { html = vueFamille(); tab = 'fleur'; apres = () => { lierFamille(); $app.addEventListener('toggle', e => { if (e.target && e.target.id === 'carte-famille' && !e.target.open && location.hash.startsWith('#/famille')) location.hash = '#/fleur'; }, true); }; titre = 'Ma famille · Étincelle'; }
     else if (r === 'lumieres') { html = vueLumieres(); tab = 'fleur'; titre = 'Pourquoi ces lumières · Étincelle'; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
