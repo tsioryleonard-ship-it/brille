@@ -1422,7 +1422,6 @@
         <p class="jmsg">${messageSemaine(nb)}</p>
       </div>
       <div class="bilan-jour">${rangLien(`#/petale/${p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan-j')}</div>
-      <details class="carte mot-parent mot-jour"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro || '')}</p></details>
       ${coupDePouce(p)}
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
     </section>`;
