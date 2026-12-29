@@ -346,11 +346,11 @@
     </figure>`;
 
   /* ---------- Notre famille (page d'accueil) ---------- */
-  function carteFamille() {
+  function carteFamille(forcerOuvert) {
     const f = famille(), vide = !f.parents.trim() && !f.enfants.length;
     const optAge = sel => AGES.map(([k, t]) => `<option value="${k}"${sel === k ? ' selected' : ''}>${t}</option>`).join('');
     const puces = f.enfants.map((e, i) => { const cur = ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille(); const ouv = ageOuvert === i; return `<li style="--c:${BANDC[cur]};background:color-mix(in srgb,var(--c) 45%,#fff)"><span class="nom-enf">${esc(e)}</span>${ouv ? '' : `<button type="button" class="age-cur" data-i="${i}" style="--c:${BANDC[cur]}" aria-label="${esc(e)} : ${esc(AGES.find(a => a[0] === cur)[1])}. Changer la tranche d'âge" title="Changer la tranche d'âge"><img src="age-${ICO_AGE[cur]}.svg" alt="" width="40" height="40"></button>`}<button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button>${ouv ? pickerAge(cur) : ''}<select class="age-enf sr" tabindex="-1" aria-hidden="true" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(cur)}</select></li>`; }).join('');
-    return `<details class="carte famille" id="carte-famille"${vide || familleOuverte ? ' open' : ''}>
+    return `<details class="carte famille" id="carte-famille"${vide || familleOuverte || forcerOuvert ? ' open' : ''}>
       <summary>👨‍👩‍👧‍👦 ${esc(nomDeFamille() || 'Notre famille')}</summary>
       <p class="petit">L'aventure se vit ensemble. Indiquez le nom de famille et les prénoms de tous les enfants : ils seront sur vos cartes souvenirs, pour que personne ne soit oublié. Ces informations restent sur cet appareil.</p>
       <label for="fam-parents" class="aide">Le nom de famille</label>
@@ -484,7 +484,7 @@
   const vueLumieres = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1><div class="carte">${htmlLumieres()}</div></section>`;
   const vueFamille = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
-      <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille()}</section>`;
+      <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
   function vueAide() {
     const Q = [
       ['Par quoi on commence ?', 'Ouvrez « Aujourd\'hui » : le geste du jour vous attend. Vivez-le en famille, puis touchez « On l\'a fait ». C\'est tout.'],
@@ -674,8 +674,11 @@
         <label for="note" class="aide">Un mot pour nous, si vous en avez envie (facultatif, il reste sur votre appareil)</label>
         <textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea>
         <button class="btn plein" id="enregistrer" type="button" style="margin-top:14px">Enregistrer notre bilan</button>
-        <button class="btn" id="imprimer-bilan" type="button" style="margin-top:10px">🖨️ Imprimer le bilan de la semaine</button>
-        <button class="btn" id="imprimer-mois" type="button" style="margin-top:10px">🗓️ Imprimer le bilan du mois</button>
+        <p class="bilan-imprimer-titre">Imprimer le bilan</p>
+        <div class="bilan-imprimer">
+          <button class="btn" id="imprimer-bilan" type="button">🖨️ Semaine</button>
+          <button class="btn" id="imprimer-mois" type="button">🗓️ Mois</button>
+        </div>
         <p class="petit" style="margin:8px 0 0">Un bilan par semaine, à garder : chaque semaine peut être différente. Imprimez-le ou enregistrez-le en PDF pour l'archiver.</p>
         <p class="ok" id="retour-ok" role="status"></p>
         ${graphique(id, 'parent', 'Mon évolution')}
