@@ -1456,3 +1456,17 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 /* 29 déc : « Mes données et ma vie privée » en page seule */
 .vue.solo-donnees > .carte-donnees > summary { pointer-events: none; }
 .vue.solo-donnees > .carte-donnees > summary::after { display: none; }
+
+/* 29 déc : Comment ça marche, une carte par écran, plus carrée, titres seuls */
+.aide-rail { min-height: 0 !important; gap: 12px; padding: 4px 3px 8px; }
+.aide-pas { width: calc(100% - 6px) !important; max-width: 340px; flex: none; scroll-snap-align: center; aspect-ratio: 1 / 1; display: flex; flex-direction: column; }
+.aide-carte { padding: 8px 16px 12px; gap: 6px; }
+.aide-visuel { height: 86px; font-size: 2.8rem; }
+.aide-visuel img { max-height: 86px; }
+.aide-carte b { font-size: 1.15rem; line-height: 1.25; }
+.aide-fleche { display: none !important; }
+
+/* 29 déc : une seule carte visible à la fois (pas de bord de la suivante) */
+.aide-rail { padding: 4px 0 8px !important; gap: 20px !important; }
+.aide-pas { width: 100% !important; max-width: none !important; aspect-ratio: 1 / .92 !important; scroll-snap-align: start; scroll-snap-stop: always; }
+@media (min-width: 700px) { .aide-rail { justify-content: center; } .aide-pas { width: 340px !important; } }
