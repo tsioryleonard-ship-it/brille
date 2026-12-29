@@ -1030,3 +1030,12 @@ a.carte-a-gagner { text-decoration: none; color: inherit; cursor: pointer; }
 /* Ma fleur : le bilan sans couleur de fond, « Pour les plus courageuses » avec seulement la couleur de bordure (29 déc. 2026) */
 .bilan-fleur .rang-lien.bilan { background: #fff; border: 2px solid #ece7ef; box-shadow: none; }
 .ma-fleur .rang-lien.courage { background: #fff; border: 2px solid #f3dca0; box-shadow: none; }
+
+/* Téléphone : l'écran d'accueil occupe toute la hauteur, la carte du défi prend l'espace libre (29 déc. 2026) */
+@media screen and (max-width: 699px) {
+  .jour-simple:not(.passee) { display: flex; flex-direction: column; min-height: calc(100vh - 235px); min-height: calc(100dvh - 235px); }
+  .jour-simple:not(.passee) .defi { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .jour-simple:not(.passee) .defi > .etiquette { align-self: center; }
+  .jour-simple:not(.passee) .semaine-simple { margin: 18px 0 8px; }
+  .jour-simple:not(.passee) .rang-lien, .jour-simple:not(.passee) .coup-pouce { margin-top: 14px; }
+}
