@@ -1563,14 +1563,15 @@
     while (l.length > 1 && /^[»!?.]+$/.test(l[l.length - 1])) l[l.length - 2] += ' ' + l.pop();
     const fs = l.length > 2 ? 14.5 : 17, ih = fs * 1.28, y0 = 177 - (l.length - 1) * ih / 2 + fs * 0.35;
     return `<svg viewBox="0 0 200 234" class="stk" role="img" aria-label="Carte ${esc(x.titre)}">
-      <rect x="3" y="3" width="194" height="228" rx="26" fill="#fff" stroke="${or ? '#e0a400' : '#8d8795'}" stroke-width="${or ? 5 : 2.4}"${or ? '' : ' stroke-dasharray="9 7"'}/>
+      <rect x="3" y="3" width="194" height="228" rx="26" fill="#fff" stroke="#8d8795" stroke-width="2.4" stroke-dasharray="9 7"/>
       <rect x="12" y="12" width="176" height="210" rx="20" fill="${p.couleur}" fill-opacity=".38"/>
       <circle cx="92" cy="84" r="54" fill="#fff" fill-opacity=".75"/>
       <text x="92" y="109" text-anchor="middle" font-size="72">${dessinCarte(p, x)}</text>
       <image href="p-${esc(p.id)}.png" x="142" y="97" width="42" height="42"/>
       <rect x="18" y="146" width="164" height="62" rx="18" fill="#fff"/>
+      ${or ? '<text x="31" y="167" text-anchor="middle" font-size="17" fill="#e9b949">★</text>' : ''}
       ${l.slice(0, 3).map((t, i) => `<text x="100" y="${(y0 + i * ih).toFixed(1)}" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="${fs}" font-weight="700" fill="#2E2A2A">${esc(t)}</text>`).join('')}
-      <text x="100" y="222" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="600" fill="${or ? '#b07d00' : '#6f6767'}">${or ? '★ 7 jours sur 7 · © BRILLE' : 'Étincelle · © BRILLE'}</text>
+      <text x="100" y="222" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="600" fill="#6f6767">${or ? '7 jours sur 7 · © BRILLE' : 'Étincelle · © BRILLE'}</text>
     </svg>`;
   }
   const cartesGagnees = () => D.petales.filter(p => p.ouvert).flatMap(p => (p.defis || []).slice().sort((a, b) => a.id.localeCompare(b.id)).map(x => ({ p, x, nb: nbJoursFaits(x) }))).filter(o => o.nb >= SEUIL_CARTE);
@@ -2360,7 +2361,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
     else if (r === 'aide') { html = vueAide(); tab = 'fleur'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
-    else if (r === 'plus') { html = vuePlus(); if (param === 'donnees') html = html.replace('<details class="carte carte-donnees">', '<details class="carte carte-donnees" id="donnees" open>'); tab = 'plus'; apres = param === 'donnees' ? (() => { lierPlus(); const d = document.getElementById('donnees'); if (d && d.scrollIntoView) d.scrollIntoView({ block: 'start' }); }) : lierPlus; titre = 'Plus · Étincelle'; }
+    else if (r === 'plus') { html = vuePlus(); if (param === 'donnees') html = html.replace('<details class="carte carte-donnees">', '<details class="carte carte-donnees" id="donnees" open>'); tab = 'plus'; apres = param === 'donnees' ? (() => { lierPlus(); const d = document.getElementById('donnees'), sec = $app.querySelector('section.vue'); if (d && sec) { const lien = document.createElement('a'); lien.className = 'retour'; lien.href = '#/aide'; lien.textContent = '← Comment ça marche'; sec.replaceChildren(lien, d); sec.classList.add('solo-donnees'); } window.scrollTo(0, 0); }) : lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;
     document.title = titre;
