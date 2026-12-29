@@ -1540,3 +1540,6 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
   main { padding-top: 28px; }
   .topbar { padding-top: 6px !important; }
 }
+
+/* 29 déc : « Imprimer vierge » sur une ligne, texte léger */
+.tresor-impr { font-size: .82rem !important; font-weight: 300 !important; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
