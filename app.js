@@ -506,8 +506,8 @@
     ['✨', 'Chaque jour, un petit défi à relever !', '', 1],
     ['🃏', '5J/7 : une carte à collectionner !', '', 1],
     ['📝', 'Chaque semaine, on fait le bilan ensemble', '', 2],
-    ['<img src="centre.png" alt="" width="96" height="96">', 'Chaque semaine, un clic sur le smiley au cœur de la fleur', '', 2],
-    ['🗺️', '5 cartes, et le trésor s\'ouvre !', '', 3]
+    ['<img src="centre.png" alt="" width="96" height="96">', 'Chaque semaine, un clic sur le cœur de la fleur', '', 2],
+    ['🗺️', '5 cartes collectionnées, un trésor s\'ouvre !', '', 3]
   ];
   function lierAide() {
     const r = $app.querySelector('.aide-rail'), pas = $app.querySelectorAll('.aide-pas'), ong = $app.querySelectorAll('.aide-ong'); if (!r || !pas.length) return;

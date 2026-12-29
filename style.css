@@ -1503,3 +1503,20 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
 
 /* 29 déc : boutons Suivant et Imprimer du bilan aux couleurs du pétale */
 .bil-suiv, #imprimer-bilan, #imprimer-mois, .bil-retour, .bilan-imprimer .btn { border: 2px solid var(--puce, #9fc07f) !important; background: #fff !important; box-shadow: none !important; }
+
+/* 29 déc : Comment ça marche sur ordinateur / tablette : même format que le téléphone, centré */
+.aide-page { max-width: 480px; margin-left: auto; margin-right: auto; }
+@media (min-width: 700px) { .aide-rail { justify-content: flex-start !important; } .aide-pas { width: 100% !important; } }
+
+/* 29 déc : ORDINATEUR / grande tablette (≥ 1000 px) — menu en haut + cartes côte à côte. Le téléphone ne change pas. */
+@media screen and (min-width: 1000px) {
+  body { padding-bottom: 40px; }
+  .tabbar { top: 14px; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); width: auto; max-width: none; margin: 0; gap: 10px; padding: 5px 8px; border: 2px solid #cfe2b9; border-radius: 99px; box-shadow: 0 4px 14px rgba(60,80,40,.12); background: #fff; }
+  .tabbar a { flex: none; flex-direction: row; gap: 8px; min-height: 44px; padding: 0 22px; font-size: .95rem; font-weight: 700; color: #2E2A2A; }
+  .tabbar a[aria-current="page"], .tabbar a.on, .tabbar a.actif { background: #dcebcb; }
+  .tabbar svg { width: 22px; height: 22px; }
+  main { max-width: 1240px; margin-left: auto; margin-right: auto; padding-top: 74px; }
+  .topbar { padding-top: 12px !important; }
+  .grille-cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vue.page-famille, .vue.aide-page, .vue.solo-bilan, .vue.solo-parcours, .vue.solo-donnees { max-width: 640px; margin-left: auto; margin-right: auto; }
+}
