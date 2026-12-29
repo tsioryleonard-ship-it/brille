@@ -1302,3 +1302,6 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .pc-facons li.facon-age .fa-tx > b { display: block; margin-bottom: 2px; text-align: left; }
 .pc-facons li.facon-age .facon-ecouter { float: right; margin: 4px 0 0 8px; }
 .pc-facons li.facon-age .fa-ic img { margin: 0 !important; }
+
+/* Lumières : mots surlignés à la couleur de l'âge (29 déc. 2026) */
+.lum-carte mark.lum-hl { background: linear-gradient(transparent 38%, var(--hl) 38%, var(--hl) 92%, transparent 92%); color: inherit; font-weight: 700; padding: 0 2px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

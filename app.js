@@ -482,9 +482,13 @@
       <p>Aucune n'est plus belle que l'autre. Ensemble, elles font briller la famille.</p>
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p></div>`;
   }
+  /* Mots surlignés de chaque lumière (couleur de la tranche d'âge) */
+  const HLC = { t: '#f7e34f', p: '#f9b45c', e: '#7cc7e0', a: '#a595d6' };
+  const MOTS_LUM = { t: ['petite et fragile', 'Je m\'approche'], p: ['grandit', 'besoin', 'tenue'], e: ['explorer', 'je suis là'], a: ['trouve sa direction', 'Je reste'] };
+  const surligne = (html, mots) => mots.reduce((h, m) => h.replace(esc(m), x => '<mark class="lum-hl">' + x + '</mark>'), html);
   const vueLumieres = () => {
     const T = { t: 'Une lumière toute petite et fragile. Je m\'approche pour la voir.', p: 'Une lumière qui grandit mais qui a besoin d\'être tenue. On la porte ensemble.', e: 'Une lumière qui part explorer, et se retourne pour vérifier que je suis là.', a: 'Une lumière qui brille loin et trouve sa direction. Je reste le port où revenir.' };
-    const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b><p>${esc(T[k])}</p></div></div>`).join('');
+    const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]};--hl:${HLC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b><p>${surligne(esc(T[k]), MOTS_LUM[k])}</p></div></div>`).join('');
     return `<section class="vue lumieres-page"><a class="retour" href="#/aide">← Comment ça marche</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1>
       <p class="lum-intro">Chaque enfant porte une lumière. Elle ne brille pas de la même façon à chaque âge, et ma place de parent change avec elle.</p>
@@ -2322,7 +2326,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
   (() => {                                                // trois onglets : Aujourd'hui, Ma fleur, Plus
     const nav = document.querySelector('.tabbar'); if (!nav) return;
     const f = nav.querySelector('[data-tab=fleur]'), s = nav.querySelector('[data-tab=semaine]'); if (!f || !s) return;
-    s.setAttribute('href', '#/'); f.setAttribute('href', '#/fleur'); f.querySelector('span').textContent = 'Ma fleur'; nav.prepend(s);
+    s.setAttribute('href', '#/'); f.setAttribute('href', '#/fleur'); f.querySelector('span').textContent = 'Ma fleur'; nav.prepend(s); nav.prepend(f);
     const b = document.querySelector('.topbar .brand'); if (b) b.setAttribute('aria-label', 'Étincelle, accueil');
   })();
 
