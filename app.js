@@ -1611,8 +1611,8 @@
         <p class="consigne">${esc(d.consigne)}</p>
         <div class="passee-jours" role="group" aria-label="Les jours vécus">${jours}</div>
         <p class="passee-bilan">${nb} jour${nb > 1 ? 's' : ''} vécu${nb > 1 ? 's' : ''} sur 7 👏</p>
-        ${faconsHtml(d.facons)}
-        ${objectifHtml(d)}
+        <div class="rang-aide">${faconsHtml(d.facons)}${OBJECTIFS[d.id] ? '<button type="button" class="pourquoi" aria-expanded="false">🎯 Pourquoi ?</button>' : ''}</div>
+        ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
         <div class="passee-nav">
           ${prec ? `<a class="btn discret" href="#/passee/${esc(p.id)}/${prec.n}">← Carte précédente</a>` : ''}
           <a class="btn discret" href="#/cartes">Ma collection</a>
@@ -2249,7 +2249,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
     else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
-    else if (r === 'passee') { html = vuePassee(param, sec); tab = 'semaine'; titre = 'Ma collection · Étincelle'; }
+    else if (r === 'passee') { html = vuePassee(param, sec); tab = 'semaine'; titre = 'Ma collection · Étincelle'; apres = () => { const bp = $app.querySelector('.pourquoi'); if (bp) bp.addEventListener('click', () => { const bu = $app.querySelector('.pourquoi-bulle'); if (!bu) return; bu.hidden = !bu.hidden; bp.setAttribute('aria-expanded', String(!bu.hidden)); }); }; }
     else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; apres = lierCartes; titre = 'Ma collection · Étincelle'; }
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
