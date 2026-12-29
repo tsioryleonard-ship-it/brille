@@ -297,11 +297,11 @@
 
   /* ---------- Visages de l'échelle ---------- */
   const VISAGES = [
-    { c: '#f5abaf', b: 'M12 29 Q20 21 28 29', t: 'Pas du tout' },
+    { c: '#f4a3a3', b: 'M12 29 Q20 21 28 29', t: 'Pas du tout' },
     { c: '#fdd5a5', b: 'M13 28 Q20 24 27 28', t: 'Un peu' },
-    { c: '#f8f4b8', b: 'M13 27 L27 27', t: 'Moyen' },
+    { c: '#fbe88a', b: 'M13 27 L27 27', t: 'Moyen' },
     { c: '#cbe1b6', b: 'M12 25 Q20 32 28 25', t: 'Plutôt oui' },
-    { c: '#a8dbeb', b: 'M11 24 Q20 36 29 24', t: 'Tout à fait' }
+    { c: '#a9d98a', b: 'M11 24 Q20 36 29 24', t: 'Tout à fait' }
   ];
   const visage = i => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="${VISAGES[i].c}" stroke="#000" stroke-width="1.8"/><circle cx="14" cy="16" r="1.9" fill="#000"/><circle cx="26" cy="16" r="1.9" fill="#000"/><path d="${VISAGES[i].b}" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>`;
 
@@ -627,7 +627,7 @@
   });
   function bilanBloc(qui, p, actuel) {
     const parent = qui === 'parent', k0 = Math.min(MAX_ENFANTS, (actuel && actuel.k) || Math.max(1, famille().enfants.length));
-    const echelleDe = note => VISAGES.map((v, k) => `<button type="button" data-note="${k + 1}" aria-pressed="${note === k + 1}" aria-label="${k + 1} sur 5, ${v.t}">${visage(k)}<span>${v.t}</span></button>`).join('');
+    const echelleDe = note => VISAGES.map((v, k) => [v, k]).filter(([, k]) => k % 2 === 0).map(([v, k]) => `<button type="button" data-note="${k + 1}" aria-pressed="${(note ? (note <= 2 ? 1 : note === 3 ? 3 : 5) : 0) === k + 1}" aria-label="${v.t}">${visage(k)}<span>${v.t}</span></button>`).join('');
     const s2 = (actuel && actuel.s2) || 0;                 // bilan du parent 2 déjà enregistré cette semaine
     return `<div class="bloc-bilan" data-qui="${qui}">
       <span class="etiquette"${parent ? ' id="etiq-parent"' : ''}>${parent ? (s2 ? 'Nous, parents' : 'Moi, parent') : (famille().enfants.length > 1 ? 'Mes enfants' : 'Mon enfant')}</span>
@@ -717,7 +717,7 @@
         </div>
         <div class="bil-etape" data-e="2" hidden>
         <label for="note" class="aide">Un mot pour nous, si vous en avez envie (facultatif, il reste sur votre appareil)</label>
-        <textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea>
+        <div class="note-zone"><textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea><button type="button" id="micro" class="micro" hidden aria-pressed="false" aria-label="Dicter mon mot avec le micro" title="Dicter avec le micro">🎤</button></div>
         <button class="btn plein" id="enregistrer" type="button" style="margin-top:14px">Enregistrer notre bilan</button>
         <div class="bilan-imprimer">
           <button class="btn" id="imprimer-bilan" type="button">🖨️ Semaine</button>
@@ -1197,6 +1197,24 @@
     const c = $app.querySelector('#fait');
     if (c) c.addEventListener('change', () => { const S = charger(); if (c.checked) S.ensembleFaits[id] = iso(new Date()); else delete S.ensembleFaits[id]; sauver(); });
     if (!$app.querySelector('#enregistrer')) return;      // pétale fermé : rien à lier
+    /* Dictée : le micro du téléphone remplit le petit mot (si l'appareil le permet) */
+    const mic = $app.querySelector('#micro'), SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (mic && SR) {
+      mic.hidden = false;
+      let rec = null;
+      mic.addEventListener('click', () => {
+        if (rec) { rec.stop(); return; }
+        const ta = $app.querySelector('#note'), ok = $app.querySelector('#retour-ok');
+        let base = ta.value; if (base && !/\s$/.test(base)) base += ' ';
+        try { rec = new SR(); } catch (x) { rec = null; return; }
+        rec.lang = 'fr-FR'; rec.interimResults = true; rec.continuous = false;
+        rec.onresult = ev => { let t = ''; for (const r of ev.results) t += r[0].transcript; ta.value = (base + t).slice(0, 300); };
+        rec.onerror = ev => { if (ok) ok.textContent = (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') ? 'Le micro est bloqué : autorisez-le dans les réglages du navigateur.' : 'Je n\'ai pas bien entendu, vous pouvez réessayer.'; };
+        rec.onend = () => { rec = null; mic.classList.remove('ecoute'); mic.setAttribute('aria-pressed', 'false'); };
+        if (ok) ok.textContent = '';
+        try { rec.start(); mic.classList.add('ecoute'); mic.setAttribute('aria-pressed', 'true'); } catch (x) { rec = null; }
+      });
+    }
     const nb = $app.querySelector('#nb-enfants');
     const lireNb = () => Math.min(MAX_ENFANTS, Math.max(1, parseInt(nb && nb.value, 10) || 1));
     const actE0 = bilansDe(id, 'enfant').find(b => b.w === sem);
@@ -1206,7 +1224,7 @@
     function dessinerRangs() {
       if (!rangs) return;
       const k = lireNb(), v = []; for (let i = 0; i < k; i++) v.push(vE[i] || null); vE = v;
-      rangs.innerHTML = vE.map((x, i) => `<div class="rang"><span class="rang-nom">${esc(nomEnfant(i, k))}</span><div class="echelle mini" role="group" aria-label="Ressenti : ${esc(nomEnfant(i, k))}">${VISAGES.map((vi, j) => `<button type="button" data-i="${i}" data-note="${j + 1}" aria-pressed="${x === j + 1}" aria-label="${j + 1} sur 5, ${vi.t}" title="${vi.t}">${visage(j)}</button>`).join('')}</div></div>`).join('');
+      rangs.innerHTML = vE.map((x, i) => `<div class="rang"><span class="rang-nom">${esc(nomEnfant(i, k))}</span><div class="echelle mini" role="group" aria-label="Ressenti : ${esc(nomEnfant(i, k))}">${VISAGES.map((vi, j) => [vi, j]).filter(([, j]) => j % 2 === 0).map(([vi, j]) => `<button type="button" data-i="${i}" data-note="${j + 1}" aria-pressed="${(x ? (x <= 2 ? 1 : x === 3 ? 3 : 5) : 0) === j + 1}" aria-label="${vi.t}" title="${vi.t}">${visage(j)}</button>`).join('')}</div></div>`).join('');
       rangs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         vE[+b.dataset.i] = Number(b.dataset.note);
         b.parentNode.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', String(y === b)));
