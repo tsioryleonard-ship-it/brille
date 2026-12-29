@@ -43,8 +43,12 @@
   /* Style ajouté ici pour ne pas toucher aux autres fichiers */
   const st = document.createElement('style');
   st.textContent = `
-  .carte.enquete{background:#cbe1b6!important;border:2px solid #9fc07f}
-  .enquete .btn.plein[data-enq="ouvrir"],.enquete .btn.plein[data-enq="envoyer"]{background:#2E2A2A!important;color:#fff!important}
+  .carte.enquete{background:#fff!important;border:2px solid #cbe1b6;box-shadow:0 4px 14px -8px rgba(0,0,0,.2)}
+  .enquete .etiquette{background:none;padding:0;color:#6b8f4e;font-weight:700;letter-spacing:.06em}
+  .enquete h2{font-size:1.2rem;line-height:1.3}
+  .enquete p.petit{text-align:justify;hyphens:auto;line-height:1.5}
+  .enquete .btn.plein[data-enq="ouvrir"],.enquete .btn.plein[data-enq="envoyer"]{background:#e6f0da!important;color:#2E2A2A!important;border-radius:12px}
+  .enquete .enq-signe{margin:8px 0 0;font-size:.8rem;font-style:italic;opacity:.7;text-align:right}
   .enquete .opt{display:block;margin:6px 0;padding:11px 14px;border:2px solid #e7e2ea;border-radius:16px;cursor:pointer;font-weight:500;background:#fff;min-height:44px}
   .enquete .opt input{position:absolute;opacity:0;pointer-events:none}
   .enquete .opt.sel{border-color:#f49f4c;background:#fff3e2}
@@ -58,10 +62,11 @@
   document.head.appendChild(st);
 
   const html = () => `
-    <span class="etiquette">💬 Votre avis compte</span>
-    <h2>Vous testez Étincelle : aidez-moi à la peaufiner</h2>
-    <p class="petit" style="margin:0 0 6px">6 petites questions, environ 1 minute. Réponses anonymes : je ne demande ni nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
-    <button type="button" class="btn plein" data-enq="ouvrir">Je réponds</button>
+    <span class="etiquette">💛 Votre avis me touche</span>
+    <h2>Vous êtes parmi les premières familles à essayer Étincelle</h2>
+    <p class="petit" style="margin:0 0 8px">Pour qu'elle vous ressemble vraiment, j'ai besoin de vos mots : ce qui vous a plu, ce qui vous a manqué. 6 petites questions, environ 1 minute, sans nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
+    <button type="button" class="btn plein" data-enq="ouvrir">💬 Je partage mon ressenti</button>
+    <p class="enq-signe">— Rindra Tsiory</p>
     <form data-enq="form" hidden novalidate>
       ${QUESTIONS.map(x => `<fieldset><legend>${esc(x.q)}</legend>${x.choix.map(c => `<label class="opt"><input type="radio" name="${x.id}" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</fieldset>`).join('')}
       <fieldset><legend>Un mot pour m'aider (facultatif)</legend>
