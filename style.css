@@ -1223,3 +1223,8 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .parcours-c .pc-parler { background: none; border: 0; padding: 0; margin-top: 8px; }
 .parcours-c .pc-parler > summary { cursor: pointer; font-size: .85rem; color: #6f6767; text-align: center; list-style: none; }
 .parcours-c .pc-mission { text-align: justify; hyphens: auto; }
+
+/* Pourquoi ces lumières : âge, icône et nom centrés (29 déc. 2026) */
+.lum-age { text-align: center; }
+.lum-ico { justify-content: center; }
+.lum-corps b { text-align: center; }
