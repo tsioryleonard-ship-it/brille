@@ -1371,3 +1371,8 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .vue.solo-parcours .grille2 > div > *:not(.parcours) { display: none !important; }
 .vue.solo-parcours .parcours > summary { pointer-events: none; }
 .vue.solo-parcours .parcours > summary::after { display: none; }
+
+/* Page d'un pétale : l'en-tête ouvre directement les défis (29 déc. 2026) */
+.hero-petale.hero-go { cursor: pointer; position: relative; }
+.hero-petale .hero-lien { display: block; margin-top: 6px; font-size: .85rem; font-weight: 700; color: #2E2A2A; opacity: .75; }
+.vue.solo-bilan .hero-petale, .vue.solo-parcours .hero-petale { display: none; }

@@ -683,15 +683,13 @@
     const notes = bilansDe(id, 'parent').filter(b => b.n).slice(-3).reverse().map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
     return `<section class="vue${secDemandee === 'bilan' ? ' solo-bilan' : secDemandee === 'parcours' ? ' solo-parcours' : ''}" style="--puce:${p.couleur}">
       ${secDemandee === 'bilan' ? '<a class="retour" href="#/semaine">← Aujourd\'hui</a>' : secDemandee === 'parcours' ? '<a class="retour" href="#/plus">← Plus</a>' : '<a class="retour" href="#/fleur">← Ma fleur</a>'}
-      ${petalesChoisissables().some(x => x.id === p.id) ? (petaleActif() && petaleActif().p.id === p.id
-        ? '<a class="btn plein vivre-petale" href="#/">Voir le défi du jour</a>'
-        : `<button type="button" class="btn plein vivre-petale" data-vivre="${esc(p.id)}">Choisir ce pétale et voir ses défis</button>`) : ''}
       <div class="grille2"><div>
-      <div class="hero-petale" style="--puce:${p.couleur}">
+      ${(() => { const ok = petalesChoisissables().some(x => x.id === p.id), act = petaleActif() && petaleActif().p.id === p.id; return `<div class="hero-petale${ok ? ' hero-go' : ''}" style="--puce:${p.couleur}"${ok ? ` data-vivre="${esc(p.id)}" role="button" tabindex="0" aria-label="${act ? 'Voir le défi du jour' : 'Choisir ce pétale et voir ses défis'}"` : ''}>
         <div class="icone"><img src="p-${p.id}.png" alt=""></div>
         <h1>${esc(p.titre)}</h1>
         <p class="ss">${esc(p.sousTitre)}</p>
-      </div>
+        ${ok ? `<span class="hero-lien">${act ? 'Voir le défi du jour' : 'Voir ses défis'} ›</span>` : ''}
+      </div>`; })()}
 
       ${e && secDemandee === 'ensemble' ? `<details class="carte ensemble teinte" data-sec="ensemble"${ouv(id, 'ensemble')} style="background:${p.couleur}">
         <summary>À faire ensemble</summary>
@@ -734,7 +732,6 @@
 
       <details class="carte mot-parent" data-sec="intro"${ouv(id, 'intro')} style="--puce:${esc(p.couleur)}"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro)}</p></details>
       </div></div>
-      ${suivant && suivant !== p ? `<a class="btn discret plein" href="#/petale/${suivant.id}">Pétale suivant : ${esc(suivant.titre)} →</a>` : ''}
     </section>`;
   }
 
@@ -2341,8 +2338,13 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
   window.addEventListener('hashchange', rendre);
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-vivre]'); if (!b) return;
-    choisirPetale(b.dataset.vivre);
+    const act = petaleActif(); if (!(act && act.p.id === b.dataset.vivre)) choisirPetale(b.dataset.vivre);
     location.hash = '#/';
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const h = e.target && e.target.classList && e.target.classList.contains('hero-go') ? e.target : null; if (!h) return;
+    e.preventDefault(); h.click();
   });
   (() => {                                                // trois onglets : Aujourd'hui, Ma fleur, Plus
     const nav = document.querySelector('.tabbar'); if (!nav) return;
