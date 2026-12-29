@@ -486,21 +486,28 @@
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1><div class="carte">${htmlLumieres()}</div></section>`;
   const vueFamille = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
+  const ETAPES_AIDE = [
+    ['🌸', 'Je choisis un pétale', 'Dans « Ma fleur », je touche un pétale.', 'Pour commencer'],
+    ['✨', 'Chaque jour, un petit défi', 'On le vit en famille, puis on touche « Fait en famille ».', 'Chaque jour'],
+    ['🃏', '5 jours sur 7 = une carte', 'Elle rejoint « Ma collection ».', 'Chaque jour'],
+    ['📝', 'Le bilan de la semaine', 'Un visage, un petit mot, puis « Enregistrer notre bilan ».', 'Chaque semaine'],
+    ['😊', 'Le smiley au cœur de la fleur', 'Je le touche : il montre mon niveau de pousse et mes badges.', 'Chaque semaine'],
+    ['🗺️', '5 cartes = le trésor', 'La famille prépare elle-même sa surprise.', 'Au fil du mois']
+  ];
+  function lierAide() {
+    const r = $app.querySelector('.aide-rail'), pts = $app.querySelectorAll('.aide-pts i'); if (!r || !pts.length) return;
+    const maj = () => { const max = r.scrollWidth - r.clientWidth, k = max > 0 ? Math.round(r.scrollLeft / max * (pts.length - 1)) : 0; pts.forEach((x, i) => x.classList.toggle('on', i === k)); };
+    r.addEventListener('scroll', maj, { passive: true }); maj();
+  }
   function vueAide() {
-    const Q = [
-      ['Par quoi on commence ?', 'Ouvrez « Aujourd\'hui » : le geste du jour vous attend. Vivez-le en famille, puis touchez « On l\'a fait ». C\'est tout.'],
-      ['Est-ce qu\'on doit tout faire ?', 'Non. Un seul geste par jour suffit, et 5 jours sur 7 suffisent pour gagner la carte de la semaine.'],
-      ['Et si on oublie un jour ?', 'Rien n\'est perdu. Dans « Ma semaine », touchez le jour oublié pour le rattraper, ou reprenez simplement aujourd\'hui.'],
-      ['Comment on fait le bilan ?', 'Dans « Aujourd\'hui », touchez « Bilan de la famille ». Chacun choisit un visage, vous pouvez ajouter un mot, puis touchez « Enregistrer notre bilan ».'],
-      ['Comment on imprime ?', 'Dans le bilan, deux boutons : « Imprimer le bilan de la semaine » et « Imprimer le bilan du mois ». Pensez à enregistrer votre bilan avant.'],
-      ['On peut changer de pétale ?', 'Oui, quand vous voulez, dans « Ma fleur ».'],
-      ['Où est le parcours d\'un mois ?', 'Dans « Ma fleur », tout en bas : « Pour les plus courageuses ». Il n\'est pas obligatoire.'],
-      ['Qui voit ce qu\'on écrit ?', 'Personne d\'autre que vous. Tout reste sur votre appareil, je ne le vois pas.']
-    ];
+    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas"><span class="aide-moment">${i === 0 || ETAPES_AIDE[i - 1][3] !== e[3] ? e[3] : ''}</span><div class="aide-carte"><i aria-hidden="true">${e[0]}</i><b>${i + 1}. ${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
     return `<section class="vue aide-page">
       <a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
-      ${Q.map(([q, r]) => `<details class="carte"><summary>${q}</summary><p>${r}</p></details>`).join('')}
+      <div class="aide-rail" tabindex="0" aria-label="Les étapes, faites défiler vers la droite">${frise}</div>
+      <div class="aide-pts" aria-hidden="true">${ETAPES_AIDE.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
+      <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
+      <div class="aide-bon"><b>Bon à savoir</b><br>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».<br>• Tout reste sur votre appareil, personne d'autre ne le voit.</div>
       ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
         <p>Pour la retrouver comme une application, sans passer par un magasin d'applications :</p>
         <button class="btn plein" id="btn-install" type="button" ${invitationInstall ? '' : 'hidden'}>Installer Étincelle</button>
@@ -2269,7 +2276,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     if ((!r && departAProposer()) || r === 'demarrer') { html = vueDemarrer(); tab = 'semaine'; apres = lierDemarrer; }
     else if (!r && petalesChoisissables().length) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
     else if (!r || r === 'fleur') { html = vueMaFleur(); if (param === 'choix') html = html.replace('<details class="carte choix-petale">', '<details class="carte choix-petale" open>'); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
-    else if (r === 'famille') { html = vueFamille(); tab = 'plus'; apres = lierFamille; titre = 'Ma famille · Étincelle'; }
+    else if (r === 'famille') { html = vueFamille(); tab = 'plus'; apres = () => { lierFamille(); $app.addEventListener('toggle', e => { if (e.target && e.target.id === 'carte-famille' && !e.target.open && location.hash.startsWith('#/famille')) location.hash = '#/plus'; }, true); }; titre = 'Ma famille · Étincelle'; }
     else if (r === 'lumieres') { html = vueLumieres(); tab = 'plus'; titre = 'Pourquoi ces lumières · Étincelle'; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
@@ -2279,7 +2286,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
-    else if (r === 'aide') { html = vueAide(); tab = 'plus'; titre = 'Comment ça marche · Étincelle'; }
+    else if (r === 'aide') { html = vueAide(); tab = 'plus'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
     else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;
