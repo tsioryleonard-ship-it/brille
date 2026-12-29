@@ -62,8 +62,7 @@
   document.head.appendChild(st);
 
   const html = () => `
-    <span class="etiquette">💛 Vous êtes les créateurs d'Étincelle : elle existe pour vous</span>
-    <h2>Vous êtes parmi les premières familles à essayer Étincelle</h2>
+    <h2>💛 Étincelle a été créée pour vous</h2>
     <p class="petit" style="margin:0 0 8px">Pour qu'elle vous ressemble vraiment, j'ai besoin de vos mots : ce qui vous a plu, ce qui vous a manqué. 6 petites questions, environ 1 minute, sans nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
     <button type="button" class="btn plein" data-enq="ouvrir">💬 Je partage mon ressenti</button>
     <p class="enq-signe">— Rindra Tsiory</p>
