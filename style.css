@@ -1014,3 +1014,4 @@ a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
   .jour-simple .defi .rang-aide .pc-facons summary, .jour-simple .defi .rang-aide .pourquoi { font-size: 1.05rem; }
   .rond { width: 20px; height: 20px; vertical-align: -4px; } .rond.ok { font-size: 12px; line-height: 16px; }
 }
+.jeu-bravo-bulle { background: color-mix(in srgb, var(--puce, #f5abaf) 40%, #fff); color: #2E2A2A; }
