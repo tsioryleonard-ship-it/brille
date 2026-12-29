@@ -486,13 +486,14 @@
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1><div class="carte">${htmlLumieres()}</div></section>`;
   const vueFamille = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
+  const PERIODES_AIDE = [['🌱', 'Pour commencer'], ['☀️', 'Chaque jour'], ['📅', 'Chaque semaine'], ['🏆', 'Au fil du mois']];
   const ETAPES_AIDE = [
-    ['🌸', 'Je choisis un pétale', 'Dans « Ma fleur », je touche un pétale.', 'Pour commencer'],
-    ['✨', 'Chaque jour, un petit défi', 'On le vit en famille, puis on touche « Fait en famille ».', 'Chaque jour'],
-    ['🃏', '5 jours sur 7 = une carte', 'Elle rejoint « Ma collection ».', 'Chaque jour'],
-    ['📝', 'Le bilan de la semaine', 'Un visage, un petit mot, puis « Enregistrer notre bilan ».', 'Chaque semaine'],
-    ['😊', 'Le smiley au cœur de la fleur', 'Je le touche : il montre mon niveau de pousse et mes badges.', 'Chaque semaine'],
-    ['🗺️', '5 cartes = le trésor', 'La famille prépare elle-même sa surprise.', 'Au fil du mois']
+    ['<img src="fleur-aide.png" alt="" width="110" height="112">', 'Je choisis un pétale', 'Dans « Ma fleur », je touche un pétale.', 0],
+    ['✨', 'Chaque jour, un petit défi', 'On le vit en famille, puis on touche « Fait en famille ».', 1],
+    ['🃏', '5 jours sur 7 = une carte', 'Elle rejoint « Ma collection ».', 1],
+    ['📝', 'Le bilan de la semaine', 'Un visage, un petit mot, puis « Enregistrer notre bilan ».', 2],
+    ['<img src="centre.png" alt="" width="96" height="96">', 'Le smiley au cœur de la fleur', 'Je le touche : il montre mon niveau de pousse et mes badges.', 2],
+    ['🗺️', '5 cartes = le trésor', 'La famille prépare elle-même sa surprise.', 3]
   ];
   function lierAide() {
     const r = $app.querySelector('.aide-rail'), pts = $app.querySelectorAll('.aide-pts i'); if (!r || !pts.length) return;
@@ -500,7 +501,7 @@
     r.addEventListener('scroll', maj, { passive: true }); maj();
   }
   function vueAide() {
-    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas"><span class="aide-moment">${i === 0 || ETAPES_AIDE[i - 1][3] !== e[3] ? e[3] : ''}</span><div class="aide-carte"><i aria-hidden="true">${e[0]}</i><b>${i + 1}. ${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
+    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
     return `<section class="vue aide-page">
       <a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
@@ -515,7 +516,7 @@
         <p class="petit">Si l'application vous redemande votre code après l'installation, saisissez-le simplement une fois de plus.</p>
       </details>`}
 
-      <div class="plus-liens" style="margin-top:12px">${rangLien('#/lumieres', '✨', 'Pourquoi ces lumières ?', 'Lucioles, lanternes, éclaireurs, phares')}</div>
+      <div class="plus-liens" style="margin-top:12px">${rangLien('#/lumieres', '💡', 'Pourquoi ces lumières ?', 'Lucioles, lanternes, éclaireurs, phares')}</div>
     </section>`;
   }
   const rangLien = (href, ico, t, s, cls) => `<a class="rang-lien${cls ? ' ' + cls : ''}" href="${href}"><i aria-hidden="true">${ico}</i><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><em aria-hidden="true">›</em></a>`;
