@@ -1344,7 +1344,7 @@
         <h2>${esc(g.titre)}${OBJECTIFS[d.id] ? ' <button type="button" class="pourquoi" aria-expanded="false" aria-label="Pour quoi faire ?">🎯</button>' : ''}</h2>
         ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
         <p class="consigne">${esc(g.consigne)}</p>
-        ${faconsHtml(g.facons || d.facons, true)}
+        ${faconsHtml(g.facons || d.facons)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
         <p class="carte-a-gagner" aria-live="polite">${carteDots(p, d)}</p>
       </div>
