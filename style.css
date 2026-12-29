@@ -1273,3 +1273,7 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .aide-pas.p1 .aide-bande { background: #dcebcb; }
 .aide-pas.p2 .aide-bande { background: #cfe2b9; }
 .aide-pas.p3 .aide-bande { background: #c2daa8; }
+
+/* Coup de pouce : fond de la couleur de chaque tranche d'âge (29 déc. 2026) */
+.coup-pouce li.cp-age { background: color-mix(in srgb, var(--a, #dcebcb) 62%, #fff) !important; }
+.coup-pouce li.cp-age i { background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--a, #dcebcb) 80%, #fff); }

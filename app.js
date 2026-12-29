@@ -1324,7 +1324,7 @@
     const A = COINCE[p.id], ages = A ? AGES.filter(([k]) => agesDistincts().includes(k)) : [];
     const court = Array.isArray(p.pratiquesCourtes) && p.pratiquesCourtes.length;
     const idees = ages.length
-      ? ages.map(([k, t]) => { const n = prenomsParAge(k); return `<li class="cp-age"><i aria-hidden="true">${icoAge(k, 34)}</i><span><b>${esc(n.length ? jointNoms(n) : t.split(' · ')[0])}</b>${esc(A[k])}</span></li>`; })
+      ? ages.map(([k, t]) => { const n = prenomsParAge(k); return `<li class="cp-age" style="--a:${BANDC[k]}"><i aria-hidden="true">${icoAge(k, 34)}</i><span><b>${esc(n.length ? jointNoms(n) : t.split(' · ')[0])}</b>${esc(A[k])}</span></li>`; })
       : court
       ? p.pratiquesCourtes.slice(0, 3).map(x => `<li><i aria-hidden="true">${icone(x.i)}</i><span>${esc(x.t)}</span></li>`)
       : (p.pratiques || []).map(x => `<li><span>${esc(x)}</span></li>`);
