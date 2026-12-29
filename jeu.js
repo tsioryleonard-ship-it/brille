@@ -388,7 +388,7 @@
   function ameliorerSemaine() {
     const defi = app.querySelector('.defi'), cb = document.getElementById('fait'); if (!defi || !cb || defi.querySelector('.jeu-defi')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn plein jeu-defi';
-    const maj = () => { b.innerHTML = cb.checked ? '✓ Fait en famille' : '✨ Fait en famille'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
+    const maj = () => { b.innerHTML = (cb.checked ? '<span class="rond ok" aria-hidden="true">✓</span>' : '<span class="rond" aria-hidden="true"></span>') + 'Fait en famille'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
     /* Le bravo du pétale s'affiche 4 secondes en petite bulle, puis disparaît */
     const bravo = () => {
       defi.querySelectorAll('.jeu-bravo-bulle').forEach(x => x.remove());
