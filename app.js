@@ -485,7 +485,7 @@
   const vueLumieres = () => {
     const T = { t: 'Une lumière toute petite et fragile. Je m\'approche pour la voir.', p: 'Une lumière qui grandit mais qui a besoin d\'être tenue. On la porte ensemble.', e: 'Une lumière qui part explorer, et se retourne pour vérifier que je suis là.', a: 'Une lumière qui brille loin et trouve sa direction. Je reste le port où revenir.' };
     const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b><p>${esc(T[k])}</p></div></div>`).join('');
-    return `<section class="vue lumieres-page"><a class="retour" href="#/plus">← Plus</a>
+    return `<section class="vue lumieres-page"><a class="retour" href="#/aide">← Comment ça marche</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1>
       <p class="lum-intro">Chaque enfant porte une lumière. Elle ne brille pas de la même façon à chaque âge, et ma place de parent change avec elle.</p>
       <div class="lum-rail" tabindex="0" aria-label="Les quatre lumières, faites défiler vers la droite">${cartes}</div>
@@ -513,7 +513,7 @@
   function vueAide() {
     const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b><p>${e[2]}</p></div></div>${i < ETAPES_AIDE.length - 1 ? '<span class="aide-fleche" aria-hidden="true">➜</span>' : ''}`).join('');
     return `<section class="vue aide-page">
-      <a class="retour" href="#/plus">← Plus</a>
+      <a class="retour" href="#/fleur">← Ma fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
       <div class="aide-rail" tabindex="0" aria-label="Les étapes, faites défiler vers la droite">${frise}</div>
       <div class="aide-pts" aria-hidden="true">${ETAPES_AIDE.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
@@ -556,6 +556,7 @@
       <details class="carte sept-petales"><summary><i aria-hidden="true">🌸</i><b>Les sept pétales</b><em aria-hidden="true">›</em></summary><ul class="liste-petales">${lignes}</ul></details>
       ${A ? `<div class="bilan-fleur" style="--puce:${esc(A.p.couleur)}">${rangLien(`#/petale/${A.p.id}/bilan`, '📝', titreBilan(), "Un visage, un mot, c'est tout", 'bilan')}</div>` : ''}
       ${cour ? rangLien(`#/petale/${cour.id}/parcours`, '💪', 'Pour les plus courageuses', 'Un peu plus de temps ? Le parcours d\'un mois', 'courage') : ''}
+      ${rangLien('#/aide', '💬', 'Comment ça marche', 'Les étapes, simplement', 'aide-lien')}
     </section>`;
   }
   function lierMaFleur() {
@@ -698,7 +699,7 @@
         <label class="coche"><input type="checkbox" id="fait" ${fait ? 'checked' : ''}> Nous l'avons fait ensemble</label>
       </details>` : ''}
 
-      ${secDemandee !== 'parcours' ? '' : p.parcours ? `<details class="carte parcours teinte" data-sec="parcours"${ouv(id, 'parcours')} style="background:${p.couleur}"><summary>Parcours d'un mois</summary><div id="parcours">${parcoursHtml(p)}</div></details>` : (D.essai ? `<div class="carte"><span class="etiquette">🔒 Parcours d'un mois</span><p style="margin:0">Le parcours d'un mois (4 semaines, une mission par semaine) est réservé aux familles qui ont un accès complet à ce pétale.</p></div>` : '')}
+      ${secDemandee !== 'parcours' ? '' : p.parcours ? `<details class="carte parcours parcours-c" data-sec="parcours"${ouv(id, 'parcours')} style="--puce:${p.couleur}"><summary>Parcours d'un mois</summary><div id="parcours">${parcoursHtml(p)}</div></details>` : (D.essai ? `<div class="carte"><span class="etiquette">🔒 Parcours d'un mois</span><p style="margin:0">Le parcours d'un mois (4 semaines, une mission par semaine) est réservé aux familles qui ont un accès complet à ce pétale.</p></div>` : '')}
 
 
       </div><div>
@@ -789,7 +790,7 @@
   function parcoursHtml(p) {
     const pr = p.parcours, pc = parcoursDe(p.id), faites = Object.keys(pc.sem).length, cur = semCourante(pc);
     const garde = pr.garde || {};
-    const barre = `<div class="pc-barre" role="img" aria-label="${faites} semaine(s) sur 4 vécue(s)">${[1, 2, 3, 4].map(n => `<i class="${pc.sem[n] ? 'ok' : ''}"></i>`).join('')}</div>`;
+    const barre = `<div class="pc-pas-rang" role="group" aria-label="${faites} semaine(s) sur 4 vécue(s)">${[1, 2, 3, 4].map(n => { const fait = pc.sem[n], ouv = n === 1 || !!pc.sem[n - 1]; return `<button type="button" class="pc-pas${fait ? ' fait' : ''}${n === cur ? ' sel' : ''}${ouv ? '' : ' verrou'}" data-n="${n}" ${ouv ? '' : 'disabled'} aria-label="Semaine ${n}"><i>${fait ? '✓' : ouv ? n : '🔒'}</i><small>Sem. ${n}</small></button>`; }).join('')}</div>`;
     const entete = `<span class="etiquette">Parcours d'un mois</span><h2>${esc(pr.titre)}</h2><p class="pc-intro">${esc(pr.intro)}</p>`;
     const aventure = petalesAventure(), rang = aventure.findIndex(q => q.id === p.id) + 1, nbf = aventure.filter(q => parcoursFini(q.id)).length;
     const cadre = aventure.length > 1 ? `<p class="pc-aventure">🗺️ Aventure BRILLE · ${nbf} pétale${nbf > 1 ? 's' : ''} terminé${nbf > 1 ? 's' : ''} sur ${aventure.length}</p>` : '';
@@ -801,14 +802,13 @@
     const sem = pr.semaines.map((w, i) => {
       const n = i + 1, fait = pc.sem[n], ouverte = n === 1 || !!pc.sem[n - 1];
       if (!ouverte) return `<div class="pc-sem verrou"><div class="pc-lock"><span class="pc-num" aria-hidden="true">🔒</span><span><b>Semaine ${n}</b> · ${esc(w.titre)}<br><small>Se débloque quand la semaine ${n - 1} est vécue ensemble</small></span></div></div>`;
-      return `<details class="pc-sem${fait ? ' fait' : ''}" data-n="${n}" ${n === cur && !fait ? 'open' : ''}>
+      return `<details class="pc-sem${fait ? ' fait' : ''}${n === cur ? ' sel' : ''}" data-n="${n}" open>
         <summary><span class="pc-num">${fait ? '✓' : n}</span><span><b>Semaine ${n}</b> · ${esc(w.titre)}${n === cur && !fait ? ' <em>(cette semaine)</em>' : ''}${fait ? `<br><small class="pc-mot-sem">${esc(MOTS_SEMAINE[i] || '')}</small>` : ''}</span></summary>
         <p class="pc-mission">${esc(w.mission)}</p>
-        ${faconsHtml(w.facons)}
-        ${fait ? '' : `<button type="button" class="btn plein pc-lancer" data-n="${n}">🎲 Lancer la mission <small>(${w.etapes.length} étapes)</small></button><p class="jeu-aide">Ou lisez les étapes, vivez-les à votre rythme, puis cochez la case.</p>`}
-        <ol class="etapes">${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-        <div class="parler"><b>Pour en parler ensuite</b><ul>${w.enParler.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="pc-duo">${faconsHtml(w.facons)}<details class="pc-etapes"><summary>📋 Les étapes (${w.etapes.length})</summary><ol class="etapes">${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details></div>
+        ${fait ? '' : `<button type="button" class="btn plein pc-lancer" data-n="${n}">🎲 Lancer la mission <small>(${w.etapes.length} étapes)</small></button>`}
         <label class="coche"><input type="checkbox" class="pc-fait" data-n="${n}" ${fait ? 'checked' : ''} ${pc.sem[n + 1] ? 'disabled' : ''}> Nous l'avons vécue ensemble</label>
+        <details class="parler pc-parler"><summary>▾ Pour en parler ensuite</summary><ul>${w.enParler.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>
       </details>`;
     }).join('');
     const fini = faites === 4;
@@ -839,6 +839,7 @@
     const p = petale(id);
     const redessiner = () => { zone.innerHTML = parcoursHtml(p); lierParcours(id); };
     const b = zone.querySelector('#pc-debut');
+    zone.querySelectorAll('.pc-pas:not([disabled])').forEach(x => x.addEventListener('click', () => { const n = x.dataset.n; zone.querySelectorAll('.pc-pas').forEach(y => y.classList.toggle('sel', y === x)); zone.querySelectorAll('.pc-sem').forEach(y => y.classList.toggle('sel', y.dataset.n === n)); }));
     if (b) b.addEventListener('click', () => { if (precedentAVivre(id)) return; const pc = parcoursDe(id); pc.debut = iso(new Date()); sauver(); redessiner(); });
     zone.querySelectorAll('.pc-fait').forEach(c => c.addEventListener('change', () => {
       const pc = parcoursDe(id), n = c.dataset.n;
@@ -1685,7 +1686,6 @@
       ${D.admin ? vueIngenieure() : ''}
       <div class="plus-liens">
         ${rangLien('#/famille', '👨‍👩‍👧', 'Ma famille', 'Les prénoms et les âges')}
-        ${rangLien('#/aide', '💬', 'Comment ça marche', '')}
       </div>
       ${!D.admin && D.details && D.details.constellation ? '<div class="carte" style="background:#1f2a4d;color:#fff"><span class="etiquette">✨ Test en avant-première</span><h2 style="color:#fff">Constellation Étincelle</h2><p>Une aventure à vivre avec des foyers amis, saison après saison.</p><a class="btn plein" href="#/constellation">Ouvrir la Constellation</a></div>' : ''}
       ${D.essai && D.fin ? `<div class="carte"><span class="etiquette">Mon essai gratuit</span><p style="margin:0">Votre essai dure jusqu'au <b>${dateLongue(D.fin)}</b> (${joursRestants(D.fin) <= 1 ? 'dernier jour' : joursRestants(D.fin) + ' jours restants'}). Ce que vous notez reste sur votre appareil. Il vous a plu ? ${achatActif() ? 'Retrouvez les accès ci-dessous.' : `Écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a> pour continuer.`}</p></div>` : ''}
@@ -2288,7 +2288,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (!r && petalesChoisissables().length) { html = vueSemaine(); tab = 'semaine'; apres = lierSemaine; }
     else if (!r || r === 'fleur') { html = vueMaFleur(); if (param === 'choix') html = html.replace('<details class="carte choix-petale">', '<details class="carte choix-petale" open>'); tab = 'fleur'; apres = lierMaFleur; titre = 'Ma fleur · Étincelle'; }
     else if (r === 'famille') { html = vueFamille(); tab = 'plus'; apres = () => { lierFamille(); $app.addEventListener('toggle', e => { if (e.target && e.target.id === 'carte-famille' && !e.target.open && location.hash.startsWith('#/famille')) location.hash = '#/plus'; }, true); }; titre = 'Ma famille · Étincelle'; }
-    else if (r === 'lumieres') { html = vueLumieres(); tab = 'plus'; titre = 'Pourquoi ces lumières · Étincelle'; }
+    else if (r === 'lumieres') { html = vueLumieres(); tab = 'fleur'; titre = 'Pourquoi ces lumières · Étincelle'; }
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
     else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
@@ -2297,7 +2297,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
-    else if (r === 'aide') { html = vueAide(); tab = 'plus'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
+    else if (r === 'aide') { html = vueAide(); tab = 'fleur'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
     else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;

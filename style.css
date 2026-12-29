@@ -1195,3 +1195,31 @@ details.aide-bon > p { margin: 8px 0 0; text-align: left; }
 .lum-corps p { margin: 0; text-align: justify; hyphens: auto; line-height: 1.5; font-size: .95rem; }
 .lumieres-page .lum-sign { text-align: center; font-size: .78rem; color: #6f6767; margin-top: 14px; }
 @media (min-width: 700px) { .lum-carte { width: 260px; } }
+
+/* « Comment ça marche » déplacé dans Ma fleur : fond blanc, contour vert (29 déc. 2026) */
+.ma-fleur a.rang-lien.aide-lien { background: #fff; border: 2px solid #9fc07f; box-shadow: none; }
+.ma-fleur a.rang-lien.aide-lien i { background: #eef5e6; border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
+
+/* Parcours d'un mois : cadre blanc couleur pétale, pastilles de progression, une semaine à la fois (29 déc. 2026) */
+details.carte.parcours-c { background: #fff !important; border: 2px solid var(--puce); border-top: 10px solid var(--puce); box-shadow: none; }
+.parcours-c .pc-pas-rang { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin: 12px 0 10px; }
+.parcours-c .pc-pas { flex: 1; border: 0; background: none; padding: 0; font: inherit; text-align: center; cursor: pointer; }
+.parcours-c .pc-pas i { width: 36px; height: 36px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; border: 2px solid var(--puce); background: #fff; }
+.parcours-c .pc-pas.fait i { background: var(--puce); color: #fff; }
+.parcours-c .pc-pas.sel i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--puce) 45%, #fff); }
+.parcours-c .pc-pas.verrou i { border-style: dashed; border-color: #ddd; background: #fafafa; }
+.parcours-c .pc-pas small { display: block; font-size: .7rem; margin-top: 2px; }
+.parcours-c .pc-pas.verrou small { color: #aaa; }
+.parcours-c .pc-sem { display: none; background: color-mix(in srgb, var(--puce) 18%, #fff); }
+.parcours-c .pc-sem.sel { display: block; }
+.parcours-c .pc-sem.verrou { display: none !important; }
+.parcours-c .pc-sem > summary { pointer-events: none; }
+.parcours-c .pc-sem > summary .pc-num { display: none; }
+.parcours-c .pc-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; align-items: start; }
+.parcours-c .pc-duo > details { background: #fff; border: 0; border-radius: 12px; padding: 8px 10px; margin: 0; }
+.parcours-c .pc-duo > details > summary { font-size: .85rem; font-weight: 700; cursor: pointer; text-align: center; list-style: none; }
+.parcours-c .pc-duo > details[open] { grid-column: 1 / -1; }
+.parcours-c .pc-duo .etapes { margin: 8px 0 0; }
+.parcours-c .pc-parler { background: none; border: 0; padding: 0; margin-top: 8px; }
+.parcours-c .pc-parler > summary { cursor: pointer; font-size: .85rem; color: #6f6767; text-align: center; list-style: none; }
+.parcours-c .pc-mission { text-align: justify; hyphens: auto; }
