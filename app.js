@@ -595,6 +595,13 @@
   }
 
   const nomEnfant = (i, k) => famille().enfants[i] || (k === 1 ? 'Mon enfant' : 'Enfant ' + (i + 1));
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest && ev.target.closest('#bilan [data-go]'); if (!b) return;
+    const n = b.getAttribute('data-go'), bil = b.closest('#bilan');
+    bil.querySelectorAll('.bil-etape').forEach(x => { x.hidden = x.getAttribute('data-e') !== n; });
+    bil.querySelectorAll('.bil-pill').forEach(x => x.classList.toggle('on', x.getAttribute('data-go') === n));
+    const t = bil.querySelector('.bil-pas'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest' });
+  });
   function bilanBloc(qui, p, actuel) {
     const parent = qui === 'parent', k0 = Math.min(MAX_ENFANTS, (actuel && actuel.k) || Math.max(1, famille().enfants.length));
     const echelleDe = note => VISAGES.map((v, k) => `<button type="button" data-note="${k + 1}" aria-pressed="${note === k + 1}" aria-label="${k + 1} sur 5, ${v.t}">${visage(k)}<span>${v.t}</span></button>`).join('');
@@ -679,8 +686,13 @@
       </div><div>
       <details class="carte" id="bilan" data-sec="bilan"${ouv(id, 'bilan')}>
         <summary>${titreBilan()}</summary>
-        ${bilanBloc('parent', p, actP)}
-        ${bilanBloc('enfant', p, actE)}
+        <div class="bil-pas" role="group" aria-label="Étapes du bilan"><button type="button" class="bil-pill on" data-go="1">1 · Les visages</button><span aria-hidden="true">›</span><button type="button" class="bil-pill" data-go="2">2 · Un mot</button></div>
+        <div class="bil-etape" data-e="1">
+          ${bilanBloc('parent', p, actP)}
+          ${bilanBloc('enfant', p, actE)}
+          <button type="button" class="btn bil-suiv" data-go="2">Suivant : un petit mot ›</button>
+        </div>
+        <div class="bil-etape" data-e="2" hidden>
         <label for="note" class="aide">Un mot pour nous, si vous en avez envie (facultatif, il reste sur votre appareil)</label>
         <textarea id="note" maxlength="300" placeholder="Ce qui a aidé, ce qui a été difficile…">${esc(actP?.n || actE?.n || '')}</textarea>
         <button class="btn plein" id="enregistrer" type="button" style="margin-top:14px">Enregistrer notre bilan</button>
@@ -694,6 +706,8 @@
         ${graphique(id, 'parent', 'Mon évolution')}
         ${graphique(id, 'enfant', 'Son évolution')}
         ${notes ? `<ul class="liste-notes">${notes}</ul>` : ''}
+          <button type="button" class="bil-retour" data-go="1">‹ Revenir aux visages</button>
+        </div>
       </details>
 
       <details class="carte mot-parent" data-sec="intro"${ouv(id, 'intro')} style="--puce:${esc(p.couleur)}"><summary>💛 Un mot pour vous, parent</summary><p class="mp-bulle">${esc(MOTS_PARENT[p.id] || p.intro)}</p></details>
@@ -1661,7 +1675,7 @@
         <p>Vous voulez prolonger d'autres thèmes à la maison ? Découvrez les accès disponibles.</p>
         <a class="btn plein" href="#/acces">Voir les accès</a>
       </details>` : ''}
-      <details class="carte"><summary>Besoin d'un soutien ?</summary>
+      <details class="carte carte-soutien"><summary>Besoin d'un soutien ?</summary>
         <p>Vous n'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :</p>
         <ul class="numeros">
           <li><span>Enfant en danger ou inquiétude pour un enfant</span><b>119</b></li>
@@ -1670,7 +1684,7 @@
         </ul>
       </details>
 
-      <details class="carte"><summary>Infos et réglages</summary>
+      <details class="carte carte-reglages"><summary>Infos et réglages</summary>
       ${!D.admin && !D.essai && D.fin ? `<div class="carte" style="box-shadow:none;border:2px solid #ece7ef"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
       <details class="carte carte-donnees"><summary>Mes données et ma vie privée</summary>
         <p>Vos bilans et vos notes sont enregistrés <b>uniquement sur cet appareil</b> (ordinateur, tablette ou téléphone). Il n'y a ni compte, ni serveur : je ne les vois pas et ne peux pas les récupérer. Seuls un nom de famille et des prénoms sont demandés : n'ajoutez pas d'informations sensibles.</p>

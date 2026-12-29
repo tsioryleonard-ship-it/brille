@@ -1124,3 +1124,19 @@ details.coll-petale[open] > summary h2::after { content: '–'; }
 /* Ma fleur : plus de ligne « Les sept pétales » (déjà sur la fleur), bilan en fond arc-en-ciel (29 déc. 2026) */
 .ma-fleur details.sept-petales, details.sept-petales { display: none !important; }
 .bilan-fleur .rang-lien.bilan { background: linear-gradient(110deg, #fbd9b8 0%, #dbe7f6 22%, #fbd9db 42%, #e3efd8 62%, #e4dff0 80%, #d7eef5 100%); border: 2px solid transparent; box-shadow: 0 6px 16px rgba(184,174,215,.25); }
+
+/* « Mes données et ma vie privée » : fond vert (29 déc. 2026) */
+details.carte.carte-donnees { background: #dcebcb !important; }
+
+/* Plus : « Infos et réglages » en fond vert, « Besoin d'un soutien ? » en contour vert (29 déc. 2026) */
+details.carte.carte-reglages { background: #dcebcb !important; }
+details.carte.carte-soutien { background: #fff !important; border: 2px solid #9fc07f !important; box-shadow: none !important; }
+
+/* Bilan en deux étapes : visages, puis petit mot + enregistrer (29 déc. 2026) */
+details#bilan.carte { background: #fff !important; border: 2px solid #9fc07f !important; box-shadow: none !important; }
+.bil-pas { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 12px; font-weight: 700; }
+.bil-pill { border: 0; border-radius: 99px; padding: 6px 12px; font: inherit; font-size: .8rem; font-weight: 700; background: #dcebcb; color: #2E2A2A; cursor: pointer; }
+.bil-pill.on { background: #9fc07f; color: #fff; }
+.bil-etape[hidden] { display: none; }
+.bil-suiv { display: block; width: 100%; box-sizing: border-box; margin-top: 14px; background: #fff; border: 2px solid #9fc07f; box-shadow: none; }
+.bil-retour { display: block; margin: 10px auto 0; border: 0; background: none; font: inherit; font-size: .9rem; color: #6f6767; text-decoration: underline; cursor: pointer; }
