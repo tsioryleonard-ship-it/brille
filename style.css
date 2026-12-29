@@ -976,3 +976,9 @@ a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
   .jour-simple .defi .rang-aide .pc-facons summary, .jour-simple .defi .rang-aide .pourquoi { font-size: 1.1rem; }
   .jour-simple .defi .rang-aide .pc-facons li { font-size: 1.15rem; }
 }
+
+/* À chacun sa façon : les parents se distinguent des enfants, et « Écouter » devient un petit bouton discret (29 déc. 2026) */
+.pc-facons ul { list-style: none; padding-left: 0; }
+.pc-facons li.facon-parent { background: #fff; border-left: 5px solid var(--puce, #b9aed8); border-radius: 10px; padding: 8px 12px; margin: 8px 0 12px; }
+.pc-facons .tag-parent { display: block; margin-bottom: 2px; font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.pc-facons .facon-ecouter { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; min-height: 0; padding: 0; margin: 0 0 0 8px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--puce, #b9aed8) 35%, #fff); font-size: .85rem; vertical-align: middle; cursor: pointer; }
