@@ -614,7 +614,7 @@
     const c = D.config.contact || {};
     return `<section class="vue" style="--puce:${p.couleur}">
       <a class="retour" href="#/">← La fleur</a>
-      <div class="hero-petale" style="background:${p.couleur}">
+      <div class="hero-petale" style="--puce:${p.couleur}">
         <div class="icone"><img src="p-${p.id}.png" alt=""></div>
         <h1>${esc(p.titre)}</h1>
         <p class="ss">${esc(p.sousTitre)}</p>
@@ -648,7 +648,7 @@
         ? '<a class="btn plein vivre-petale" href="#/">Voir le défi du jour</a>'
         : `<button type="button" class="btn plein vivre-petale" data-vivre="${esc(p.id)}">Choisir ce pétale et voir ses défis</button>`) : ''}
       <div class="grille2"><div>
-      <div class="hero-petale" style="background:${p.couleur}">
+      <div class="hero-petale" style="--puce:${p.couleur}">
         <div class="icone"><img src="p-${p.id}.png" alt=""></div>
         <h1>${esc(p.titre)}</h1>
         <p class="ss">${esc(p.sousTitre)}</p>
