@@ -220,6 +220,19 @@
       <p class="jeu-aide">${suiv ? `Encore ${reste} ✨ pour devenir « ${suiv.n} » ${suiv.e}. Chaque mission vécue ensemble en rapporte !` : 'Votre fleur brille de mille feux !'}${estAdmin() ? ' <b>Mode conceptrice : vos étincelles de test ne sont pas enregistrées.</b>' : ''}</p>
       <div class="jeu-badges" aria-label="Badges">${BADGES.map(b => { const a = S.badges.includes(b.id); return `<span class="jeu-badge${a ? ' on' : ''}" title="${esc(b.n)}"><i aria-hidden="true">${a ? b.e : '🔒'}</i><small>${esc(b.n)}${({ p100: '<br>240 ✨', p180: '<br>480 ✨', p300: '<br>840 ✨' })[b.id] || ''}</small></span>`; }).join('')}</div>`;
   }
+
+  /* ---------- Le cœur de la fleur : niveaux et badges ---------- */
+  function ouvrirNiveaux() {
+    if (document.querySelector('.jeu-ov.jeu-niveaux')) return;
+    const ov = document.createElement('div'); ov.className = 'jeu-ov jeu-niveaux'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Nos niveaux et nos badges');
+    ov.innerHTML = '<div class="jeu-ov-in"><button type="button" class="jeu-x" aria-label="Fermer">✕</button><h2 class="jeu-niv-titre">🏅 Nos niveaux et nos badges</h2><div class="jeu-hud">' + htmlHud() + '</div></div>';
+    const fermer = () => { ov.remove(); document.body.classList.remove('jeu-fige'); };
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('.jeu-x')) fermer(); });
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { fermer(); document.removeEventListener('keydown', esc); } });
+    document.body.appendChild(ov); document.body.classList.add('jeu-fige');
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.fleur-centre')) ouvrirNiveaux(); });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('fleur-centre')) { e.preventDefault(); ouvrirNiveaux(); } });
   function majHud() { const h = app.querySelector('.jeu-hud'); if (h) h.innerHTML = htmlHud(); }
   /* Médaille sur les pétales dont le parcours d'un mois est terminé (fleur et liste) */
   function medailles() {

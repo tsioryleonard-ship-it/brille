@@ -1116,3 +1116,7 @@ details.coll-petale[open] > summary h2::after { content: '–'; }
 @media screen and (max-width: 699px) {
   .jour-simple:not(.passee) .bienvenue-simple { margin-bottom: 30px; }
 }
+
+/* La ligne « Nos niveaux et nos badges » n'est plus affichée : on touche le cœur de la fleur (29 déc. 2026) */
+.ma-fleur details.jeu-hud-boite, details.jeu-hud-boite { display: none !important; }
+.fleur-centre:focus-visible { outline: 6px solid #9fc07f; }

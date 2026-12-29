@@ -85,3 +85,7 @@ body.jeu-fige { overflow: hidden; }
 .jeu-medaille span { display: block; font-size: .9rem; }
 
 .jeu-med { margin-left: 6px; font-size: 20px; align-self: center; }
+
+/* Niveaux et badges : ouverts en touchant le cœur de la fleur (29 déc. 2026) */
+.jeu-ov.jeu-niveaux .jeu-ov-in { --c: #fff; background: #fff; overflow-y: auto; justify-content: flex-start; }
+.jeu-niv-titre { font-size: 1.2rem; margin: 6px 0 12px; text-align: center; }

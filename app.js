@@ -326,6 +326,7 @@
     return `<svg viewBox="30 238 1380 1392" role="group" aria-label="La fleur de la famille : sept pétales à explorer">
       ${parts}
       <image href="centre.png" x="546" y="734" width="352" height="352" style="pointer-events:none"/>
+      <circle class="fleur-centre" cx="722" cy="910" r="176" fill="transparent" role="button" tabindex="0" aria-label="Nos niveaux et nos badges" style="cursor:pointer"><title>Nos niveaux et nos badges</title></circle>
     </svg>`;
   }
 
