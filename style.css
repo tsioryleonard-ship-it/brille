@@ -1111,3 +1111,8 @@ details.coll-petale[open] > summary h2::after { content: '–'; }
 
 /* « Pour les plus courageuses » : contour vert en tirets (29 déc. 2026) */
 .ma-fleur .rang-lien.courage { border: 2px dashed #9fc07f; }
+
+/* Accueil téléphone : plus d'espace sous « Bienvenue / Le lien avant tout » (29 déc. 2026) */
+@media screen and (max-width: 699px) {
+  .jour-simple:not(.passee) .bienvenue-simple { margin-bottom: 30px; }
+}
