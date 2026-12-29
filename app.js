@@ -805,7 +805,7 @@
       return `<details class="pc-sem${fait ? ' fait' : ''}${n === cur ? ' sel' : ''}" data-n="${n}" open>
         <summary><span class="pc-num">${fait ? '✓' : n}</span><span><b>Semaine ${n}</b> · ${esc(w.titre)}${n === cur && !fait ? ' <em>(cette semaine)</em>' : ''}${fait ? `<br><small class="pc-mot-sem">${esc(MOTS_SEMAINE[i] || '')}</small>` : ''}</span></summary>
         <p class="pc-mission">${esc(w.mission)}</p>
-        <div class="pc-duo">${faconsHtml(w.facons)}<details class="pc-etapes"><summary>📋 Les étapes (${w.etapes.length})</summary><ol class="etapes">${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details></div>
+        <div class="pc-duo">${faconsHtml(w.facons).replace('<summary>', '<summary aria-label="À chacun sa façon" title="À chacun sa façon">')}<details class="pc-etapes"><summary aria-label="Les étapes (${w.etapes.length})" title="Les étapes">📋</summary><ol class="etapes">${w.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details></div>
         ${fait ? '' : `<button type="button" class="btn plein pc-lancer" data-n="${n}">🎲 Lancer la mission <small>(${w.etapes.length} étapes)</small></button>`}
         <label class="coche"><input type="checkbox" class="pc-fait" data-n="${n}" ${fait ? 'checked' : ''} ${pc.sem[n + 1] ? 'disabled' : ''}> Nous l'avons vécue ensemble</label>
         <details class="parler pc-parler"><summary>▾ Pour en parler ensuite</summary><ul>${w.enParler.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>

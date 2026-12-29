@@ -1284,3 +1284,11 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 /* Bilan étape 2 : de l'air entre Enregistrer et les boutons d'impression (29 déc. 2026) */
 .bilan-imprimer { margin-top: 18px !important; }
 .bilan-imprimer-titre { margin: 10px 0 14px !important; }
+
+/* Parcours : reprise et bouton Lancer aux couleurs du pétale ; boutons en icônes seules (29 déc. 2026) */
+.reprise { background: color-mix(in srgb, var(--puce, #fdd5a5) 30%, #fff) !important; border: 2px solid var(--puce, #fdd5a5); color: #2b2b2b; }
+.parcours-c .btn.pc-lancer, .pc-sem .btn.pc-lancer { background: #fff !important; border: 2px dashed var(--puce) !important; box-shadow: none !important; color: #2E2A2A; }
+.parcours-c .pc-duo > details > summary { font-size: 0; line-height: 1; }
+.parcours-c .pc-duo > details.pc-etapes > summary { font-size: 1.6rem; }
+.parcours-c .pc-duo > details.pc-facons > summary::before { content: '🌈'; font-size: 1.6rem; }
+.parcours-c .pc-duo > details > summary::after { display: none; }
