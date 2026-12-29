@@ -1336,15 +1336,14 @@
         <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
         <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
-      <div class="defi" data-p="${esc(p.id)}" style="background:${couleur}">
+      <div class="defi defi-cadre" data-p="${esc(p.id)}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · ⏱ ${esc(g.duree)}</p>
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
         <p class="consigne">${esc(g.consigne)}</p>
-        ${objectifHtml(d)}
-        ${faconsHtml(g.facons || d.facons)}
+        ${plusLoinHtml(d, g.facons || d.facons)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
-        <p class="carte-a-gagner" style="display:table;margin:12px auto 0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
+        <p class="carte-a-gagner" style="display:table;margin:12px auto 0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
       </div>
       <div class="semaine-simple">
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
@@ -1394,6 +1393,12 @@
  "briller-5": "Pour reconnaître ses qualités et savoir les nommer."
 };
   const objectifHtml = d => OBJECTIFS[d.id] ? `<details class="pc-facons defi-objectif"><summary>🎯 Pour quoi faire ?</summary><p>${esc(OBJECTIFS[d.id])}</p></details>` : '';
+  /* « Pour aller plus loin » : un seul bandeau qui réunit le but du défi et « À chacun sa façon » */
+  const plusLoinHtml = (d, f) => {
+    const ob = OBJECTIFS[d.id], fa = faconsHtml(f); if (!ob && !fa) return '';
+    const interne = fa.replace('<details class="pc-facons"><summary>À chacun sa façon</summary>', '<p class="pl-titre">👨‍👩‍👧 À chacun sa façon</p>').replace(/<\/details>$/, '');
+    return `<details class="pc-facons plus-loin"><summary>💡 Pour aller plus loin</summary>${ob ? `<p class="pl-titre">🎯 Pour quoi faire ?</p><p class="pl-texte">${esc(ob)}</p>` : ''}${interne}</details>`;
+  };
   function lierSemaine() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
