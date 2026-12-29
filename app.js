@@ -1319,6 +1319,7 @@
         <span class="etiquette">Semaine ${idx + 1} sur ${n} · ${esc(p.titre)}</span>
         <h2>${esc(d.titre)}</h2>
         <p class="duree">⏱ ${esc(d.duree)}</p>
+        ${objectifHtml(d)}
         <p style="margin:0">${esc(d.consigne)}</p>
         ${liste}
         ${faconsHtml(d.facons)}
@@ -1340,6 +1341,7 @@
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
         <p class="jour-duree" style="margin:-4px 0 12px;font-size:.82rem;opacity:.75;text-align:center">⏱ ${esc(g.duree)}</p>
+        ${objectifHtml(d)}
         <p class="carte-a-gagner" style="display:table;margin:0 auto 12px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
         <p class="consigne">${esc(g.consigne)}</p>
         ${faconsHtml(g.facons || d.facons)}
@@ -1354,6 +1356,45 @@
       ${we ? rangLien(`#/petale/${p.id}/ensemble`, '🎈', 'Plus de temps ce week-end ?', esc(ens.titre)) : ''}
     </section>`;
   }
+  /* « Pour quoi faire ? » : le but de chaque défi, en mots simples à redire à l'enfant */
+  const OBJECTIFS = {
+ "organisation-1": "Pour que le matin soit plus calme : quand tout est prêt, on part sans courir ni se disputer.",
+ "organisation-2": "Pour rendre les moments qui coincent plus doux : une chanson, ça donne envie de s'y mettre.",
+ "organisation-3": "Pour apprendre à se lancer tout seul : c'est le minuteur qui dit quand s'arrêter, plus besoin de gronder.",
+ "organisation-4": "Pour retrouver ses affaires sans chercher ni s'énerver : une place pour chaque chose, et tout le monde est plus tranquille.",
+ "organisation-5": "Pour voir tout ce qu'on sait déjà faire tout seul, et prendre confiance en soi.",
+ "emotions-1": "Pour mettre des mots sur ce qu'on ressent : comme la météo, une émotion passe, et quand on la dit, elle pèse moins lourd.",
+ "emotions-2": "Pour apprendre à se calmer : respirer doucement fait redescendre la colère, comme un ballon qui se dégonfle.",
+ "emotions-3": "Pour dire ce qu'on ressent sans avoir besoin de grands mots : la couleur parle à notre place.",
+ "emotions-4": "Pour apprendre à dire ce dont on a besoin quand ça ne va pas, et à respecter ce dont les autres ont besoin.",
+ "emotions-5": "Pour découvrir qu'on peut se faire du bien tout seul avec la musique quand l'humeur change.",
+ "apprentissages-1": "Pour montrer à l'enfant qu'il sait des choses et qu'il peut les transmettre : ça donne confiance et envie d'apprendre.",
+ "apprentissages-2": "Pour découvrir de nouveaux mots en s'amusant et donner envie de comprendre le monde.",
+ "apprentissages-3": "Pour apprendre en jouant, et voir que chacun sait des choses intéressantes.",
+ "apprentissages-4": "Pour donner le goût de lire : chacun dans son livre, mais tous ensemble.",
+ "apprentissages-5": "Pour comprendre qu'on a le droit de ne pas réussir tout de suite : « pas encore » veut dire qu'on va y arriver.",
+ "liens-1": "Pour que l'enfant se sente important et écouté : dix minutes rien qu'à lui, c'est un vrai cadeau.",
+ "liens-2": "Pour mieux se connaître en riant ensemble, et se découvrir des choses nouvelles les uns sur les autres.",
+ "liens-3": "Pour être vraiment ensemble le temps d'un repas : on se regarde, on se parle, on s'écoute.",
+ "liens-4": "Pour partager ses souvenirs et apprendre à s'écouter les uns les autres.",
+ "liens-5": "Pour se faire confiance : quand on partage un petit secret, on se sent plus proches.",
+ "droits-1": "Pour que l'enfant apprenne à choisir et sente que son avis compte.",
+ "droits-2": "Pour apprendre que chacun a le droit de donner son idée, et qu'on décide mieux ensemble.",
+ "droits-3": "Pour que chacun sache qu'il peut arrêter quand il n'a plus envie, et qu'on le respecte.",
+ "droits-4": "Pour apprendre que son corps nous appartient et qu'on a le droit de dire non.",
+ "droits-5": "Pour apprendre à dire merci et à remarquer ceux qui nous écoutent, parce qu'être écouté fait du bien.",
+ "equilibre-1": "Pour apprendre à se reposer à sa façon quand on est fatigué ou énervé.",
+ "equilibre-2": "Pour se changer les idées et faire du bien au corps et à la tête grâce à l'air frais.",
+ "equilibre-3": "Pour se réveiller en douceur et écouter son corps.",
+ "equilibre-4": "Pour regarder autour de soi, reposer ses yeux et profiter du temps ensemble.",
+ "equilibre-5": "Pour mieux dormir et être en forme le lendemain.",
+ "briller-1": "Pour voir ce qu'on a réussi dans la journée, même petit, et finir la journée avec de la fierté.",
+ "briller-2": "Pour comprendre qu'essayer compte autant que réussir, et oser recommencer sans avoir peur de se tromper.",
+ "briller-3": "Pour être fier de soi et partager sa joie avec ceux qu'on aime.",
+ "briller-4": "Pour prendre confiance avant un moment difficile : le corps aide la tête à se sentir fort.",
+ "briller-5": "Pour reconnaître ses qualités et savoir les nommer."
+};
+  const objectifHtml = d => OBJECTIFS[d.id] ? `<p class="defi-objectif"><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : '';
   function lierSemaine() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
