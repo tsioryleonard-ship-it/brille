@@ -482,8 +482,18 @@
       <p>Aucune n'est plus belle que l'autre. Ensemble, elles font briller la famille.</p>
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p></div>`;
   }
-  const vueLumieres = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
-      <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1><div class="carte">${htmlLumieres()}</div></section>`;
+  const vueLumieres = () => {
+    const T = { t: 'Une lumière toute petite et fragile. Je m\'approche pour la voir.', p: 'Une lumière qui grandit mais qui a besoin d\'être tenue. On la porte ensemble.', e: 'Une lumière qui part explorer, et se retourne pour vérifier que je suis là.', a: 'Une lumière qui brille loin et trouve sa direction. Je reste le port où revenir.' };
+    const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b><p>${esc(T[k])}</p></div></div>`).join('');
+    return `<section class="vue lumieres-page"><a class="retour" href="#/plus">← Plus</a>
+      <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1>
+      <p class="lum-intro">Chaque enfant porte une lumière. Elle ne brille pas de la même façon à chaque âge, et ma place de parent change avec elle.</p>
+      <div class="lum-rail" tabindex="0" aria-label="Les quatre lumières, faites défiler vers la droite">${cartes}</div>
+      <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
+      <p class="lum-fin">✨ Aucune n'est plus belle que l'autre. Ensemble, elles font briller la famille.</p>
+      <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p>
+    </section>`;
+  };
   const vueFamille = () => `<section class="vue"><a class="retour" href="#/plus">← Plus</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
   const PERIODES_AIDE = [['🌱', 'Pour commencer'], ['☀️', 'Chaque jour'], ['📅', 'Chaque semaine'], ['🏆', 'Au fil du mois']];

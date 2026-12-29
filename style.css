@@ -1181,3 +1181,17 @@ details.aide-bon > summary::-webkit-details-marker { display: none; }
 details.aide-bon > summary::after { content: '+'; font-weight: 800; font-size: 1.2rem; }
 details.aide-bon[open] > summary::after { content: '–'; }
 details.aide-bon > p { margin: 8px 0 0; text-align: left; }
+
+/* Pourquoi ces lumières : cartes qui défilent, une couleur par âge (29 déc. 2026) */
+.lum-intro, .lum-fin { text-align: justify; hyphens: auto; line-height: 1.55; margin: 0 0 12px; }
+.lum-fin { font-weight: 700; margin-top: 8px; }
+.lum-rail { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: none; }
+.lum-rail::-webkit-scrollbar { display: none; }
+.lum-carte { flex: none; width: 230px; scroll-snap-align: start; background: #fff; border: 2px solid var(--c); border-radius: 18px; overflow: hidden; }
+.lum-age { background: var(--c); padding: 7px 12px; font-weight: 800; font-size: .85rem; text-align: left; }
+.lum-corps { padding: 14px 14px 16px; }
+.lum-ico { display: flex; margin-bottom: 8px; }
+.lum-corps b { display: block; font-size: 1.1rem; margin-bottom: 4px; text-align: left; }
+.lum-corps p { margin: 0; text-align: justify; hyphens: auto; line-height: 1.5; font-size: .95rem; }
+.lumieres-page .lum-sign { text-align: center; font-size: .78rem; color: #6f6767; margin-top: 14px; }
+@media (min-width: 700px) { .lum-carte { width: 260px; } }
