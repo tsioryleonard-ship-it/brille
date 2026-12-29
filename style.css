@@ -1376,3 +1376,12 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .hero-petale.hero-go { cursor: pointer; position: relative; }
 .hero-petale .hero-lien { display: block; margin-top: 6px; font-size: .85rem; font-weight: 700; color: #2E2A2A; opacity: .75; }
 .vue.solo-bilan .hero-petale, .vue.solo-parcours .hero-petale { display: none; }
+
+/* Ma famille : page épurée, un peu de couleur, plus de bouton pour réduire (29 déc. 2026) */
+.page-famille #carte-famille { border: 2px solid #9fc07f; border-top: 10px solid #9fc07f; background: #fff; box-shadow: none; }
+.page-famille #carte-famille > summary { pointer-events: none; }
+.page-famille #carte-famille > summary::after { display: none; }
+.page-famille .fam-accroche { margin: 4px 0 12px; padding: 10px 14px; border-radius: 14px; background: #eef5e6; color: #2E2A2A; font-weight: 600; line-height: 1.4; text-align: center !important; }
+.page-famille .fam-accroche.age { background: #fff6e2; font-weight: 500; font-size: .92rem; margin: 6px 0 10px; }
+.page-famille #carte-famille label.aide { font-weight: 700; color: #5f8f3c; margin-top: 6px; display: block; }
+.page-famille #carte-famille .fam-ajout .btn { background: #fff; border: 2px dashed #9fc07f; box-shadow: none; color: #2E2A2A; }

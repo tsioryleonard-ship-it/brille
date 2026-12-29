@@ -353,12 +353,12 @@
     const puces = f.enfants.map((e, i) => { const cur = ageValide(f.ages && f.ages[i]) ? f.ages[i] : ageFamille(); const ouv = ageOuvert === i; return `<li style="--c:${BANDC[cur]};background:color-mix(in srgb,var(--c) 45%,#fff)"><span class="nom-enf">${esc(e)}</span>${ouv ? '' : `<button type="button" class="age-cur" data-i="${i}" style="--c:${BANDC[cur]}" aria-label="${esc(e)} : ${esc(AGES.find(a => a[0] === cur)[1])}. Changer la tranche d'âge" title="Changer la tranche d'âge"><img src="age-${ICO_AGE[cur]}.svg" alt="" width="40" height="40"></button>`}<button type="button" class="x" data-i="${i}" aria-label="Retirer ${esc(e)}">✕</button>${ouv ? pickerAge(cur) : ''}<select class="age-enf sr" tabindex="-1" aria-hidden="true" data-i="${i}" aria-label="Âge de ${esc(e)}">${optAge(cur)}</select></li>`; }).join('');
     return `<details class="carte famille" id="carte-famille"${vide || familleOuverte || forcerOuvert ? ' open' : ''}>
       <summary>👨‍👩‍👧‍👦 ${esc(nomDeFamille() || 'Notre famille')}</summary>
-      <p class="petit">L'aventure se vit ensemble. Indiquez le nom de famille et les prénoms de tous les enfants : ils seront sur vos cartes souvenirs, pour que personne ne soit oublié. Ces informations restent sur cet appareil.</p>
+      <p class="fam-accroche">Chaque enfant compte : son prénom, son âge, sa place.</p>
       <label for="fam-parents" class="aide">Le nom de famille</label>
       <input type="text" id="fam-parents" maxlength="60" value="${esc(f.parents)}" placeholder="Ex. Martin" autocomplete="off">
-      <label for="fam-enfant" class="aide">Les enfants de la famille (moins de 18 ans) : jusqu'à ${MAX_ENFANTS}</label>
+      <label for="fam-enfant" class="aide">Les enfants · jusqu'à ${MAX_ENFANTS}</label>
       <ul class="puces-enfants" aria-label="Enfants de la famille">${puces}</ul>
-      <p class="petit" id="fam-age-aide">Indiquez l'âge de chaque enfant : chacun trouve sa place dans les missions (« À chacun sa façon »), et les textes s'adaptent à vos âges.</p>
+      <p class="fam-accroche age" id="fam-age-aide">L'âge de chacun adapte les idées « À chacun sa façon ».</p>
       <div class="fam-ajout"><input type="text" id="fam-enfant" maxlength="24" placeholder="Prénom d'un enfant" autocomplete="off">${pickerAge('e')}<select id="fam-enfant-age" class="sr" tabindex="-1" aria-hidden="true" aria-label="Âge de l'enfant">${optAge('e')}</select><button type="button" class="btn plein" id="fam-ajouter">Ajouter</button></div>
       <p class="ok" id="fam-ok" role="status"></p>
     </details>`;
@@ -498,7 +498,7 @@
       <p class="lum-sign">Rindra Tsiory · © BRILLE, tous droits réservés</p>
     </section>`;
   };
-  const vueFamille = () => `<section class="vue"><a class="retour" href="#/fleur">← Ma fleur</a>
+  const vueFamille = () => `<section class="vue page-famille"><a class="retour" href="#/fleur">← Ma fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Ma famille</span></h1>${carteFamille(true)}</section>`;
   const PERIODES_AIDE = [['🌱', 'Pour commencer'], ['☀️', 'Chaque jour'], ['📅', 'Chaque semaine'], ['🏆', 'Au fil du mois']];
   const ETAPES_AIDE = [
