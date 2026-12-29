@@ -1293,7 +1293,7 @@
   let courantJour = null;
   const texteCarte = (p, d) => { const nb = nbJoursFaits(d); return dessinCarte(p, d) + (nb >= SEUIL_CARTE ? ' Carte gagnée !' : ` Carte à gagner · ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}`); };
   /* Carte à gagner : 5 petits ronds qui se remplissent, au lieu d'une pastille de texte */
-  const carteDots = (p, d) => { const nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE; return `<span aria-hidden="true">${dessinCarte(p, d)}</span> ` + (ok ? '<b>Gagnée !</b>' : `<span aria-hidden="true" class="pts">${[...Array(SEUIL_CARTE)].map((_, k) => `<i class="pt${k < nb ? ' plein' : ''}"></i>`).join('')}</span> <span class="lib" aria-hidden="true">carte à gagner</span><span class="sr">Carte à gagner : ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}</span>`); };
+  const carteDots = (p, d) => { const nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE; return `<span aria-hidden="true">${dessinCarte(p, d)}</span> ` + (ok ? '<b>Carte gagnée</b>' : `<span aria-hidden="true" class="pts">${[...Array(SEUIL_CARTE)].map((_, k) => `<i class="pt${k < nb ? ' plein' : ''}"></i>`).join('')}</span> <span class="lib" aria-hidden="true">carte à gagner</span><span class="sr">Carte à gagner : ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}</span>`); };
   function vueSemaine(param, jr) {
     const A = petaleActif(); if (!A) return vueChoixPetale();
     const { p, debut } = A, L = defisDe(p), n = L.length; if (!n) return vueIntrouvable();
