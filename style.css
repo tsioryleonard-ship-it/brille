@@ -1091,3 +1091,7 @@ details.coll-petale > summary h2 { margin: 0; }
 details.coll-petale > summary h2::after { content: '+'; font-weight: 800; font-size: 1.2rem; margin-left: 8px; }
 details.coll-petale[open] > summary h2 { margin: 0 0 6px; }
 details.coll-petale[open] > summary h2::after { content: '–'; }
+
+/* Ma collection : bouton « Imprimer mes cartes » discret (29 déc. 2026) */
+#cartes-impr.btn.plein { display: flex; width: auto; min-height: 0; margin: 10px auto 0; padding: 8px 18px; font-size: .9rem; border-radius: 99px; background: #fff; border: 2px solid #9fc07f; box-shadow: none; color: #2E2A2A; }
+.cartes-retour { display: block; width: fit-content; margin: 10px auto 0; min-height: 0; padding: 8px 18px; font-size: .9rem; }
