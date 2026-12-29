@@ -44,7 +44,7 @@
   const st = document.createElement('style');
   st.textContent = `
   .carte.enquete{background:#fff!important;border:2px solid #cbe1b6;box-shadow:0 4px 14px -8px rgba(0,0,0,.2)}
-  .enquete .etiquette{background:none;padding:0;color:#6b8f4e;font-weight:700;letter-spacing:.06em}
+  .enquete .etiquette{background:none;padding:0;color:#6b8f4e;font-weight:700;letter-spacing:0;text-transform:none;font-size:.95rem;line-height:1.35}
   .enquete h2{font-size:1.2rem;line-height:1.3}
   .enquete p.petit{text-align:justify;hyphens:auto;line-height:1.5}
   .enquete .btn.plein[data-enq="ouvrir"],.enquete .btn.plein[data-enq="envoyer"]{background:#e6f0da!important;color:#2E2A2A!important;border-radius:12px}
@@ -62,7 +62,7 @@
   document.head.appendChild(st);
 
   const html = () => `
-    <span class="etiquette">💛 Votre avis me touche</span>
+    <span class="etiquette">💛 Vous êtes les créateurs d'Étincelle : elle existe pour vous</span>
     <h2>Vous êtes parmi les premières familles à essayer Étincelle</h2>
     <p class="petit" style="margin:0 0 8px">Pour qu'elle vous ressemble vraiment, j'ai besoin de vos mots : ce qui vous a plu, ce qui vous a manqué. 6 petites questions, environ 1 minute, sans nom ni adresse e-mail. ${cfg.fin ? `Ce questionnaire disparaît après le ${esc(dateLongue(cfg.fin))}.` : ''}</p>
     <button type="button" class="btn plein" data-enq="ouvrir">💬 Je partage mon ressenti</button>

@@ -1173,3 +1173,11 @@ details#bilan.carte { background: #fff !important; border: 2px solid #9fc07f !im
 
 /* « Pourquoi ces lumières ? » : dégradé de verts avec une touche de jaune et de bleu pâle (29 déc. 2026) */
 .plus-liens a.rang-lien[href="#/lumieres"], a.rang-lien[href="#/lumieres"] { background: linear-gradient(110deg, #f3f6d0 0%, #d4e9bd 28%, #c4e3cf 55%, #d5ecd9 78%, #e6f2c8 100%); border: 2px solid transparent; box-shadow: 0 6px 16px rgba(143,184,106,.25); }
+
+/* « Bon à savoir » : repliable, fond blanc, contour vert en pointillés (29 déc. 2026) */
+details.aide-bon { background: #fff; border: 2px dashed #9fc07f; border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; font-size: .9rem; line-height: 1.55; }
+details.aide-bon > summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.aide-bon > summary::-webkit-details-marker { display: none; }
+details.aide-bon > summary::after { content: '+'; font-weight: 800; font-size: 1.2rem; }
+details.aide-bon[open] > summary::after { content: '–'; }
+details.aide-bon > p { margin: 8px 0 0; text-align: left; }

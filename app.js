@@ -508,7 +508,7 @@
       <div class="aide-rail" tabindex="0" aria-label="Les étapes, faites défiler vers la droite">${frise}</div>
       <div class="aide-pts" aria-hidden="true">${ETAPES_AIDE.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
       <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
-      <div class="aide-bon"><b>Bon à savoir</b><br>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».<br>• Tout reste sur votre appareil, personne d'autre ne le voit.</div>
+      <details class="aide-bon"><summary>💡 Bon à savoir</summary><p>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».<br>• Tout reste sur votre appareil, personne d'autre ne le voit.</p></details>
       ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
         <p>Pour la retrouver comme une application, sans passer par un magasin d'applications :</p>
         <button class="btn plein" id="btn-install" type="button" ${invitationInstall ? '' : 'hidden'}>Installer Étincelle</button>
