@@ -89,3 +89,7 @@ body.jeu-fige { overflow: hidden; }
 /* Niveaux et badges : ouverts en touchant le cœur de la fleur (29 déc. 2026) */
 .jeu-ov.jeu-niveaux .jeu-ov-in { --c: #fff; background: #fff; overflow-y: auto; justify-content: flex-start; }
 .jeu-niv-titre { font-size: 1.2rem; margin: 6px 0 12px; text-align: center; }
+
+/* 29 déc : boutons de la mission aux couleurs du pétale */
+.jeu-ov .jeu-ecoute { background: #fff !important; border: 2px dashed color-mix(in srgb, var(--c, #9fc07f) 55%, #2E2A2A) !important; box-shadow: none !important; }
+.jeu-ov #j-go { background: color-mix(in srgb, var(--c, #9fc07f) 55%, #fff) !important; border: 3px solid color-mix(in srgb, var(--c, #9fc07f) 55%, #2E2A2A) !important; color: #2E2A2A !important; box-shadow: none !important; }
