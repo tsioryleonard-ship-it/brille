@@ -522,7 +522,7 @@
       <div class="aide-rail" tabindex="0" aria-label="Les étapes, faites défiler vers la droite">${frise}</div>
       <div class="aide-pts" aria-hidden="true">${ETAPES_AIDE.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
       <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>
-      <details class="aide-bon"><summary>💡 Bon à savoir</summary><p>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».<br>• Tout reste sur votre appareil, personne d'autre ne le voit.</p></details>
+      <details class="aide-bon"><summary>💡 Bon à savoir</summary><p>• Un jour oublié ? Rien n'est perdu : on le rattrape depuis « Ma semaine ».</p><a class="btn discret petit-btn aide-prive" href="#/plus/donnees">🔒 Mes données et ma vie privée</a></details>
       ${dejaInstallee() ? '' : `<details class="carte"><summary>Installer Étincelle sur mon téléphone</summary>
         <p>Pour la retrouver comme une application, sans passer par un magasin d'applications :</p>
         <button class="btn plein" id="btn-install" type="button" ${invitationInstall ? '' : 'hidden'}>Installer Étincelle</button>
@@ -630,6 +630,13 @@
     bil.querySelectorAll('.bil-pill').forEach(x => x.classList.toggle('on', x.getAttribute('data-go') === n));
     const t = bil.querySelector('.bil-pas'); if (t && t.scrollIntoView) t.scrollIntoView({ block: 'nearest' });
   });
+  function phraseBilan(t) {
+    t = String(t || '');
+    const m = t.match(/^(Cette semaine,)\s+([\s\S]+)$/);
+    const intro = m ? m[1] : '', reste = m ? m[2] : t;
+    const c = reste.match(/^(.+?)\s+((?:face aux|sans|tout en|pendant|avec|en jouant|\()[\s\S]*)$/);
+    return `<div class="bq">${intro ? `<p class="bq-intro">${esc(intro)}</p>` : ''}<p class="bq-fort">${esc(c ? c[1] : reste)}</p>${c ? `<p class="bq-fin">${esc(c[2])}</p>` : ''}</div>`;
+  }
   function bilanBloc(qui, p, actuel) {
     const parent = qui === 'parent', k0 = Math.min(MAX_ENFANTS, (actuel && actuel.k) || Math.max(1, famille().enfants.length));
     const echelleDe = note => VISAGES.map((v, k) => [v, k]).filter(([, k]) => k % 2 === 0).map(([v, k]) => `<button type="button" data-note="${k + 1}" aria-pressed="${(note ? (note <= 2 ? 1 : note === 3 ? 3 : 5) : 0) === k + 1}" aria-label="${v.t}">${visage(k)}<span>${v.t}</span></button>`).join('');
@@ -637,7 +644,7 @@
     return `<div class="bloc-bilan" data-qui="${qui}">
       <span class="etiquette"${parent ? ' id="etiq-parent"' : ''}>${parent ? (s2 ? 'Nous, parents' : 'Moi, parent') : (famille().enfants.length > 1 ? 'Mes enfants' : 'Mon enfant')}</span>
       ${parent ? '' : '<p class="petit" style="margin:0 0 6px">Un visage par enfant.</p>'}
-      <p style="margin:0"><b>${esc(parent ? p.question : p.questionEnfant)}</b></p>
+      ${phraseBilan(parent ? p.question : p.questionEnfant)}
       ${parent ? `<p class="parent-lib" id="lib-p1"${s2 ? '' : ' hidden'}><b>Parent 1</b></p>
         <div class="echelle" role="group" aria-label="Mon bilan sur 5" data-qui="parent">${echelleDe(actuel && actuel.s)}</div>
         <div id="bloc-p2"${s2 ? '' : ' hidden'}><p class="parent-lib"><b>Parent 2</b></p>
@@ -1371,7 +1378,7 @@
       : (p.pratiques || []).map(x => `<li><span>${esc(x)}</span></li>`);
     if (!idees.length && !p.phrase && !p.note) return '';
     return `<details class="coup-pouce" style="--puce:${esc(p.couleur)}">
-      <summary><i aria-hidden="true">🌈</i><span><b>Quand ça coince à la maison</b><small>${ages.length ? (ages.length > 1 ? 'Une idée par âge' : 'Une idée') : '3 idées'} et une phrase à lui dire</small></span><em aria-hidden="true">›</em></summary>
+      <summary><i aria-hidden="true">💡</i><span><b>Quand ça coince à la maison</b><small>${ages.length ? (ages.length > 1 ? 'Une idée par âge' : 'Une idée') : '3 idées'} et une phrase à lui dire</small></span><em aria-hidden="true">›</em></summary>
       ${idees.length ? `<ul>${idees.join('')}</ul>` : ''}
       ${p.phrase ? `<p class="cp-phrase">${esc(p.phrase)}</p>` : ''}
       ${p.note ? `<div class="note-soutien">${esc(p.note)}</div>` : ''}
@@ -1752,9 +1759,11 @@
       ${!D.admin && !D.essai && D.fin ? `<div class="carte" style="box-shadow:none;border:2px solid #ece7ef"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
       <details class="carte carte-donnees"><summary>Mes données et ma vie privée</summary>
         <p>Vos bilans et vos notes sont enregistrés <b>uniquement sur cet appareil</b> (ordinateur, tablette ou téléphone). Il n'y a ni compte, ni serveur : je ne les vois pas et ne peux pas les récupérer. Seuls un nom de famille et des prénoms sont demandés : n'ajoutez pas d'informations sensibles.</p>
-        <p class="petit">Si vous changez d'appareil ou videz les données du navigateur, vous perdez l'historique, sauf si vous l'enregistrez avant. Sur le nouvel appareil, saisissez votre code, puis touchez « Récupérer une copie ».</p>
-        <button class="btn discret plein" id="exporter" type="button">Enregistrer une copie de mes données</button>
-        <label class="btn discret plein" style="margin-top:12px">Récupérer une copie<input type="file" id="importer" accept="application/json,.json" hidden></label>
+        <div class="sauv"><p class="petit"><b>Nouveau téléphone ?</b> Pas besoin de code compliqué :</p>
+        <p class="sauv-etape"><i>1</i><span>Sur l'ancien, touchez <b>Sauvegarder</b> et envoyez-vous le fichier (e-mail, WhatsApp…).</span></p>
+        <p class="sauv-etape"><i>2</i><span>Sur le nouveau, ouvrez Étincelle et touchez <b>Retrouver</b>, puis choisissez ce fichier.</span></p></div>
+        <button class="btn discret plein" id="exporter" type="button">💾 Sauvegarder mes données</button>
+        <label class="btn discret plein" style="margin-top:12px">📂 Retrouver mes données<input type="file" id="importer" hidden></label>
         <button class="btn discret plein" id="raz-etincelles" type="button" style="margin-top:12px">Remettre mes étincelles à zéro ✨</button>
         <button class="btn alerte plein" id="effacer" type="button" style="margin-top:12px">Effacer toutes mes données</button>
         <button class="btn plein" id="verrouiller" type="button" style="margin-top:12px">Verrouiller l'application</button>
@@ -1820,9 +1829,16 @@
       charger().copie = iso(new Date()); sauver();
       let jeu = null; try { jeu = JSON.parse(localStorage.getItem('brille-etincelle-jeu') || 'null'); } catch { }
       const blob = new Blob([JSON.stringify(Object.assign({}, charger(), { jeu }), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `etincelle-mes-donnees-${iso(new Date())}.json`;
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      msg('Copie enregistrée dans les fichiers de votre appareil. Gardez-la précieusement : elle contient aussi vos étincelles.');
+      const nom = `etincelle-mes-donnees-${iso(new Date())}.json`;
+      const telecharger = () => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        msg('Sauvegarde faite : le fichier est dans les téléchargements de votre appareil. Gardez-le, il contient aussi vos étincelles.');
+      };
+      let fichier = null; try { fichier = new File([blob], nom, { type: 'application/json' }); } catch { }
+      if (fichier && navigator.canShare && navigator.canShare({ files: [fichier] })) {
+        navigator.share({ files: [fichier], title: 'Mes données Étincelle' }).then(() => msg('Sauvegarde envoyée. Gardez-la bien, elle contient aussi vos étincelles.')).catch(e => { if (!e || e.name !== 'AbortError') telecharger(); });
+      } else telecharger();
     });
     $app.querySelector('#importer').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
@@ -2344,7 +2360,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
     else if (r === 'constellation') { html = vueConstellation(); tab = 'plus'; apres = lierConstellation; titre = 'Constellation · Étincelle'; }
     else if (r === 'aide') { html = vueAide(); tab = 'fleur'; apres = lierAide; titre = 'Comment ça marche · Étincelle'; }
-    else if (r === 'plus') { html = vuePlus(); tab = 'plus'; apres = lierPlus; titre = 'Plus · Étincelle'; }
+    else if (r === 'plus') { html = vuePlus(); if (param === 'donnees') html = html.replace('<details class="carte carte-donnees">', '<details class="carte carte-donnees" id="donnees" open>'); tab = 'plus'; apres = param === 'donnees' ? (() => { lierPlus(); const d = document.getElementById('donnees'); if (d && d.scrollIntoView) d.scrollIntoView({ block: 'start' }); }) : lierPlus; titre = 'Plus · Étincelle'; }
     else { html = vueIntrouvable(); tab = ''; }
     $app.innerHTML = bandeauEssai() + html;
     document.title = titre;

@@ -1437,3 +1437,18 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 
 /* 29 déc : ligne âge = simple info grisée, toute petite, sans fond */
 .page-famille .fam-accroche.age { background: none !important; border: 0 !important; color: #9a949c; font-weight: 300 !important; font-size: .72rem; line-height: 1.3; padding: 0 4px; margin: 2px 0 8px; }
+
+/* 29 déc : phrase du bilan en 3 niveaux */
+.bq { margin: 4px 0 8px; }
+.bq p { margin: 0; text-align: left !important; hyphens: none !important; }
+.bq .bq-intro { font-size: .8rem; color: #8a8590; font-weight: 400; }
+.bq .bq-fort { font-size: 1.25rem; font-weight: 700; color: #5e8a3f; line-height: 1.3; margin: 3px 0; }
+.bq .bq-fin { font-size: 1.02rem; font-weight: 300 !important; line-height: 1.5; }
+
+/* 29 déc : renvoi vers « Mes données et ma vie privée » */
+.aide-bon .aide-prive { margin-top: 8px; background: #fff; border: 2px dashed #9fc07f; color: #2E2A2A; font-weight: 500; text-decoration: none; }
+
+/* 29 déc : sauvegarde en 2 étapes simples */
+.sauv { margin: 6px 0 12px; }
+.sauv-etape { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; font-size: .95rem; line-height: 1.4; font-weight: 300; text-align: left !important; hyphens: none; }
+.sauv-etape i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px dashed #9fc07f; font-style: normal; font-weight: 700; font-size: .8rem; display: grid; place-items: center; }
