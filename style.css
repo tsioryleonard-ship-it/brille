@@ -1062,3 +1062,9 @@ a.carte-a-gagner { text-decoration: none; color: inherit; cursor: pointer; }
 .hero-petale h1 { font-size: 1.5rem; margin: 0; line-height: 1.15; }
 .hero-petale .ss { grid-column: 2; margin: 2px 0 0; font-size: .95rem; text-align: left; }
 .hero-petale > *:not(.icone):not(h1):not(.ss) { grid-column: 1 / -1; }
+
+/* Semaine passée : 7 petits carrés, un par jour (29 déc. 2026) */
+.passee-jours { gap: 5px; padding: 0; background: none; border-radius: 0; margin: 14px 0 8px; }
+.passee-jours .pj { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: #fff; border: 2px dashed color-mix(in srgb, var(--puce) 70%, #fff); font-size: 1rem; min-width: 0; }
+.passee-jours .pj.fait { background: color-mix(in srgb, var(--puce) 30%, #fff); border: 2px solid transparent; }
+.passee-jours .pj small { font-size: .6rem; margin-top: 2px; white-space: nowrap; }

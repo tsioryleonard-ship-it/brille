@@ -511,6 +511,15 @@
     </section>`;
   }
   const rangLien = (href, ico, t, s, cls) => `<a class="rang-lien${cls ? ' ' + cls : ''}" href="${href}"><i aria-hidden="true">${ico}</i><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><em aria-hidden="true">›</em></a>`;
+  const MOTS_PARENT = {
+    emotions: "Vos émotions comptent aussi : la joie, la fatigue, même l'agacement ! Les accueillir avec douceur, c'est le plus beau cadeau pour votre enfant. En vous regardant faire, il apprend à apprivoiser les siennes. 🌈",
+    apprentissages: "Votre regard donne des ailes ! Chaque effort, chaque question, chaque petit progrès mérite un sourire. C'est la joie de découvrir qui donne envie d'apprendre. ✨",
+    liens: "Un fou rire, un câlin, quelques minutes rien qu'à deux : ce sont ces petits moments qui tissent les plus beaux liens. Des mots doux, une vraie écoute, et votre enfant sent combien il compte. 💞",
+    droits: "Un cadre joyeux, c'est possible ! Des règles claires, dites avec le sourire, et une vraie place pour la parole de votre enfant : il se sent en sécurité et il grandit en confiance. 🌟",
+    equilibre: "Prendre soin de vous, c'est aussi prendre soin de votre enfant ! Une pause, un bon sommeil, un moment qui vous fait du bien : votre énergie est contagieuse, et vos sourires aussi. ☀️",
+    briller: "Vous avez de vraies forces, et de belles réussites, même petites ! Prenez le temps de les fêter : cette confiance rayonne, et votre enfant la reçoit comme un cadeau. 🌻",
+    organisation: "Quelques repères simples, et la vie à la maison devient plus légère ! Chacun trouve sa place, votre enfant gagne en autonomie, et vous n'avez plus à tout porter seul. Place à la bonne humeur ! 🌼"
+  };
   const titreBilan = () => { const n = nomDeFamille(); return n ? 'Bilan de la famille ' + esc(n.replace(/^Famille /, '')) : 'Notre bilan'; };
   function vueMaFleur() {
     const A = petaleActif();
@@ -686,7 +695,7 @@
         ${notes ? `<ul class="liste-notes">${notes}</ul>` : ''}
       </details>
 
-      <details class="carte" data-sec="intro"${ouv(id, 'intro')}><summary>💛 Un mot pour vous, parent</summary><p style="margin:0">${esc(p.intro)}</p></details>
+      <details class="carte" data-sec="intro"${ouv(id, 'intro')}><summary>💛 Un mot pour vous, parent</summary><p style="margin:0">${esc(MOTS_PARENT[p.id] || p.intro)}</p></details>
       </div></div>
       ${suivant && suivant !== p ? `<a class="btn discret plein" href="#/petale/${suivant.id}">Pétale suivant : ${esc(suivant.titre)} →</a>` : ''}
     </section>`;
