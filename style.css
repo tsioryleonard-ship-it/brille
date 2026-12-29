@@ -1068,3 +1068,26 @@ a.carte-a-gagner { text-decoration: none; color: inherit; cursor: pointer; }
 .passee-jours .pj { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 10px; background: #fff; border: 2px dashed color-mix(in srgb, var(--puce) 70%, #fff); font-size: 1rem; min-width: 0; }
 .passee-jours .pj.fait { background: color-mix(in srgb, var(--puce) 30%, #fff); border: 2px solid transparent; }
 .passee-jours .pj small { font-size: .6rem; margin-top: 2px; white-space: nowrap; }
+
+/* Ma collection : cartes plus compactes pour limiter le défilement (29 déc. 2026) */
+.coll-petale { padding: 10px 12px; margin: 0 0 10px; }
+.coll-petale h2 { font-size: 1rem; margin: 0 0 6px; }
+.coll-petale h2 img { width: 26px; height: 26px; }
+.coll-cartes { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.coll-carte { min-height: 0; padding: 6px 4px; gap: 1px; border-radius: 12px; }
+.coll-carte span { font-size: 1.15rem; line-height: 1.1; }
+.coll-carte b { font-size: .7rem; line-height: 1.15; }
+.coll-carte .revoir { font-size: .6rem; margin-top: 0; }
+.coll-carte:not(.gagnee) { min-height: 44px; }
+.coll-petale .coll-cartes + * { margin-top: 6px; }
+.coll-petale .coffre { margin: 6px 0 0; }
+.coll-petale .coffre.ferme { padding: 8px 12px; font-size: .85rem; min-height: 0; border-radius: 14px; }
+.coll-petale .coffre.tresor-voir > summary { padding: 9px 12px; font-size: .9rem; min-height: 0; }
+
+/* Ma collection : pétales repliables, celui en cours reste ouvert (29 déc. 2026) */
+details.coll-petale > summary { list-style: none; cursor: pointer; display: block; }
+details.coll-petale > summary::-webkit-details-marker { display: none; }
+details.coll-petale > summary h2 { margin: 0; }
+details.coll-petale > summary h2::after { content: '+'; font-weight: 800; font-size: 1.2rem; margin-left: 8px; }
+details.coll-petale[open] > summary h2 { margin: 0 0 6px; }
+details.coll-petale[open] > summary h2::after { content: '–'; }

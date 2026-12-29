@@ -1587,12 +1587,13 @@
     const ouverts = D.petales.filter(p => p.ouvert && (p.defis || []).length); if (!ouverts.length) return vueIntrouvable();
     const total = ouverts.reduce((t, p) => t + p.defis.length, 0);
     const gagnees = ouverts.reduce((t, p) => t + p.defis.filter(x => nbJoursFaits(x) >= SEUIL_CARTE).length, 0);
+    const actif = (petaleActif() || {}).p, idOuvert = actif ? actif.id : (ouverts.find(p => p.defis.some(x => nbJoursFaits(x) >= SEUIL_CARTE)) || ouverts[0]).id;
     const blocs = ouverts.map(p => {
       const liste = p.defis.slice().sort((a, b) => a.id.localeCompare(b.id)), ok = liste.filter(x => nbJoursFaits(x) >= SEUIL_CARTE).length;
-      return `<div class="coll-petale" style="--c:${p.couleur}"><h2><img src="p-${p.id}.png" alt="" width="32" height="32"> ${esc(p.titre)} <small>${ok}/${liste.length}</small></h2>
+      return `<details class="coll-petale" style="--c:${p.couleur}"${p.id === idOuvert ? ' open' : ''}><summary><h2><img src="p-${p.id}.png" alt="" width="32" height="32"> ${esc(p.titre)} <small>${ok}/${liste.length}</small></h2></summary>
         <div class="coll-cartes">${liste.map((x, n) => { const o = nbJoursFaits(x) >= SEUIL_CARTE; return o
           ? `<a class="coll-carte gagnee" href="#/passee/${esc(p.id)}/${n}"><span aria-hidden="true">${dessinCarte(p, x)}</span><b>${esc(x.titre)}</b><small class="revoir">Revoir</small></a>`
-          : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div>${coffreTresor(p, ok, liste.length)}</div>`;
+          : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div>${coffreTresor(p, ok, liste.length)}</details>`;
     }).join('');
     return `<section class="vue">
       <h1><span class="surligne" style="--hl:var(--vert)">Ma collection</span></h1>
