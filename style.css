@@ -1292,3 +1292,13 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .parcours-c .pc-duo > details.pc-etapes > summary { font-size: 1.6rem; }
 .parcours-c .pc-duo > details.pc-facons > summary::before { content: '🌈'; font-size: 1.6rem; }
 .parcours-c .pc-duo > details > summary::after { display: none; }
+
+/* À chacun sa façon : une carte pointillée par tranche d'âge (29 déc. 2026) */
+.pc-facons ul { display: flex; flex-direction: column; gap: 10px; }
+.pc-facons li.facon-age { display: flex; gap: 10px; align-items: flex-start; margin: 0 !important; padding: 10px 12px; background: #fff !important; border: 2px dashed var(--a, #dcebcb); border-radius: 14px; text-align: justify; }
+.pc-facons li.facon-age .fa-ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--a, #dcebcb) 55%, #fff); }
+.pc-facons li.facon-age .fa-ic img, .pc-facons li.facon-age .fa-ic svg { width: 30px; height: 30px; }
+.pc-facons li.facon-age .fa-tx { flex: 1; min-width: 0; }
+.pc-facons li.facon-age .fa-tx > b { display: block; margin-bottom: 2px; text-align: left; }
+.pc-facons li.facon-age .facon-ecouter { float: right; margin: 4px 0 0 8px; }
+.pc-facons li.facon-age .fa-ic img { margin: 0 !important; }
