@@ -1520,3 +1520,14 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
   .grille-cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vue.page-famille, .vue.aide-page, .vue.solo-bilan, .vue.solo-parcours, .vue.solo-donnees { max-width: 640px; margin-left: auto; margin-right: auto; }
 }
+
+/* 29 déc : Pourquoi ces lumières : une carte par glissement, phrase surlignée puis 2e phrase dessous */
+.lum-rail { gap: 16px !important; padding: 2px 0 8px !important; position: relative; }
+.lum-carte { width: 100% !important; scroll-snap-align: start; scroll-snap-stop: always; }
+.lum-corps p { text-align: center !important; hyphens: none !important; }
+.lum-corps p.lum-l1 { font-size: 1.1rem; line-height: 1.5; }
+.lum-corps p.lum-l2 { margin-top: 8px; font-size: 1rem; font-weight: 300; }
+.lum-pts { display: flex; justify-content: center; gap: 5px; margin: 6px 0 2px; }
+.lum-pts i { width: 7px; height: 7px; border-radius: 99px; background: #dcebcb; transition: width .2s; }
+.lum-pts i.on { width: 18px; background: #9fc07f; }
+@media (min-width: 700px) { .lumieres-page { max-width: 480px; margin-left: auto; margin-right: auto; } }
