@@ -1531,3 +1531,12 @@ details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc
 .lum-pts i { width: 7px; height: 7px; border-radius: 99px; background: #dcebcb; transition: width .2s; }
 .lum-pts i.on { width: 18px; background: #9fc07f; }
 @media (min-width: 700px) { .lumieres-page { max-width: 480px; margin-left: auto; margin-right: auto; } }
+
+/* 29 déc : ordinateur, menu à GAUCHE (ne cache plus le logo) */
+@media screen and (min-width: 1000px) {
+  body { padding-left: 230px; padding-bottom: 40px; }
+  .tabbar { top: 120px; bottom: auto; left: 20px; right: auto; transform: none; width: 190px; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; border-radius: 26px; justify-content: flex-start; }
+  .tabbar a { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 18px; font-size: 1rem; }
+  main { padding-top: 28px; }
+  .topbar { padding-top: 6px !important; }
+}
