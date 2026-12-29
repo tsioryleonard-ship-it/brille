@@ -407,7 +407,7 @@
       defi.querySelectorAll('.jeu-bravo-bulle').forEach(x => x.remove());
       const m = document.createElement('div'); m.className = 'jeu-bravo-bulle'; m.setAttribute('role', 'status');
       m.textContent = BRAVOS[defi.dataset.p] || '✅ Fait en famille, bravo !';
-      const rang = b.parentNode; rang.parentNode.insertBefore(m, rang.nextSibling);
+      const rang = b.closest('.rang-c') || b.parentNode; rang.parentNode.insertBefore(m, rang.nextSibling);
       setTimeout(() => m.remove(), 4000);
     };
     b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { cb.click(); if (cb.checked) bravo(); });

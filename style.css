@@ -1228,3 +1228,22 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 .lum-age { text-align: center; }
 .lum-ico { justify-content: center; }
 .lum-corps b { text-align: center; }
+
+/* Accueil allégé, version C : « Fait en famille » + 2 petites icônes, carte gagnée en lien discret (29 déc. 2026) */
+.jour-simple .defi .rang-c { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; }
+.jour-simple .defi .rang-c .rang-fait { display: block; flex: 1; margin: 0; min-width: 0; }
+.jour-simple .defi .rang-c .rang-fait .jeu-defi { width: 100%; box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; font-size: .95rem; }
+.jour-simple .defi .rang-c .facons-btn, .jour-simple .defi .rang-c .pourquoi { flex: none; width: 46px; height: auto; margin: 0; padding: 0; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--puce) 22%, #fff); font-size: 1.05rem; cursor: pointer; display: grid; place-items: center; }
+.jour-simple .defi .rang-c .facons-btn[aria-expanded="true"], .jour-simple .defi .rang-c .pourquoi[aria-expanded="true"] { background: color-mix(in srgb, var(--puce) 45%, #fff); }
+.jour-simple .defi .facons-panneau { margin: 10px 0 0; }
+.jour-simple .defi .facons-panneau .pc-facons { margin: 0; }
+.jour-simple .defi .facons-panneau .pc-facons > summary { display: none; }
+.jour-simple .defi > .carte-a-gagner { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 8px auto 0; padding: 4px 8px; background: none; border: 0; box-shadow: none; font-size: .85rem; color: #6f6767; text-decoration: none; width: fit-content; }
+.jour-simple .defi > .carte-a-gagner .lib { display: none; }
+/* messages et liens plus discrets sous la carte */
+.jour-simple .semaine-simple .jmsg { display: none; }
+.jour-simple .rang-lien, .jour-simple .coup-pouce { background: none !important; border: 0 !important; box-shadow: none !important; min-height: 0; padding: 6px 8px; justify-content: center; text-align: center; font-size: .9rem; }
+.jour-simple .rang-lien i { display: inline; font-size: 1rem; width: auto; background: none; }
+.jour-simple .rang-lien em { display: none; }
+.jour-simple .rang-lien span { flex: none; }
+.jour-simple .rang-lien small { display: none; }

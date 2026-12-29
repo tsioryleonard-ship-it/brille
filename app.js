@@ -1382,17 +1382,20 @@
     return `<section class="vue jour-simple" style="--puce:${esc(couleur)}">
       <aside class="bienvenue-simple" aria-label="Bienvenue">
         <h1><span class="av-brille av-bienvenue" aria-label="Bienvenue">${[...'Bienvenue'].map((l, i) => `<b aria-hidden="true" style="--c:${['#f49f4c', '#a4c2e7', '#f5abaf', '#cbe1b6', '#b8aed7', '#a8dbeb'][i % 6]};--i:${i}">${l}</b>`).join('')}</span></h1>
-        <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
       <div class="defi defi-cadre" data-p="${esc(p.id)}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · ⏱ ${esc(g.duree)}</p>
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
         <p class="consigne">${esc(g.consigne)}</p>
-        <div class="rang-aide">${faconsHtml(g.facons || d.facons)}${OBJECTIFS[d.id] ? '<button type="button" class="pourquoi" aria-expanded="false">🎯 Pourquoi ?</button>' : ''}</div>
+        <div class="rang-c">
+          <div class="rang-fait"><label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> Fait en famille</label></div>
+          ${(g.facons || d.facons) ? '<button type="button" class="facons-btn" aria-expanded="false" aria-label="À chacun sa façon" title="À chacun sa façon">▶</button>' : ''}
+          ${OBJECTIFS[d.id] ? '<button type="button" class="pourquoi" aria-expanded="false" aria-label="Pourquoi ?" title="Pourquoi ?">🎯</button>' : ''}
+        </div>
+        <div class="facons-panneau" hidden>${faconsHtml(g.facons || d.facons, true)}</div>
         ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
-        <div class="rang-fait"><label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> Fait en famille</label>
-        <a class="carte-a-gagner" href="#/cartes" aria-live="polite">${carteDots(p, d)}</a></div>
+        <a class="carte-a-gagner" href="#/cartes" aria-live="polite">${carteDots(p, d)}</a>
       </div>
       <div class="semaine-simple">
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
@@ -1447,6 +1450,7 @@
       if (!(S.actif && S.actif.id === id)) choisirPetale(id);
       rendre();
     }));
+    const fb = $app.querySelector('.facons-btn'); if (fb) fb.addEventListener('click', () => { const pn = $app.querySelector('.facons-panneau'); if (!pn) return; pn.hidden = !pn.hidden; fb.setAttribute('aria-expanded', String(!pn.hidden)); });
     const bp = $app.querySelector('.pourquoi'); if (bp) bp.addEventListener('click', () => { const bu = $app.querySelector('.pourquoi-bulle'); if (!bu) return; bu.hidden = !bu.hidden; bp.setAttribute('aria-expanded', String(!bu.hidden)); });
     const c = $app.querySelector('#fait'); if (!c || !courantJour) return;
     const { d, i, auj, debut, nj } = courantJour;
