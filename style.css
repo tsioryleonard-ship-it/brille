@@ -928,16 +928,15 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
   .jour-simple .defi .defi-objectif p { font-size: 1.15rem; }
 }
 
-/* Défi du jour : fond blanc, cadre de la couleur du pétale, un seul bandeau « Pour aller plus loin » (29 déc. 2026) */
+/* Défi du jour : fond blanc, cadre de la couleur du pétale ; « À chacun sa façon » ouvert d'office, « Pour quoi faire ? » replié, tous deux pliables (29 déc. 2026) */
 .jour-simple .defi.defi-cadre { background: #fff; border: 2px solid var(--puce); border-top: 10px solid var(--puce); box-shadow: none; }
 .jour-simple .defi.defi-cadre .etiquette { background: color-mix(in srgb, var(--puce) 30%, #fff); }
 .jour-simple .defi.defi-cadre .carte-a-gagner { background: color-mix(in srgb, var(--puce) 30%, #fff); }
-.jour-simple .defi .plus-loin { text-align: left; background: color-mix(in srgb, var(--puce) 22%, #fff); border: 0; border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
-.jour-simple .defi .plus-loin summary { text-align: center; font-weight: 700; }
-.jour-simple .defi .plus-loin .pl-titre { margin: 12px 0 4px; font-weight: 700; text-align: center; }
-.jour-simple .defi .plus-loin .pl-texte { margin: 0 0 6px; text-align: justify; hyphens: auto; line-height: 1.5; }
-.jour-simple .defi .plus-loin ul { margin: 4px 0 2px; }
+.jour-simple .defi .pc-facons { text-align: left; background: color-mix(in srgb, var(--puce) 22%, #fff); border: 0; border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
+.jour-simple .defi .pc-facons summary { text-align: center; font-weight: 700; }
+.jour-simple .defi .defi-objectif p { margin: 8px 0 0; text-align: justify; hyphens: auto; line-height: 1.5; font-size: .95rem; }
+.jour-simple .defi .pc-facons ul { margin: 6px 0 2px; }
 @media screen and (min-width: 700px) {
-  .jour-simple .defi .plus-loin { padding: 14px 24px; }
-  .jour-simple .defi .plus-loin .pl-texte, .jour-simple .defi .plus-loin li { font-size: 1.15rem; }
+  .jour-simple .defi .pc-facons { padding: 14px 24px; }
+  .jour-simple .defi .pc-facons li, .jour-simple .defi .defi-objectif p { font-size: 1.15rem; }
 }

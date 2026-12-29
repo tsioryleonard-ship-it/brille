@@ -885,7 +885,7 @@
   const carteMsg = id => { const m = CARTE_MSG[id] || {}; const a = agesDistincts().length > 1 ? 'f' : ageFamille(); return { phrase: m.phrase || '', texte: m[a] || m.e || '' }; };
 
   /* « À chacun sa façon » : une ligne par tranche d'âge pour la mission de la semaine (champ facultatif `facons` des parcours) */
-  const faconsHtml = f => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k, 26).replace('alt=""', 'alt="' + esc(t) + '" title="' + esc(t) + '"')}${n.length ? '<b>' + esc(jointNoms(n)) + '</b> : ' : ''}${esc(f[k])}${k === 't' || k === 'p' ? `<button type="button" class="facon-ecouter" data-lire="${esc((n.length ? jointNoms(n) + '. ' : '') + f[k])}" aria-label="Écouter ce texte${n.length ? ' pour ' + esc(jointNoms(n)) : ''}">🔊 Écouter</button>` : ''}</li>`; }).join('')}</ul></details>`; };
+  const faconsHtml = (f, ouvert) => { if (!f) return ''; const pres = agesDistincts(), l = AGES.filter(([k]) => f[k] && (!pres.length || pres.includes(k))); const pa = f.pa ? `<li><b>Parents</b> : ${esc(f.pa)}</li>` : ''; return `<details class="pc-facons"${ouvert ? ' open' : ''}><summary>À chacun sa façon</summary><ul>${pa}${l.map(([k, t]) => { const n = prenomsParAge(k); return `<li>${icoAge(k, 26).replace('alt=""', 'alt="' + esc(t) + '" title="' + esc(t) + '"')}${n.length ? '<b>' + esc(jointNoms(n)) + '</b> : ' : ''}${esc(f[k])}${k === 't' || k === 'p' ? `<button type="button" class="facon-ecouter" data-lire="${esc((n.length ? jointNoms(n) + '. ' : '') + f[k])}" aria-label="Écouter ce texte${n.length ? ' pour ' + esc(jointNoms(n)) : ''}">🔊 Écouter</button>` : ''}</li>`; }).join('')}</ul></details>`; };
 
   /* ---------- Impression : carte souvenir et fleur à collectionner (A4) ---------- */
   const NS = 'http://www.w3.org/2000/svg';
@@ -1341,7 +1341,8 @@
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
         <p class="consigne">${esc(g.consigne)}</p>
-        ${plusLoinHtml(d, g.facons || d.facons)}
+        ${faconsHtml(g.facons || d.facons, true)}
+        ${objectifHtml(d)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
         <p class="carte-a-gagner" style="display:table;margin:12px auto 0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
       </div>
@@ -1393,12 +1394,6 @@
  "briller-5": "Pour reconnaître ses qualités et savoir les nommer."
 };
   const objectifHtml = d => OBJECTIFS[d.id] ? `<details class="pc-facons defi-objectif"><summary>🎯 Pour quoi faire ?</summary><p>${esc(OBJECTIFS[d.id])}</p></details>` : '';
-  /* « Pour aller plus loin » : un seul bandeau qui réunit le but du défi et « À chacun sa façon » */
-  const plusLoinHtml = (d, f) => {
-    const ob = OBJECTIFS[d.id], fa = faconsHtml(f); if (!ob && !fa) return '';
-    const interne = fa.replace('<details class="pc-facons"><summary>À chacun sa façon</summary>', '<p class="pl-titre">👨‍👩‍👧 À chacun sa façon</p>').replace(/<\/details>$/, '');
-    return `<details class="pc-facons plus-loin"><summary>💡 Pour aller plus loin</summary>${ob ? `<p class="pl-titre">🎯 Pour quoi faire ?</p><p class="pl-texte">${esc(ob)}</p>` : ''}${interne}</details>`;
-  };
   function lierSemaine() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
