@@ -388,10 +388,18 @@
   function ameliorerSemaine() {
     const defi = app.querySelector('.defi'), cb = document.getElementById('fait'); if (!defi || !cb || defi.querySelector('.jeu-defi')) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn plein jeu-defi';
-    const maj = () => { b.innerHTML = cb.checked ? (BRAVOS[defi.dataset.p] || '✅ Fait en famille, bravo !') : 'On l\'a fait ✨'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
-    b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { cb.click(); });
+    const maj = () => { b.innerHTML = cb.checked ? '✓ Fait en famille' : '✨ Fait en famille'; b.classList.toggle('fait', cb.checked); b.setAttribute('aria-pressed', cb.checked); };
+    /* Le bravo du pétale s'affiche 4 secondes en petite bulle, puis disparaît */
+    const bravo = () => {
+      defi.querySelectorAll('.jeu-bravo-bulle').forEach(x => x.remove());
+      const m = document.createElement('div'); m.className = 'jeu-bravo-bulle'; m.setAttribute('role', 'status');
+      m.textContent = BRAVOS[defi.dataset.p] || '✅ Fait en famille, bravo !';
+      const rang = b.parentNode; rang.parentNode.insertBefore(m, rang.nextSibling);
+      setTimeout(() => m.remove(), 4000);
+    };
+    b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { cb.click(); if (cb.checked) bravo(); });
     cb.addEventListener('change', maj); maj();
-    defi.insertBefore(b, defi.querySelector('.coche'));
+    const co = defi.querySelector('.coche'); co.parentNode.insertBefore(b, co);
   }
 
   /* ---------- Évènements : cases, visages, bilans, pétales ---------- */
