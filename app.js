@@ -1337,15 +1337,14 @@
         <p class="lien-fort"><span>Le <em>lien</em> avant tout</span></p>
       </aside>
       <div class="defi" data-p="${esc(p.id)}" style="background:${couleur}">
-        <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
+        <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · ⏱ ${esc(g.duree)}</p>
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
         <h2>${esc(g.titre)}</h2>
-        <p class="jour-duree" style="margin:-4px 0 12px;font-size:.82rem;opacity:.75;text-align:center">⏱ ${esc(g.duree)}</p>
-        ${objectifHtml(d)}
-        <p class="carte-a-gagner" style="display:table;margin:0 auto 12px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
         <p class="consigne">${esc(g.consigne)}</p>
+        ${objectifHtml(d)}
         ${faconsHtml(g.facons || d.facons)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
+        <p class="carte-a-gagner" style="display:table;margin:12px auto 0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
       </div>
       <div class="semaine-simple">
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
@@ -1394,7 +1393,7 @@
  "briller-4": "Pour prendre confiance avant un moment difficile : le corps aide la tête à se sentir fort.",
  "briller-5": "Pour reconnaître ses qualités et savoir les nommer."
 };
-  const objectifHtml = d => OBJECTIFS[d.id] ? `<p class="defi-objectif"><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : '';
+  const objectifHtml = d => OBJECTIFS[d.id] ? `<details class="pc-facons defi-objectif"><summary>🎯 Pour quoi faire ?</summary><p>${esc(OBJECTIFS[d.id])}</p></details>` : '';
   function lierSemaine() {
     $app.querySelectorAll('.choix-p').forEach(b => b.addEventListener('click', () => {
       const S = charger(), id = b.dataset.petale;
