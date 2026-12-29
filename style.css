@@ -1486,3 +1486,17 @@ details.carte.parcours-c { background: #fff !important; border: 2px solid var(--
 /* 29 déc : phrase du bilan, texte léger + mots-clés surlignés */
 .bq .bq-c { font-size: 1.05rem; font-weight: 300 !important; line-height: 1.6; text-align: left !important; hyphens: none !important; margin: 0; color: #2E2A2A; }
 .bq mark.bq-mot { background: linear-gradient(transparent 50%, #cfe3b8 50%); color: inherit; font-weight: 700; padding: 0 2px; }
+
+/* 29 déc : bilan aux couleurs du pétale concerné (--puce) */
+details#bilan.carte, .vue.solo-bilan #bilan { border: 2px solid var(--puce, #9fc07f) !important; }
+.bloc-bilan { background: color-mix(in srgb, var(--puce, #9fc07f) 18%, #fff) !important; }
+.bloc-bilan .echelle button, .bloc-bilan .rang, .bloc-bilan textarea, .bloc-bilan .stepper input, .bloc-bilan .stepper button { border-color: var(--puce, #9fc07f) !important; }
+.bloc-bilan .echelle button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--puce, #9fc07f) 55%, #2E2A2A) !important; box-shadow: 0 0 0 2px var(--puce, #9fc07f); }
+.bloc-bilan .etiquette { background: #fff; }
+.bloc-bilan .btn.discret.petit-btn, .bloc-bilan #p2-ajouter { background: #fff !important; border: 2px dashed var(--puce, #9fc07f) !important; box-shadow: none; }
+.bil-pill { background: color-mix(in srgb, var(--puce, #9fc07f) 30%, #fff) !important; color: #2E2A2A !important; }
+.bil-pill.on { background: var(--puce, #9fc07f) !important; color: #2E2A2A !important; }
+#enregistrer.btn.plein { background: var(--puce, #9fc07f) !important; color: #2E2A2A !important; }
+.micro { border-color: var(--puce, #9fc07f) !important; }
+.bq mark.bq-mot { background: linear-gradient(transparent 50%, color-mix(in srgb, var(--puce, #9fc07f) 70%, #fff) 50%) !important; }
+.bq .bq-intro { color: #8a8590; }
