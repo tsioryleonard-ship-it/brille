@@ -931,7 +931,6 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
 /* Défi du jour : fond blanc, cadre de la couleur du pétale ; « À chacun sa façon » ouvert d'office, « Pour quoi faire ? » replié, tous deux pliables (29 déc. 2026) */
 .jour-simple .defi.defi-cadre { background: #fff; border: 2px solid var(--puce); border-top: 10px solid var(--puce); box-shadow: none; }
 .jour-simple .defi.defi-cadre .etiquette { background: color-mix(in srgb, var(--puce) 30%, #fff); }
-.jour-simple .defi.defi-cadre .carte-a-gagner { background: color-mix(in srgb, var(--puce) 30%, #fff); }
 .jour-simple .defi .pc-facons { text-align: left; background: color-mix(in srgb, var(--puce) 22%, #fff); border: 0; border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
 .jour-simple .defi .pc-facons summary { text-align: center; font-weight: 700; }
 .jour-simple .defi .defi-objectif p { margin: 8px 0 0; text-align: justify; hyphens: auto; line-height: 1.5; font-size: .95rem; }
@@ -940,3 +939,21 @@ textarea, textarea.champ, .vue textarea { font-weight: 400 !important; }
   .jour-simple .defi .pc-facons { padding: 14px 24px; }
   .jour-simple .defi .pc-facons li, .jour-simple .defi .defi-objectif p { font-size: 1.15rem; }
 }
+
+/* Option 2 : bulle 🎯 près du titre, carte à gagner en petits ronds, et semaines passées (29 déc. 2026) */
+.jour-simple .defi .pourquoi { width: 30px; height: 30px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; font-size: .9rem; vertical-align: middle; cursor: pointer; background: color-mix(in srgb, var(--puce) 28%, #fff); }
+.jour-simple .defi .pourquoi-bulle { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--puce) 22%, #fff); text-align: justify; hyphens: auto; line-height: 1.5; font-size: .95rem; }
+.jour-simple .defi .pourquoi-bulle[hidden] { display: none; }
+.jour-simple .defi .carte-a-gagner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 0; background: none; font-size: .85rem; font-weight: 700; text-align: center; }
+.carte-a-gagner .pts { display: inline-flex; gap: 5px; }
+.carte-a-gagner .pt { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--puce); background: #fff; }
+.carte-a-gagner .pt.plein { background: var(--puce); }
+.carte-a-gagner .lib { opacity: .75; font-weight: 600; }
+a.coll-carte.gagnee { text-decoration: none; color: inherit; cursor: pointer; }
+.coll-carte .revoir { display: block; margin-top: 2px; font-size: .68rem; font-weight: 700; opacity: .7; }
+.passee-jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 14px 0 8px; padding: 10px 6px; border-radius: 14px; background: color-mix(in srgb, var(--puce) 22%, #fff); }
+.passee-jours .pj { text-align: center; font-size: 1.1rem; }
+.passee-jours .pj small { display: block; font-size: .66rem; font-weight: 700; }
+.passee-bilan { margin: 0 0 8px; font-weight: 700; text-align: center; }
+.passee-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.jour-simple.passee { min-height: 0; }

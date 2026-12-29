@@ -1292,6 +1292,8 @@
   }
   let courantJour = null;
   const texteCarte = (p, d) => { const nb = nbJoursFaits(d); return dessinCarte(p, d) + (nb >= SEUIL_CARTE ? ' Carte gagnée !' : ` Carte à gagner · ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}`); };
+  /* Carte à gagner : 5 petits ronds qui se remplissent, au lieu d'une pastille de texte */
+  const carteDots = (p, d) => { const nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE; return `<span aria-hidden="true">${dessinCarte(p, d)}</span> ` + (ok ? '<b>Carte gagnée !</b>' : `<span aria-hidden="true" class="pts">${[...Array(SEUIL_CARTE)].map((_, k) => `<i class="pt${k < nb ? ' plein' : ''}"></i>`).join('')}</span> <span class="lib" aria-hidden="true">carte à gagner</span><span class="sr">Carte à gagner : ${nb} jour${nb > 1 ? 's' : ''} sur ${SEUIL_CARTE}</span>`); };
   function vueSemaine(param, jr) {
     const A = petaleActif(); if (!A) return vueChoixPetale();
     const { p, debut } = A, L = defisDe(p), n = L.length; if (!n) return vueIntrouvable();
@@ -1339,12 +1341,12 @@
       <div class="defi defi-cadre" data-p="${esc(p.id)}">
         <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)} · ⏱ ${esc(g.duree)}</p>
         ${i === auj ? '' : `<span class="etiquette">${etiquette}</span>`}
-        <h2>${esc(g.titre)}</h2>
+        <h2>${esc(g.titre)}${OBJECTIFS[d.id] ? ' <button type="button" class="pourquoi" aria-expanded="false" aria-label="Pour quoi faire ?">🎯</button>' : ''}</h2>
+        ${OBJECTIFS[d.id] ? `<p class="pourquoi-bulle" hidden><b>🎯 Pour quoi faire ?</b> ${esc(OBJECTIFS[d.id])}</p>` : ''}
         <p class="consigne">${esc(g.consigne)}</p>
         ${faconsHtml(g.facons || d.facons, true)}
-        ${objectifHtml(d)}
         <label class="coche"><input type="checkbox" id="fait" data-cle="${esc(cleJour(d, i))}" ${fait ? 'checked' : ''}> On l'a fait</label>
-        <p class="carte-a-gagner" style="display:table;margin:12px auto 0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem;text-align:center" aria-live="polite">${texteCarte(p, d)}</p>
+        <p class="carte-a-gagner" aria-live="polite">${carteDots(p, d)}</p>
       </div>
       <div class="semaine-simple">
         <div class="jpuces" role="group" aria-label="Les 7 jours de la semaine">${pucesSemaine(d, i, auj, debut, nj)}</div>
@@ -1400,13 +1402,14 @@
       if (!(S.actif && S.actif.id === id)) choisirPetale(id);
       rendre();
     }));
+    const bp = $app.querySelector('.pourquoi'); if (bp) bp.addEventListener('click', () => { const bu = $app.querySelector('.pourquoi-bulle'); if (!bu) return; bu.hidden = !bu.hidden; bp.setAttribute('aria-expanded', String(!bu.hidden)); });
     const c = $app.querySelector('#fait'); if (!c || !courantJour) return;
     const { d, i, auj, debut, nj } = courantJour;
     c.addEventListener('change', () => {
       const S = charger(), cle = cleJour(d, i); if (c.checked) S.defisFaits[cle] = iso(new Date()); else delete S.defisFaits[cle]; sauver();
       const bande = $app.querySelector('.jpuces'); if (bande) bande.innerHTML = pucesSemaine(d, i, auj, debut, nj);
       const m = $app.querySelector('.jmsg'); if (m) m.textContent = messageSemaine(nbJoursFaits(d));
-      const g = $app.querySelector('.carte-a-gagner'), A = petaleActif(); if (g && A) g.textContent = texteCarte(A.p, d);
+      const g = $app.querySelector('.carte-a-gagner'), A = petaleActif(); if (g && A) g.innerHTML = carteDots(A.p, d);
     });
   }
 
@@ -1550,7 +1553,7 @@
     if (!impression && A && A.p.id === p.id && L.length) cours = Math.floor(Math.max(0, Math.round((jour(new Date()) - new Date(A.debut + 'T00:00:00')) / 864e5)) / 7) % L.length;
     const colle = L.slice(0, 5).map((x, n) => {
       const nb = nbJoursFaits(x), [a, b] = pos[n];
-      if (nb >= SEUIL_CARTE) return `<g class="tresor-colle" style="--i:${n}">${autocollantCarte(p, x, nb).replace('<svg ', `<svg x="${a}" y="${b}" width="58" height="68" `)}</g>`;
+      if (nb >= SEUIL_CARTE) { const g = `<g class="tresor-colle" style="--i:${n}">${autocollantCarte(p, x, nb).replace('<svg ', `<svg x="${a}" y="${b}" width="58" height="68" `)}</g>`; return impression ? g : `<a href="#/passee/${esc(p.id)}/${n}" aria-label="Revoir la semaine : ${esc(x.titre)}">${g}</a>`; }
       return n === cours ? `<rect x="${a - 2}" y="${b - 2}" width="62" height="72" rx="10" fill="none" stroke="#e0707a" stroke-width="1.6"/><text x="${a + 29}" y="${b + 65}" text-anchor="middle" font-size="4" fill="#c2485a">Cette semaine</text>` : '';
     }).join('');
     return htmlTresor(p).replace('class="impr-feuille"', impression ? 'class="impr-feuille"' : 'class="tresor-ecran"').replaceAll('>Colle ta carte ici<', '><').replace('</svg></section>', colle + '</svg></section>');
@@ -1576,8 +1579,8 @@
     const blocs = ouverts.map(p => {
       const liste = p.defis.slice().sort((a, b) => a.id.localeCompare(b.id)), ok = liste.filter(x => nbJoursFaits(x) >= SEUIL_CARTE).length;
       return `<div class="coll-petale" style="--c:${p.couleur}"><h2><img src="p-${p.id}.png" alt="" width="32" height="32"> ${esc(p.titre)} <small>${ok}/${liste.length}</small></h2>
-        <div class="coll-cartes">${liste.map(x => { const o = nbJoursFaits(x) >= SEUIL_CARTE; return o
-          ? `<div class="coll-carte gagnee"><span aria-hidden="true">${dessinCarte(p, x)}</span><b>${esc(x.titre)}</b></div>`
+        <div class="coll-cartes">${liste.map((x, n) => { const o = nbJoursFaits(x) >= SEUIL_CARTE; return o
+          ? `<a class="coll-carte gagnee" href="#/passee/${esc(p.id)}/${n}"><span aria-hidden="true">${dessinCarte(p, x)}</span><b>${esc(x.titre)}</b><small class="revoir">Revoir</small></a>`
           : `<div class="coll-carte" aria-label="Carte à gagner"><span aria-hidden="true">🔒</span><b>?</b></div>`; }).join('')}</div>${coffreTresor(p, ok, liste.length)}</div>`;
     }).join('');
     return `<section class="vue">
@@ -1586,6 +1589,34 @@
       ${blocs}
       ${gagnees ? '<button type="button" class="btn plein" id="cartes-impr">🖨️ Imprimer mes cartes</button>' : ''}
       <a class="btn discret cartes-retour" href="#/">← Retour à aujourd'hui</a>
+    </section>`;
+  }
+  /* ----- Une semaine passée : on y revient en touchant une carte gagnée ----- */
+  function vuePassee(pid, idx) {
+    const p = D.petales.find(q => q.id === pid && q.ouvert); if (!p) return vueIntrouvable();
+    const L = defisDe(p), i0 = Math.min(Math.max(Number(idx) || 0, 0), L.length - 1), d = L[i0]; if (!d) return vueIntrouvable();
+    const F = charger().defisFaits || {}, nb = nbJoursFaits(d), ok = nb >= SEUIL_CARTE;
+    const dates = []; for (let k = 0; k < 7; k++) if (F[cleJour(d, k)]) dates.push(F[cleJour(d, k)]); dates.sort();
+    const quand = dates.length ? (dates[0] === dates[dates.length - 1] ? `le ${dateCourte(dates[0])}` : `du ${dateCourte(dates[0])} au ${dateCourte(dates[dates.length - 1])}`) : '';
+    const jours = [0, 1, 2, 3, 4, 5, 6].map(k => { const v = F[cleJour(d, k)]; return `<div class="pj${v ? ' fait' : ''}"><span aria-hidden="true">${v ? '✨' : '○'}</span><small>${v ? dateCourte(v) : 'Jour ' + (k + 1)}</small></div>`; }).join('');
+    const gagnees = L.map((x, n) => ({ x, n })).filter(o => nbJoursFaits(o.x) >= SEUIL_CARTE);
+    const prec = gagnees.filter(o => o.n < i0).pop(), suiv = gagnees.find(o => o.n > i0);
+    return `<section class="vue jour-simple passee" style="--puce:${esc(p.couleur)}">
+      <div class="defi defi-cadre" data-p="${esc(p.id)}">
+        <p class="jour-petale haut"><img src="p-${esc(p.id)}.png" alt="" width="28" height="28"> ${esc(p.titre)}</p>
+        <span class="etiquette">${ok ? '🃏 Carte gagnée' : 'Semaine non terminée'}${quand ? ' · ' + quand : ''}</span>
+        <h2>${esc(d.titre)}</h2>
+        <p class="consigne">${esc(d.consigne)}</p>
+        <div class="passee-jours" role="group" aria-label="Les jours vécus">${jours}</div>
+        <p class="passee-bilan">${nb} jour${nb > 1 ? 's' : ''} vécu${nb > 1 ? 's' : ''} sur 7 👏</p>
+        ${faconsHtml(d.facons)}
+        ${objectifHtml(d)}
+        <div class="passee-nav">
+          ${prec ? `<a class="btn discret" href="#/passee/${esc(p.id)}/${prec.n}">← Carte précédente</a>` : ''}
+          <a class="btn discret" href="#/cartes">Ma collection</a>
+          ${suiv ? `<a class="btn discret" href="#/passee/${esc(p.id)}/${suiv.n}">Carte suivante →</a>` : ''}
+        </div>
+      </div>
     </section>`;
   }
   function lierCartes() { $app.querySelectorAll('.tresor-impr').forEach(t => t.addEventListener('click', () => ouvrirImpression(t.dataset.type, t.dataset.id, t.dataset.petale ? { petale: t.dataset.id } : undefined))); const b = $app.querySelector('#cartes-impr'); if (b) b.addEventListener('click', () => { const o = D.petales.find(q => q.ouvert); if (o) ouvrirImpression('stickers', o.id); }); }
@@ -2216,6 +2247,7 @@ ul.puces-enfants .age-pick{grid-column:1/-1}
     else if (r === 'petale') { html = vuePetale(param); tab = 'fleur'; apres = () => lierPetale(param); titre = `${petale(param)?.titre || 'Pétale'} · Étincelle`; }
     else if (r === 'semaine' || r === 'defi') { html = vueSemaine(param); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
     else if (r === 'jour') { const jr = Number(param); html = vueSemaine('', Number.isInteger(jr) ? jr : undefined); tab = 'semaine'; apres = lierSemaine; titre = 'Aujourd\'hui · Étincelle'; }
+    else if (r === 'passee') { html = vuePassee(param, sec); tab = 'semaine'; titre = 'Ma collection · Étincelle'; }
     else if (r === 'cartes') { html = vueCartes(); tab = 'semaine'; apres = lierCartes; titre = 'Ma collection · Étincelle'; }
     else if (r === 'gestion') { html = vueGestion(); tab = 'plus'; apres = lierGestion; titre = 'Gérer les familles · Étincelle'; }
     else if (r === 'acces') { html = achatActif() ? htmlAchat('fleur') : vueIntrouvable(); tab = 'plus'; apres = () => { if (achatActif()) lierAchat('fleur'); }; titre = 'Obtenir un accès · Étincelle'; }
