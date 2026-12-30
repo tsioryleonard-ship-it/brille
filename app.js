@@ -716,7 +716,8 @@
     const actP = bilansDe(id, 'parent').find(b => b.w === sem), actE = bilansDe(id, 'enfant').find(b => b.w === sem);
     const e = p.ensemble;
     const fait = !!charger().ensembleFaits[id];
-    const notes = bilansDe(id, 'parent').filter(b => b.n).slice(-3).reverse().map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
+    const notesTous = (() => { const m = new Map(); [...bilansDe(id, 'parent'), ...bilansDe(id, 'enfant')].forEach(b => { if (b.n && b.d && !m.has(b.d + '|' + b.n)) m.set(b.d + '|' + b.n, b); }); return [...m.values()].sort((a, b) => b.d.localeCompare(a.d)); })();
+    const notes = notesTous.map(b => `<li><time>${dateCourte(b.d)}</time>${esc(b.n)}</li>`).join('');
     return `<section class="vue${secDemandee === 'bilan' ? ' solo-bilan' : secDemandee === 'parcours' ? ' solo-parcours' : ''}" style="--puce:${p.couleur}">
       ${secDemandee === 'bilan' ? '<a class="retour" href="#/semaine">← Aujourd\'hui</a>' : secDemandee === 'parcours' ? '<a class="retour" href="#/plus">← Plus</a>' : '<a class="retour" href="#/fleur">← Notre fleur</a>'}
       <div class="grille2"><div>
@@ -742,7 +743,7 @@
       </div><div>
       ${secDemandee !== 'bilan' ? '' : `<details class="carte" id="bilan" data-sec="bilan"${ouv(id, 'bilan')}>
         <summary>${titreBilan()}</summary>
-        <div class="bil-pas" role="group" aria-label="Étapes du bilan"><button type="button" class="bil-pill on" data-go="1">1 · Les visages</button><span aria-hidden="true">›</span><button type="button" class="bil-pill" data-go="2">2 · Un mot</button></div>
+        <div class="bil-pas" role="group" aria-label="Étapes du bilan"><button type="button" class="bil-pill on" data-go="1">1 · Les visages</button><span aria-hidden="true">›</span><button type="button" class="bil-pill" data-go="2">2 · Un mot</button><span aria-hidden="true">›</span><button type="button" class="bil-pill" data-go="3">3 · Nos mots</button></div>
         <div class="bil-etape" data-e="1">
           ${bilanBloc('parent', p, actP)}
           ${bilanBloc('enfant', p, actE)}
@@ -761,8 +762,14 @@
         <p class="ok" id="retour-ok" role="status"></p>
         ${graphique(id, 'parent', 'Mon évolution')}
         ${graphique(id, 'enfant', 'Son évolution')}
-        ${notes ? `<ul class="liste-notes">${notes}</ul>` : ''}
+        <button type="button" class="btn bil-suiv" data-go="3">Suivant : nos comptes rendus ›</button>
           <button type="button" class="bil-retour" data-go="1">‹ Revenir aux visages</button>
+        </div>
+        <div class="bil-etape" data-e="3" hidden>
+          <h3 style="margin:6px 0 4px">Nos comptes rendus</h3>
+          <p class="petit" style="margin:0 0 8px">${notesTous.length ? 'Tous vos mots, semaine après semaine' + (notesTous.length > 1 ? ' (' + notesTous.length + ')' : '') + '.' : 'Vos mots s\'afficheront ici, semaine après semaine.'}</p>
+          ${notes ? `<ul class="liste-notes liste-notes-tous">${notes}</ul>` : ''}
+          <button type="button" class="bil-retour" data-go="2">‹ Revenir au mot</button>
         </div>
       </details>`}
 

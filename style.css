@@ -1588,3 +1588,10 @@ details.carte.carte-soutien + details.carte, .grille-cartes + details.carte { ma
   main { display: flex; flex-direction: column; min-height: calc(100vh - 210px); min-height: calc(100dvh - 210px); }
   main > .vue, main > section { margin-top: auto !important; margin-bottom: auto !important; width: 100%; }
 }
+
+/* 30 déc : bilan en 3 étapes, la 3e = tous les comptes rendus */
+.liste-notes-tous { max-height: none; }
+.liste-notes-tous li { padding: 10px 14px; line-height: 1.5; }
+.liste-notes-tous time { display: inline-block; font-weight: 700; margin-right: 8px; color: #2E2A2A; }
+.bil-pill { font-size: .75rem; padding: 6px 9px; }
+.bil-pas { flex-wrap: wrap; }
