@@ -1641,3 +1641,10 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
 
 /* 30 déc : intro des lumières = 2 lignes, centrée, un peu plus petite */
 .lumieres-page .lum-intro { text-align: center !important; font-size: clamp(.8rem, calc((100vw - 40px) / 20), 1rem); line-height: 1.4; text-wrap: balance; margin-left: auto; margin-right: auto; }
+
+/* 30 déc : archives — les bilans = les visages choisis (plus de « Bilan de la semaine ») */
+.arch-vis { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.arch-vis em { font-style: normal; font-size: .72rem; font-weight: 300; color: #9a949c; margin-left: 4px; }
+.arch-vis em:first-child { margin-left: 0; }
+.arch-vis-i { display: inline-block; width: 26px; height: 26px; }
+.arch-vis-i svg { width: 100%; height: 100%; display: block; }

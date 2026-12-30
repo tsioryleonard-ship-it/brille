@@ -1783,14 +1783,24 @@
   window.etincelleArchiver = id => { try { const o = lireArch(), a = archivePetale(id); a.auto = iso(new Date()); o[id] = a; localStorage.setItem(CLE_ARCH, JSON.stringify(o)); return true; } catch { return false; } };
   function lignesArchive(a) {
     const L = [];
-    const note = (b, qui) => { if (b.d) L.push({ d: b.d, t: '📊 Bilan ' + qui + ' de la semaine' }); if (b.n && b.d) L.push({ d: b.d, t: '✏️ ' + b.n, mot: 1 }); };
-    (a.bilans || []).forEach(b => note(b, 'parent')); (a.enfant || []).forEach(b => note(b, 'enfant'));
+    const mot = b => { if (b.n && b.d) L.push({ d: b.d, t: '✏️ ' + b.n, mot: 1 }); };
+    const faces = l => l.filter(x => x >= 1 && x <= 5).map(x => `<i class="arch-vis-i" title="${esc(VISAGES[x - 1].t)}">${visage(x - 1)}</i>`).join('');
+    const sem = new Map();
+    (a.bilans || []).forEach(b => { const o = sem.get(b.w) || {}; o.p = b; sem.set(b.w, o); mot(b); });
+    (a.enfant || []).forEach(b => { const o = sem.get(b.w) || {}; o.e = b; sem.set(b.w, o); mot(b); });
+    sem.forEach(o => {
+      const d = (o.p && o.p.d) || (o.e && o.e.d); if (!d) return;
+      const fp = o.p ? faces([o.p.s, o.p.s2]) : '';
+      const ve = o.e ? ((o.e.v || []).slice(0, o.e.k || (o.e.v || []).length)) : [];
+      const fe = o.e ? faces(ve.some(x => x) ? ve : [o.e.s]) : '';
+      if (fp || fe) L.push({ d, h: `<span class="arch-vis">${fp ? `<em>Parent</em>${fp}` : ''}${fe ? `<em>Enfants</em>${fe}` : ''}</span>` });
+    });
     Object.keys(a.defisFaits || {}).forEach(k => { const d = a.defisFaits[k]; if (/^\d{4}-/.test(d)) L.push({ d, t: '✅ Défi fait' + (String(k).indexOf('@') > 0 ? ' (jour ' + (Number(String(k).split('@')[1]) + 1) + ')' : '') }); });
     if (a.ensembleFait && /^\d{4}-/.test(a.ensembleFait)) L.push({ d: a.ensembleFait, t: '👨‍👩‍👧 Moment ensemble vécu' });
     const j = a.jeu || {};
     if (/^\d{4}-/.test(j.cartes || '')) L.push({ d: j.cartes, t: '🃏 Carte collectionnée' });
     if (/^\d{4}-/.test(j.medailles || '')) L.push({ d: j.medailles, t: '🏅 Mois vécu ensemble' });
-    const vus = new Set(); return L.filter(x => { const k = x.d + x.t; if (vus.has(k)) return false; vus.add(k); return true; }).sort((x, y) => y.d.localeCompare(x.d));
+    const vus = new Set(); return L.filter(x => { const k = x.d + (x.t || x.h); if (vus.has(k)) return false; vus.add(k); return true; }).sort((x, y) => y.d.localeCompare(x.d));
   }
   const archiveVide = a => !lignesArchive(a).length && !a.debut;
   function vueArchives() {
@@ -1800,7 +1810,7 @@
       const nb = (a.bilans || []).length + (a.enfant || []).length, nd = Object.keys(a.defisFaits || {}).length;
       const auto = (lireArch()[p.id] || {}).auto;
       return `<details class="arch-petale"${ouvrir && ouvrir.replace(/-\d+$/, '') === p.id ? ' open' : ''} style="--puce:${esc(p.couleur)}"><summary><img src="p-${p.id}.png" alt="" width="34" height="34"><span><b>${esc(p.titre)}</b><small>${deb ? 'Du ' + dateLongue(deb) : ''}${fin && fin !== deb ? ' au ' + dateLongue(fin) : ''} · ${nd} défi${nd > 1 ? 's' : ''} · ${nb} bilan${nb > 1 ? 's' : ''}</small></span></summary>
-        ${auto ? `<p class="arch-auto">✅ Rangé automatiquement le ${dateLongue(auto)}</p>` : ''}<ul class="arch-liste">${L.map(x => `<li${x.mot ? ' class="arch-mot"' : ''}><time>${dateCourte(x.d)}</time><span>${esc(x.t)}</span></li>`).join('') || '<li><span>Pétale commencé.</span></li>'}</ul>
+        ${auto ? `<p class="arch-auto">✅ Rangé automatiquement le ${dateLongue(auto)}</p>` : ''}<ul class="arch-liste">${L.map(x => `<li${x.mot ? ' class="arch-mot"' : ''}><time>${dateCourte(x.d)}</time><span>${x.h || esc(x.t)}</span></li>`).join('') || '<li><span>Pétale commencé.</span></li>'}</ul>
         <button type="button" class="btn discret plein arch-sauv" data-id="${esc(p.id)}">💾 Sauvegarder ce pétale</button></details>`;
     }).join('');
     return `<details class="carte carte-archives"${ouvrir ? ' open' : ''}><summary>📚 Mes archives</summary>
