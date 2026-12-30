@@ -35,7 +35,7 @@
   const niveauDe = pts => { let k = 0; NIVEAUX.forEach((x, i) => { if (pts >= x.p) k = i; }); return k; };
 
   const BADGES = [
-    { id: 'bilan', b: 5, e: '💧', n: 'Premier bilan', ok: () => S.nBilans >= 1 },
+    { id: 'bilan', b: 5, e: '📝', n: 'Premier bilan', ok: () => S.nBilans >= 1 },
     { id: 'mission', b: 10, e: '🚀', n: 'Première mission', ok: () => S.nMissions >= 1 },
     { id: 'defi', b: 5, e: '🎯', n: 'Défi relevé', ok: () => S.nDefis >= 1 },
     { id: 'trois', b: 15, e: '🏅', n: '3 missions', ok: () => S.nMissions >= 3 },
@@ -158,7 +158,7 @@
   function pluie(couleurs, n) {
     if (calme) return;
     for (let i = 0; i < n; i++) {
-      const d = document.createElement('div'); d.className = 'jeu-goutte'; d.textContent = '💧';
+      const d = document.createElement('div'); d.className = 'jeu-goutte'; d.textContent = ['💛', '🧡', '💚', '✨'][i % 4];
       d.style.left = (8 + Math.random() * 84) + 'vw';
       document.body.appendChild(d);
       const an = d.animate([{ transform: 'translateY(-10vh)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: 'translateY(75vh)', opacity: .9 }],
@@ -543,7 +543,7 @@
         const ok = document.getElementById('retour-ok'), txt = ok ? ok.textContent : '';
         if (/enregistr/i.test(txt) && !/Choisissez/.test(txt)) {
           const id = idPetale(), k = id + '|' + lundi();
-          sfx('goutte'); pluie(null, 9); setTimeout(() => sfx('etincelle'), 500);
+          sfx('pop'); pluie(null, 9); setTimeout(() => sfx('etincelle'), 500);
           if (!S.bilans[k]) { S.bilans[k] = 1; S.nBilans++; gagner(3, en, 'mute'); }
         } else if (txt) { sfx('ferme'); }
       }, 60);
