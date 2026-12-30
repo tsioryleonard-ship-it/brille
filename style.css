@@ -1610,3 +1610,19 @@ details.carte.carte-soutien + details.carte, .grille-cartes + details.carte { ma
 .arch-sauv { border-color: var(--puce) !important; margin-top: 4px; }
 .arch-imp { margin-top: 12px; }
 .arch-auto { margin: 8px 0 0; font-size: .8rem; font-weight: 300; color: #4f7a35; text-align: left; }
+
+/* 30 déc : Mes archives = fond blanc + contour vert (comme « Besoin d'un soutien ? ») */
+details.carte.carte-archives { background: #fff !important; border: 2px solid #9fc07f !important; box-shadow: none !important; margin-top: 0 !important; margin-bottom: 14px !important; }
+
+/* 30 déc : Comment ça marche, version TÉLÉPHONE seulement (<700px) */
+@media (max-width: 699px) {
+  .aide-br { display: block; font-size: 0; line-height: 0; height: 0; }
+  .aide-carte b.aide-t0 { margin-top: 10px; }
+  .aide-pas:first-child .aide-carte { gap: 16px; }
+  .aide-pas:first-child .aide-visuel { height: 150px; }
+  .aide-pas:first-child .aide-visuel img { max-height: 150px; width: auto; }
+  .aide-carte b.aide-t1 { font-size: 1.05rem !important; }
+  .aide-carte b.aide-t2 { font-size: 1.1rem !important; }
+  .aide-carte b.aide-t2 .aide-nw { display: block; white-space: nowrap; font-size: 1.3rem; }
+  .aide-carte b.aide-t2 .aide-br { height: 4px; }
+}

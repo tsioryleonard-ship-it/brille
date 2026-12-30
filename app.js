@@ -508,11 +508,11 @@
   const PERIODES_AIDE = [['🌱', 'Pour commencer'], ['☀️', 'Chaque jour'], ['📅', 'Chaque semaine'], ['🏆', 'Au fil du mois']];
   const ETAPES_AIDE = [
     ['<img src="fleur-aide.png" alt="" width="110" height="112">', 'Je choisis mon pétale', '', 0],
-    ['✨', 'Chaque jour, un petit défi à relever !', '', 1],
-    ['🃏', '5J/7 : une carte à collectionner !', '', 1],
-    ['📝', 'Chaque semaine, on fait le bilan ensemble', '', 2],
-    ['<img src="centre.png" alt="" width="96" height="96">', 'Chaque semaine, un clic sur le cœur de la fleur', '', 2],
-    ['🗺️', '5 cartes collectionnées, un trésor s\'ouvre !', '', 3]
+    ['✨', 'Chaque jour, un petit défi à&nbsp;relever&nbsp;!', '', 1],
+    ['🃏', '<span class="aide-nw">5 jours sur 7</span><span class="aide-br"> : </span>une carte à collectionner&nbsp;!', '', 1],
+    ['📝', 'Chaque semaine,<span class="aide-br"> </span>on fait le bilan ensemble', '', 2],
+    ['<img src="centre.png" alt="" width="96" height="96">', 'Chaque semaine,<span class="aide-br"> </span>on clique sur le cœur de la fleur', '', 2],
+    ['🗺️', '5 cartes collectionnées,<span class="aide-br"> </span>un trésor s\'ouvre&nbsp;!', '', 3]
   ];
   function lierAide() {
     const r = $app.querySelector('.aide-rail'), pas = $app.querySelectorAll('.aide-pas'), ong = $app.querySelectorAll('.aide-ong'); if (!r || !pas.length) return;
@@ -529,7 +529,7 @@
     maj();
   }
   function vueAide() {
-    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><svg class="aide-cadre" aria-hidden="true"><rect/></svg><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b>${e[1]}</b></div></div>`).join('');
+    const frise = ETAPES_AIDE.map((e, i) => `<div class="aide-pas p${e[3]}"><svg class="aide-cadre" aria-hidden="true"><rect/></svg><div class="aide-bande"><span>${PERIODES_AIDE[e[3]][0]} ${PERIODES_AIDE[e[3]][1]}</span><span>${i + 1}/${ETAPES_AIDE.length}</span></div><div class="aide-carte"><div class="aide-visuel" aria-hidden="true">${e[0]}</div><b class="aide-t${i}">${e[1]}</b></div></div>`).join('');
     return `<section class="vue aide-page">
       <a class="retour" href="#/fleur">← Notre fleur</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Comment ça marche</span></h1>
