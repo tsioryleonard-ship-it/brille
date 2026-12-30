@@ -686,6 +686,31 @@
     return `<h3 style="margin-top:6px">${titre}</h3><div class="histo-wrap"><div class="historique" aria-label="${titre}">${recents.map(b => `<div class="barre" style="height:${scoreDe(b) * 17}px" title="${dateCourte(b.d)} : ${scoreDe(b)}/5"><span>${dateCourte(b.d)}</span></div>`).join('')}</div></div>`;
   }
 
+  /* Évolution : une courbe par personne (parent, puis chaque enfant), avec les visages choisis */
+  function courbesEvolution(id) {
+    const P = bilansDe(id, 'parent'), E = bilansDe(id, 'enfant');
+    const ws = [...new Set([...P, ...E].map(b => b.w))].sort().slice(-8);
+    if (!ws.length) return '';
+    const bw = (l, w) => l.find(b => b.w === w) || null;
+    const dates = ws.map(w => { const b = bw(P, w) || bw(E, w); return b && b.d ? dateCourte(b.d) : ''; });
+    const lignes = [];
+    const p1 = ws.map(w => (bw(P, w) || {}).s || 0), p2 = ws.map(w => (bw(P, w) || {}).s2 || 0);
+    const deuxParents = p2.some(x => x);
+    if (p1.some(x => x)) lignes.push([deuxParents ? 'Parent 1' : 'Moi, parent', p1]);
+    if (deuxParents) lignes.push(['Parent 2', p2]);
+    const kmax = Math.max(0, ...E.map(b => b.k || (b.v || []).length));
+    for (let i = 0; i < kmax; i++) { const v = ws.map(w => { const b = bw(E, w); return (b && b.v && b.v[i]) || 0; }); if (v.some(x => x)) lignes.push([nomEnfant(i, kmax), v]); }
+    if (!lignes.length) return '';
+    const W = 300, H = 74, n = ws.length, X = k => n === 1 ? W / 2 : 20 + k * (W - 40) / (n - 1), Y = v => H - 14 - (v - 1) * (H - 30) / 4;
+    const blocs = lignes.map(([nom, v]) => {
+      const segs = []; let cur = []; v.forEach((x, k) => { if (x) cur.push(X(k) + ',' + Y(x)); else { if (cur.length) segs.push(cur); cur = []; } }); if (cur.length) segs.push(cur);
+      const traits = segs.filter(sg => sg.length > 1).map(sg => `<polyline points="${sg.join(' ')}" fill="none" stroke="var(--puce, #9fc07f)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+      const fa = v.map((x, k) => x ? visage(x - 1).replace('<svg ', `<svg x="${X(k) - 13}" y="${Y(x) - 13}" width="26" height="26" `) : '').join('');
+      return `<div class="evo-l"><b>${esc(nom)}</b><svg viewBox="0 0 ${W} ${H + 14}" role="img" aria-label="Évolution de ${esc(nom)}">${traits}${fa}${dates.map((d, k) => `<text x="${X(k)}" y="${H + 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8a8590">${d}</text>`).join('')}</svg></div>`;
+    }).join('');
+    return `<h3 style="margin-top:14px">Notre évolution</h3><div class="evo">${blocs}</div>`;
+  }
+
   function vuePetaleFerme(p) {
     const c = D.config.contact || {};
     return `<section class="vue" style="--puce:${p.couleur}">
@@ -761,8 +786,7 @@
         <p class="bilan-imprimer-titre" style="margin:6px 0 0">Imprimer le bilan</p>
         <p class="petit" style="margin:8px 0 0">Un bilan par semaine, à garder : chaque semaine peut être différente. Imprimez-le ou enregistrez-le en PDF pour l'archiver.</p>
         <p class="ok" id="retour-ok" role="status"></p>
-        ${graphique(id, 'parent', 'Mon évolution')}
-        ${graphique(id, 'enfant', 'Son évolution')}
+        ${courbesEvolution(id)}
         <button type="button" class="btn bil-suiv" data-go="3">Suivant : nos comptes rendus ›</button>
           <button type="button" class="bil-retour" data-go="1">‹ Revenir aux visages</button>
         </div>

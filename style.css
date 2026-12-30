@@ -1648,3 +1648,9 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
 .arch-vis em:first-child { margin-left: 0; }
 .arch-vis-i { display: inline-block; width: 26px; height: 26px; }
 .arch-vis-i svg { width: 100%; height: 100%; display: block; }
+
+/* 30 déc : évolution = une courbe par personne avec les visages (plus d'histogramme) */
+.evo-l { margin: 0 0 14px; text-align: left; }
+.evo-l b { font-size: .9rem; }
+.evo-l svg { width: 100%; height: auto; display: block; overflow: visible; }
+.evo-d { display: flex; justify-content: space-between; padding: 0 3px; font-size: .66rem; font-weight: 700; color: #8a8590; }
