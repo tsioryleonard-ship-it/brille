@@ -433,7 +433,7 @@
           if (nb >= 5 && !S.cartes[id]) { S.cartes[id] = iso(new Date()); S.nCartes++; gain += 10; carte = true; }
         }
         gagner(gain, cb, 'mute');
-        if (carte) setTimeout(() => { sfx('niveau'); const pet = cle.split('@')[0].replace(/-\d+$/, ''), plein = Object.keys(S.cartes).filter(k => k.replace(/-\d+$/, '') === pet).length >= 5; if (plein) bandeau('🎁 Vos 5 cartes sont réunies !', 'Ouvrez votre trésor dans « Ma collection » pour les imprimer.'); else bandeau('Nouvelle carte gagnée ! 🃏', 'Elle rejoint votre collection.'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 1000);
+        if (carte) setTimeout(() => { sfx('niveau'); const pet = cle.split('@')[0].replace(/-\d+$/, ''), plein = Object.keys(S.cartes).filter(k => k.replace(/-\d+$/, '') === pet).length >= 5; if (plein) setTimeout(() => rappelSauvegarde(pet), 3200); if (plein) bandeau('🎁 Vos 5 cartes sont réunies !', 'Ouvrez votre trésor dans « Ma collection » pour les imprimer.'); else bandeau('Nouvelle carte gagnée ! 🃏', 'Elle rejoint votre collection.'); petalesVolants(innerWidth / 2, innerHeight / 3, 24); }, 1000);
       } else { bandeau('Déjà relevé 👏', 'Chaque essai compte !'); }
     } else {
       const id = idPetale(), aujourd = iso(new Date());
@@ -464,6 +464,27 @@
   });
 
   /* La grande fête de fin de mois */
+  /* Rappel joyeux : les 5 cartes sont réunies → penser à sauvegarder le pétale (Plus > Mes archives) */
+  function rappelSauvegarde(pet) {
+    try { if (window.etincelleArchiver) window.etincelleArchiver(pet); } catch { }
+    if (document.querySelector('.jeu-fete')) return;
+    let couleur = '#cbe1b6'; try { couleur = couleurSolide(app.querySelector('.vue') || app) || couleur; } catch { }
+    const ov = document.createElement('div'); ov.className = 'jeu-ov jeu-fete jeu-rappel'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Sauvegarder mon pétale');
+    ov.style.setProperty('--c', couleur);
+    ov.innerHTML = `<div class="jeu-ov-in"><div class="jeu-ecran entre">
+      <div class="jeu-gros" aria-hidden="true">🎉</div>
+      <h2>Bravo, 5 cartes réunies !</h2>
+      <p class="jeu-fete-txt">Votre <b>aventure sur ce pétale</b> est rangée ! ✨ Vous la retrouvez quand vous voulez dans <b>Plus › Mes archives</b>. 📚</p>
+      <button type="button" class="btn plein" id="j-sauv">Voir mon aventure 📚</button>
+      <button type="button" class="btn discret" id="j-plus-tard" style="margin-top:10px">Super, merci !</button>
+    </div></div>`;
+    document.body.appendChild(ov); document.body.classList.add('jeu-fige');
+    const fermer = () => { ov.remove(); document.body.classList.remove('jeu-fige'); };
+    ov.querySelector('#j-plus-tard').addEventListener('click', () => { sfx('pop'); fermer(); });
+    ov.querySelector('#j-sauv').addEventListener('click', () => { sfx('pop'); try { sessionStorage.setItem('etincelle-ouvrir-archives', pet); } catch { } fermer(); location.hash = '#/plus'; });
+    ov.querySelector('#j-sauv').focus({ preventScroll: true });
+    sfx('fanfare'); petalesVolants(innerWidth / 2, innerHeight / 3, 26);
+  }
   function feteMois(id) {
     if (document.querySelector('.jeu-fete')) return;
     const zone = app.querySelector('#parcours');

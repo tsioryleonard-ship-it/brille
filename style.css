@@ -1595,3 +1595,18 @@ details.carte.carte-soutien + details.carte, .grille-cartes + details.carte { ma
 .liste-notes-tous time { display: inline-block; font-weight: 700; margin-right: 8px; color: #2E2A2A; }
 .bil-pill { font-size: .75rem; padding: 6px 9px; }
 .bil-pas { flex-wrap: wrap; }
+
+/* 30 déc : Plus > Mes archives (par pétale, par date) */
+.carte-archives { margin-bottom: 14px; }
+.arch-petale { background: #fff; border: 2px solid var(--puce); border-radius: 16px; padding: 8px 12px; margin: 10px 0; }
+.arch-petale > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+.arch-petale > summary::-webkit-details-marker { display: none; }
+.arch-petale > summary span { display: grid; text-align: left; }
+.arch-petale > summary small { font-weight: 300; font-size: .78rem; color: #6b6470; }
+.arch-liste { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.arch-liste li { display: flex; gap: 8px; font-size: .88rem; font-weight: 300; text-align: left; }
+.arch-liste time { font-weight: 700; min-width: 42px; }
+.arch-liste li.arch-mot span { text-align: justify; }
+.arch-sauv { border-color: var(--puce) !important; margin-top: 4px; }
+.arch-imp { margin-top: 12px; }
+.arch-auto { margin: 8px 0 0; font-size: .8rem; font-weight: 300; color: #4f7a35; text-align: left; }

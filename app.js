@@ -1763,6 +1763,82 @@
     invitationInstall = null; bt.hidden = true;
   });
   const dejaInstallee = () => { try { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; } catch { return false; } };
+  /* ---------- Archives : tout ce qui concerne un pétale, rangé par date ---------- */
+  const lireJeuArch = () => { try { return JSON.parse(localStorage.getItem('brille-etincelle-jeu') || 'null') || {}; } catch { return {}; } };
+  const clePetale = (k, id) => k === id || String(k).indexOf(id + '@') === 0;
+  const sousObjet = (o, id) => { const r = {}; Object.keys(o || {}).forEach(k => { if (clePetale(k, id)) r[k] = o[k]; }); return r; };
+  function archivePetale(id) {
+    const S = charger(), J = lireJeuArch();
+    return {
+      type: 'etincelle-archive-petale', v: 1, id, copie: iso(new Date()),
+      bilans: (S.bilans || {})[id] || [], enfant: (S.enfant || {})[id] || [],
+      defisFaits: sousObjet(S.defisFaits, id), ensembleFait: (S.ensembleFaits || {})[id] || '',
+      parcours: (S.parcours || {})[id] || null, debut: (S.debuts || {})[id] || ((S.actif && S.actif.id === id) ? S.actif.debut : ''),
+      jeu: { missions: (J.missions || {})[id] || '', cartes: (J.cartes || {})[id] || '', medailles: (J.medailles || {})[id] || '', parcoursFin: (J.parcoursFin || {})[id] || '', defis: sousObjet(J.defis, id) }
+    };
+  }
+  const CLE_ARCH = 'brille-etincelle-archives';
+  const lireArch = () => { try { return JSON.parse(localStorage.getItem(CLE_ARCH) || '{}') || {}; } catch { return {}; } };
+  window.etincelleArchiver = id => { try { const o = lireArch(), a = archivePetale(id); a.auto = iso(new Date()); o[id] = a; localStorage.setItem(CLE_ARCH, JSON.stringify(o)); return true; } catch { return false; } };
+  function lignesArchive(a) {
+    const L = [];
+    const note = (b, qui) => { if (b.d) L.push({ d: b.d, t: '📊 Bilan ' + qui + ' de la semaine' }); if (b.n && b.d) L.push({ d: b.d, t: '✏️ ' + b.n, mot: 1 }); };
+    (a.bilans || []).forEach(b => note(b, 'parent')); (a.enfant || []).forEach(b => note(b, 'enfant'));
+    Object.keys(a.defisFaits || {}).forEach(k => { const d = a.defisFaits[k]; if (/^\d{4}-/.test(d)) L.push({ d, t: '✅ Défi fait' + (String(k).indexOf('@') > 0 ? ' (jour ' + (Number(String(k).split('@')[1]) + 1) + ')' : '') }); });
+    if (a.ensembleFait && /^\d{4}-/.test(a.ensembleFait)) L.push({ d: a.ensembleFait, t: '👨‍👩‍👧 Moment ensemble vécu' });
+    const j = a.jeu || {};
+    if (/^\d{4}-/.test(j.cartes || '')) L.push({ d: j.cartes, t: '🃏 Carte collectionnée' });
+    if (/^\d{4}-/.test(j.medailles || '')) L.push({ d: j.medailles, t: '🏅 Mois vécu ensemble' });
+    const vus = new Set(); return L.filter(x => { const k = x.d + x.t; if (vus.has(k)) return false; vus.add(k); return true; }).sort((x, y) => y.d.localeCompare(x.d));
+  }
+  const archiveVide = a => !lignesArchive(a).length && !a.debut;
+  function vueArchives() {
+    let ouvrir = ''; try { ouvrir = sessionStorage.getItem('etincelle-ouvrir-archives') || ''; } catch { }
+    const blocs = D.petales.map(p => ({ p, a: archivePetale(p.id) })).filter(x => !archiveVide(x.a)).map(({ p, a }) => {
+      const L = lignesArchive(a), ds = L.map(x => x.d).sort(), deb = a.debut || ds[0] || '', fin = ds[ds.length - 1] || '';
+      const nb = (a.bilans || []).length + (a.enfant || []).length, nd = Object.keys(a.defisFaits || {}).length;
+      const auto = (lireArch()[p.id] || {}).auto;
+      return `<details class="arch-petale"${ouvrir && ouvrir.replace(/-\d+$/, '') === p.id ? ' open' : ''} style="--puce:${esc(p.couleur)}"><summary><img src="p-${p.id}.png" alt="" width="34" height="34"><span><b>${esc(p.titre)}</b><small>${deb ? 'Du ' + dateLongue(deb) : ''}${fin && fin !== deb ? ' au ' + dateLongue(fin) : ''} · ${nd} défi${nd > 1 ? 's' : ''} · ${nb} bilan${nb > 1 ? 's' : ''}</small></span></summary>
+        ${auto ? `<p class="arch-auto">✅ Rangé automatiquement le ${dateLongue(auto)}</p>` : ''}<ul class="arch-liste">${L.map(x => `<li${x.mot ? ' class="arch-mot"' : ''}><time>${dateCourte(x.d)}</time><span>${esc(x.t)}</span></li>`).join('') || '<li><span>Pétale commencé.</span></li>'}</ul>
+        <button type="button" class="btn discret plein arch-sauv" data-id="${esc(p.id)}">💾 Sauvegarder ce pétale</button></details>`;
+    }).join('');
+    return `<details class="carte carte-archives"${ouvrir ? ' open' : ''}><summary>📚 Mes archives</summary>
+      <p class="petit">Tout ce que vous avez vécu sur un pétale, rangé par date. Sauvegardez-le : le fichier se retrouve même sur un nouveau téléphone.</p>
+      ${blocs || '<p class="petit">Vos pétales vécus apparaîtront ici, au fil des défis et des bilans.</p>'}
+      <label class="btn discret plein arch-imp">📂 Retrouver un pétale sauvegardé<input type="file" id="arch-importer" hidden></label>
+      <p class="ok" id="arch-retour" role="status"></p></details>`;
+  }
+  function lierArchives() {
+    try { sessionStorage.removeItem('etincelle-ouvrir-archives'); } catch { }
+    const msg = t => { const r = $app.querySelector('#arch-retour'); if (r) r.textContent = t; };
+    $app.querySelectorAll('.arch-sauv').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.id, p = petale(id), a = archivePetale(id);
+      const blob = new Blob([JSON.stringify(a, null, 2)], { type: 'application/json' });
+      const nom = `etincelle-petale-${id}-${iso(new Date())}.json`;
+      const telecharger = () => { const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = nom; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 2000); msg('« ' + (p ? p.titre : id) + ' » est sauvegardé : le fichier est dans les téléchargements. Gardez-le bien.'); };
+      let f = null; try { f = new File([blob], nom, { type: 'application/json' }); } catch { }
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Étincelle : ' + (p ? p.titre : id) }).then(() => msg('Sauvegarde envoyée. Gardez-la bien.')).catch(e => { if (!e || e.name !== 'AbortError') telecharger(); });
+      else telecharger();
+    }));
+    const imp = $app.querySelector('#arch-importer'); if (!imp) return;
+    imp.addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try {
+        const a = JSON.parse(await f.text());
+        if (!a || a.type !== 'etincelle-archive-petale' || !a.id) throw new Error('format');
+        const S = charger(), id = a.id, fus = (x, y) => { const m = new Map(); [...(x || []), ...(y || [])].forEach(b => { if (b && b.w) m.set(b.w, b); }); return [...m.values()].sort((u, v) => u.w.localeCompare(v.w)); };
+        S.bilans = S.bilans || {}; S.enfant = S.enfant || {}; S.defisFaits = S.defisFaits || {}; S.ensembleFaits = S.ensembleFaits || {}; S.parcours = S.parcours || {}; S.debuts = S.debuts || {};
+        S.bilans[id] = fus(S.bilans[id], a.bilans); S.enfant[id] = fus(S.enfant[id], a.enfant);
+        Object.assign(S.defisFaits, a.defisFaits || {}); if (a.ensembleFait) S.ensembleFaits[id] = a.ensembleFait;
+        if (a.parcours && !S.parcours[id]) S.parcours[id] = a.parcours; if (a.debut && !S.debuts[id]) S.debuts[id] = a.debut;
+        sauver();
+        const J = lireJeuArch(), j = a.jeu || {}; ['missions', 'cartes', 'medailles', 'parcoursFin'].forEach(k => { if (j[k]) { J[k] = J[k] || {}; if (!J[k][id]) J[k][id] = j[k]; } });
+        J.defis = Object.assign(J.defis || {}, j.defis || {});
+        try { localStorage.setItem('brille-etincelle-jeu', JSON.stringify(J)); } catch { }
+        msg('Pétale retrouvé. L\'application se recharge…'); setTimeout(() => location.reload(), 1200);
+      } catch { msg('Ce fichier n\'est pas une sauvegarde de pétale Étincelle.'); }
+    });
+  }
   function vuePlus() {
     const c = D.config.contact || {};
     return `<section class="vue">
@@ -1778,6 +1854,7 @@
         <p>Vous voulez prolonger d'autres thèmes à la maison ? Découvrez les accès disponibles.</p>
         <a class="btn plein" href="#/acces">Voir les accès</a>
       </details>` : ''}
+      ${vueArchives()}
       <details class="carte carte-soutien"><summary>Besoin d'un soutien ?</summary>
         <p>Vous n'avez pas à tout porter seul·e. Un professionnel de la structure qui vous accueille (référent famille, animateur, enseignant) peut vous écouter et vous orienter. En cas de besoin immédiat :</p>
         <ul class="numeros">
@@ -1847,6 +1924,7 @@
     });
   }
   function lierPlus() {
+    lierArchives();
     const ci = $app.querySelector('#carte-ing');
     const dap = $app.querySelector('details[data-b="apercu"]');
     if (dap) dap.addEventListener('toggle', () => { if (dap.open) dossiersOuverts.add('apercu'); else dossiersOuverts.delete('apercu'); });
@@ -1860,7 +1938,7 @@
     $app.querySelector('#exporter').addEventListener('click', () => {
       charger().copie = iso(new Date()); sauver();
       let jeu = null; try { jeu = JSON.parse(localStorage.getItem('brille-etincelle-jeu') || 'null'); } catch { }
-      const blob = new Blob([JSON.stringify(Object.assign({}, charger(), { jeu }), null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(Object.assign({}, charger(), { jeu, archives: lireArch() }), null, 2)], { type: 'application/json' });
       const nom = `etincelle-mes-donnees-${iso(new Date())}.json`;
       const telecharger = () => {
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom;
@@ -1879,6 +1957,7 @@
         if (!d || typeof d !== 'object' || typeof d.bilans !== 'object') throw new Error('format');
         memoire = Object.assign(vide(), { debuts: (d.debuts && typeof d.debuts === 'object') ? d.debuts : {}, actif: (d.actif && typeof d.actif === 'object' && d.actif.id) ? d.actif : null, bilans: d.bilans || {}, enfant: d.enfant || {}, defisFaits: d.defisFaits || {}, ensembleFaits: d.ensembleFaits || {}, parcours: d.parcours || {}, mode: d.mode === 'enfant' ? 'enfant' : 'parent', famille: (d.famille && typeof d.famille === 'object') ? d.famille : { parents: '', enfants: [] }, copie: iso(new Date()) }); sauver();
         if (d.jeu && typeof d.jeu === 'object') { try { localStorage.setItem('brille-etincelle-jeu', JSON.stringify(d.jeu)); } catch { } }
+        if (d.archives && typeof d.archives === 'object') { try { localStorage.setItem(CLE_ARCH, JSON.stringify(d.archives)); } catch { } }
         msg('Vos données ont été récupérées. L\'application se recharge…');
         setTimeout(() => location.reload(), 1200);
       } catch { msg('Ce fichier n\'est pas une copie valide d\'Étincelle.'); }
