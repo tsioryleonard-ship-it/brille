@@ -496,7 +496,7 @@
     const cartes = AGES.map(([k, t]) => `<div class="lum-carte" style="--c:${BANDC[k]};--hl:${HLC[k]}"><div class="lum-age">${esc(t.split(' · ')[1])}</div><div class="lum-corps"><div class="lum-ico">${icoAge(k, 84)}</div><b>${esc(t.split(' · ')[0])}</b>${T[k].split(/(?<=\.)\s+/).map((ph, n) => `<p class="${n ? 'lum-l2' : 'lum-l1'}">${surligne(esc(ph), MOTS_LUM[k])}</p>`).join('')}</div></div>`).join('');
     return `<section class="vue lumieres-page"><a class="retour" href="#/aide">← Comment ça marche</a>
       <h1><span class="surligne" style="--hl:var(--vert)">Pourquoi ces lumières ?</span></h1>
-      <p class="lum-intro">Chaque enfant porte une lumière, qui change avec l'âge.<br>Aucune n'est plus belle que l'autre.</p>
+      <p class="lum-intro">Chaque enfant porte une lumière, qui change avec l'âge. Aucune n'est plus belle que l'autre.</p>
       <div class="lum-rail" tabindex="0" aria-label="Les quatre lumières, faites défiler vers la droite">${cartes}</div>
       <div class="lum-pts" aria-hidden="true">${AGES.map((_, i) => `<i${i === 0 ? ' class="on"' : ''}></i>`).join('')}</div>
       <p class="aide-glisse" aria-hidden="true">Faites glisser ›</p>

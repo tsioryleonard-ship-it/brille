@@ -1638,3 +1638,6 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
 
 /* 30 déc : « Chaque enfant compte… » toujours sur une seule ligne (la taille s'adapte à la largeur de l'écran) */
 .page-famille .fam-accroche:not(.age) { white-space: nowrap; font-size: clamp(.55rem, calc((100vw - 72px) / 28), .95rem); padding-left: 0; padding-right: 0; text-align: center !important; }
+
+/* 30 déc : intro des lumières = 2 lignes, centrée, un peu plus petite */
+.lumieres-page .lum-intro { text-align: center !important; font-size: clamp(.8rem, calc((100vw - 40px) / 20), 1rem); line-height: 1.4; text-wrap: balance; margin-left: auto; margin-right: auto; }
