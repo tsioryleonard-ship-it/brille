@@ -1626,3 +1626,15 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
   .aide-carte b.aide-t2 .aide-nw { display: block; white-space: nowrap; font-size: 1.3rem; }
   .aide-carte b.aide-t2 .aide-br { height: 4px; }
 }
+
+/* 30 déc : « Les enfants · jusqu'à 10 » = même style que « L'âge de chacun… » (petit, grisé, light) */
+.page-famille #carte-famille label[for="fam-enfant"] { color: #9a949c !important; font-weight: 300 !important; font-size: .72rem !important; line-height: 1.3; margin-top: 10px; margin-bottom: 2px; padding: 0 4px; }
+
+/* 30 déc : Ma famille — ordre : enfants saisis, nom de famille, prénom, textes grisés, âges, Ajouter */
+.page-famille #carte-famille .fam-ajout-nom { margin-top: 14px; }
+.page-famille #carte-famille label[for="fam-enfant"] { margin-top: 8px !important; margin-bottom: 0 !important; }
+.page-famille #carte-famille .fam-accroche.age { margin: 0 0 8px; text-align: left !important; }
+.page-famille #carte-famille .fam-ajout-age { margin-top: 4px; }
+
+/* 30 déc : « Chaque enfant compte… » toujours sur une seule ligne (la taille s'adapte à la largeur de l'écran) */
+.page-famille .fam-accroche:not(.age) { white-space: nowrap; font-size: clamp(.55rem, calc((100vw - 72px) / 28), .95rem); padding-left: 0; padding-right: 0; text-align: center !important; }

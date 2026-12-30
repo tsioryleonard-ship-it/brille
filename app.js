@@ -354,12 +354,13 @@
     return `<details class="carte famille" id="carte-famille"${vide || familleOuverte || forcerOuvert ? ' open' : ''}>
       <summary>👨‍👩‍👧‍👦 ${esc(nomDeFamille() || 'Notre famille')}</summary>
       <p class="fam-accroche">Chaque enfant compte : son prénom, son âge, sa place.</p>
+      <ul class="puces-enfants" aria-label="Enfants de la famille">${puces}</ul>
       <label for="fam-parents" class="aide">Le nom de famille</label>
       <input type="text" id="fam-parents" maxlength="60" value="${esc(f.parents)}" placeholder="Ex. Martin" autocomplete="off">
+      <div class="fam-ajout fam-ajout-nom"><input type="text" id="fam-enfant" maxlength="24" placeholder="Prénom d'un enfant" autocomplete="off"></div>
       <label for="fam-enfant" class="aide">Les enfants · jusqu'à ${MAX_ENFANTS}</label>
-      <ul class="puces-enfants" aria-label="Enfants de la famille">${puces}</ul>
       <p class="fam-accroche age" id="fam-age-aide">L'âge de chacun adapte les idées « À chacun sa façon ».</p>
-      <div class="fam-ajout"><input type="text" id="fam-enfant" maxlength="24" placeholder="Prénom d'un enfant" autocomplete="off">${pickerAge('e')}<select id="fam-enfant-age" class="sr" tabindex="-1" aria-hidden="true" aria-label="Âge de l'enfant">${optAge('e')}</select><button type="button" class="btn plein" id="fam-ajouter">Ajouter</button></div>
+      <div class="fam-ajout fam-ajout-age">${pickerAge('e')}<select id="fam-enfant-age" class="sr" tabindex="-1" aria-hidden="true" aria-label="Âge de l'enfant">${optAge('e')}</select><button type="button" class="btn plein" id="fam-ajouter">Ajouter</button></div>
       <p class="ok" id="fam-ok" role="status"></p>
     </details>`;
   }
