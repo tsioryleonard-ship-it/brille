@@ -1659,3 +1659,6 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
 details.coll-petale { background: color-mix(in srgb, var(--c, #f8f4b8) 40%, #fff); box-shadow: none; }
 details.coll-petale .coll-carte.gagnee { box-shadow: 0 2px 8px rgba(60,80,40,.08); }
 details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55); }
+
+/* 30 déc : « Imprimer avec nos cartes » aux couleurs du pétale */
+.coll-petale .tresor-impr[data-type="tresor-cartes"] { background: var(--c, #cfe2b9) !important; color: #2E2A2A !important; border: 2px solid color-mix(in srgb, var(--c, #9fc07f) 70%, #000) !important; box-shadow: none !important; }
