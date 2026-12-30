@@ -1654,3 +1654,8 @@ details.carte.carte-archives { background: #fff !important; border: 2px solid #9
 .evo-l b { font-size: .9rem; }
 .evo-l svg { width: 100%; height: auto; display: block; overflow: visible; }
 .evo-d { display: flex; justify-content: space-between; padding: 0 3px; font-size: .66rem; font-weight: 700; color: #8a8590; }
+
+/* 30 déc : Ma collection — teintes douces, comme la liste des pétales de « Notre fleur » */
+details.coll-petale { background: color-mix(in srgb, var(--c, #f8f4b8) 40%, #fff); box-shadow: none; }
+details.coll-petale .coll-carte.gagnee { box-shadow: 0 2px 8px rgba(60,80,40,.08); }
+details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55); }
