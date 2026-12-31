@@ -1662,3 +1662,22 @@ details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55)
 
 /* 30 déc : « Imprimer avec nos cartes » aux couleurs du pétale */
 .coll-petale .tresor-impr[data-type="tresor-cartes"] { background: var(--c, #cfe2b9) !important; color: #2E2A2A !important; border: 2px solid color-mix(in srgb, var(--c, #9fc07f) 70%, #000) !important; box-shadow: none !important; }
+
+/* 31 déc : « Pourquoi ces lumières ? » sur TABLETTE (700–999 px) : plus grand, plus aéré (téléphone et ordinateur inchangés) */
+@media (min-width: 700px) and (max-width: 999px) {
+  .lumieres-page .lum-intro { font-size: 1.25rem; margin: 20px auto 30px; }
+  .lumieres-page .lum-age { font-size: 1.1rem; padding: 18px 12px; }
+  .lumieres-page .lum-corps { padding: 34px 32px 40px; }
+  .lumieres-page .lum-ico { margin-bottom: 10px; }
+  .lumieres-page .lum-ico svg, .lumieres-page .lum-ico img { width: 150px; height: 150px; }
+  .lumieres-page .lum-corps b { font-size: 1.6rem; margin: 10px 0 18px; }
+  .lumieres-page .lum-corps p.lum-l1 { font-size: 1.4rem; line-height: 1.6; }
+  .lumieres-page .lum-corps p.lum-l2 { font-size: 1.25rem; margin-top: 16px; }
+  .lumieres-page .lum-pts { margin: 26px 0 10px; gap: 9px; }
+  .lumieres-page .lum-pts i { width: 10px; height: 10px; }
+  .lumieres-page .lum-pts i.on { width: 26px; }
+  .lumieres-page .aide-glisse { font-size: 1rem; margin: 0 0 34px; }
+  .lumieres-page .lum-fin { margin: 40px 0 18px; }
+  .lumieres-page .lum-fin-fort { font-size: 2rem; }
+  .lumieres-page .lum-sign { margin-top: 30px; font-size: .9rem; }
+}
