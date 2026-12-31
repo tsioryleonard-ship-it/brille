@@ -1690,11 +1690,8 @@ details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55)
 #carte-ing > details > summary { font-weight: 700; }
 .plus-liens { margin-bottom: 14px; }
 
-/* 31 déc : contour « B » (fin et pâle + liseré vert à gauche) — Comment ça marche et Ma famille seulement */
-.aide-page details.aide-bon,
-.aide-page details.carte,
-.aide-page .plus-liens a.rang-lien,
-.page-famille #carte-famille {
+/* 31 déc : contour « B » (fin et pâle + liseré vert à gauche) — uniquement les 2 boutons « Comment ça marche » et « Ma famille » de Notre fleur */
+.ma-fleur a.rang-lien.aide-lien {
   background: #fff !important; border: 1.5px solid #dbe9cc !important; border-left: 6px solid #9fc07f !important;
   border-radius: 14px !important; box-shadow: none !important;
 }
