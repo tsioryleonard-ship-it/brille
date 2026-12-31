@@ -1938,7 +1938,7 @@
     return `<div class="carte teinte" style="background:var(--vert)" id="carte-ing">
       <span class="etiquette">Espace conceptrice</span>
       <a class="btn plein" href="#/gestion" style="margin-top:12px">Gérer les familles et les codes</a>
-      ${D.details && D.details.constellation ? '<a class="btn plein" href="#/constellation" style="margin-top:10px;background:#1f2a4d;color:#fff">✨ Constellation Étincelle (version cachée)</a>' : ''}
+      ${D.details && D.details.constellation ? '<div style="margin-top:10px">' + rangLien('#/constellation', '✨', 'Constellation Étincelle', 'Version cachée') + '</div>' : ''}
       <details class="carte" data-b="apercu" ${dossiersOuverts.has('apercu') ? 'open' : ''} style="background:transparent;box-shadow:none;padding:0;margin:14px 0 0"><summary>Aperçu « comme une famille »</summary>
         <p>Vous voyez tous les pétales. Cochez ceux qu'une famille a vécus en atelier pour voir exactement son application :</p>
         <div class="apercu">${D.vitrine.map(v => `<label class="coche"><input type="checkbox" data-id="${v.id}" ${sel.includes(v.id) ? 'checked' : ''}> ${esc(v.titre)}</label>`).join('')}</div>
