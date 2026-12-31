@@ -1681,3 +1681,11 @@ details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55)
   .lumieres-page .lum-fin-fort { font-size: 2rem; }
   .lumieres-page .lum-sign { margin-top: 30px; font-size: .9rem; }
 }
+
+/* 31 déc : Plus > Espace conceptrice, rangé — TOUS les écrans : boutons blancs, espaces réguliers */
+#carte-ing { margin: 0 0 14px !important; padding: 16px !important; }
+#carte-ing > a.btn { display: flex; justify-content: center; margin-top: 10px !important; background: #fff !important; color: #2E2A2A !important; border: 2px solid #9fc07f !important; box-shadow: none !important; }
+#carte-ing > .etiquette + a.btn { margin-top: 14px !important; }
+#carte-ing > details { margin-top: 14px !important; }
+#carte-ing > details > summary { font-weight: 700; }
+.plus-liens { margin-bottom: 14px; }
