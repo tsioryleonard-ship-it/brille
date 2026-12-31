@@ -1695,3 +1695,14 @@ details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55)
   background: #fff !important; border: 1.5px solid #dbe9cc !important; border-left: 6px solid #9fc07f !important;
   border-radius: 14px !important; box-shadow: none !important;
 }
+
+/* 31 déc : « Mes données et ma vie privée » remonté dans Plus, encadré bien visible */
+details.carte.carte-donnees { background: #fff !important; border: 2px solid #5f8f3c !important; border-radius: 20px !important; box-shadow: none !important; margin: 0 0 14px !important; }
+details.carte.carte-donnees > summary { font-weight: 800; font-size: 1.08rem; }
+
+/* 31 déc : « Mes données et ma vie privée » = contour B (liseré à gauche + pastille cadenas) avec bandeau vert en haut */
+details.carte.carte-donnees { background: #fff !important; border: 1.5px solid #dbe9cc !important; border-left: 8px solid #5f8f3c !important; border-top: 12px solid #5f8f3c !important; border-radius: 16px !important; box-shadow: none !important; }
+details.carte.carte-donnees > summary.don-sum { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.05rem; }
+details.carte.carte-donnees > summary.don-sum > span { flex: 1; text-align: left; }
+details.carte.carte-donnees > summary.don-sum small { display: block; font-weight: 300; font-size: .78rem; color: #6f6767; margin-top: 2px; }
+.don-pastille { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #eef5e6; display: grid; place-items: center; font-style: normal; font-size: 1.15rem; }

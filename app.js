@@ -1900,8 +1900,7 @@
       </details>
 
       <details class="carte carte-reglages"><summary>Infos et réglages</summary>
-      ${!D.admin && !D.essai && D.fin ? `<div class="carte" style="box-shadow:none;border:2px solid #ece7ef"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
-      <details class="carte carte-donnees"><summary>Mes données et ma vie privée</summary>
+      <details class="carte carte-donnees"><summary class="don-sum"><i class="don-pastille" aria-hidden="true">🔒</i><span>Mes données et ma vie privée<small>Sauvegarder, retrouver, effacer</small></span></summary>
         <p>Vos bilans et vos notes sont enregistrés <b>uniquement sur cet appareil</b> (ordinateur, tablette ou téléphone). Il n'y a ni compte, ni serveur : je ne les vois pas et ne peux pas les récupérer. Seuls un nom de famille et des prénoms sont demandés : n'ajoutez pas d'informations sensibles.</p>
         <div class="sauv"><p class="petit"><b>Nouveau téléphone ?</b> Pas besoin de code compliqué :</p>
         <p class="sauv-etape"><i>1</i><span>Sur l'ancien, touchez <b>Sauvegarder</b> et envoyez-vous le fichier (e-mail, WhatsApp…).</span></p>
@@ -1914,6 +1913,8 @@
         <p class="petit">« Verrouiller » ne supprime pas vos bilans : il faudra simplement saisir de nouveau votre code famille.</p>
         <p class="ok" id="retour-donnees" role="status"></p>
       </details>
+      ${!D.admin && !D.essai && D.fin ? `<div class="carte" style="box-shadow:none;border:2px solid #ece7ef"><span class="etiquette">Mon accès</span><p style="margin:0">Votre accès est valable jusqu'au <b>${dateLongue(D.fin)}</b>. Pour le renouveler, écrivez à <a href="mailto:${esc((D.config.contact || {}).email || '')}">${esc((D.config.contact || {}).email || 'BRILLE')}</a>.</p></div>` : ''}
+
 
       <details class="carte"><summary>À propos d'Étincelle</summary>
         <p>Étincelle est la suite à la maison des ateliers proposés par <b>BRILLE</b>. La qualité de vie de l'enfant (QVE) a d'abord été pensée pour l'enfant : c'est elle qui guide tout.</p>
