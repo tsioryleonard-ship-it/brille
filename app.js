@@ -1956,7 +1956,7 @@
     fr.srcdoc = D.details.constellation.html.replace('/*BASE*/', base).replace('/*CTX*/', ctx);
     fr.addEventListener('load', () => {
       const ajuster = () => { try { fr.style.height = fr.contentDocument.documentElement.scrollHeight + 'px'; } catch { } };
-      ajuster(); const iv = setInterval(() => { if (!document.body.contains(fr)) { clearInterval(iv); return; } ajuster(); }, 700);
+      ajuster(); try { new ResizeObserver(ajuster).observe(fr.contentDocument.body); } catch { }
     });
   }
   function lierPlus() {
