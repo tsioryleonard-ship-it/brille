@@ -1696,17 +1696,16 @@ details.coll-petale .coll-carte:not(.gagnee) { background: rgba(255,255,255,.55)
   border-radius: 14px !important; box-shadow: none !important;
 }
 
-/* 31 déc : « Mes données et ma vie privée » remonté dans Plus, encadré bien visible */
-details.carte.carte-donnees { background: #fff !important; border: 2px solid #5f8f3c !important; border-radius: 20px !important; box-shadow: none !important; margin: 0 0 14px !important; }
-details.carte.carte-donnees > summary { font-weight: 800; font-size: 1.08rem; }
-
-/* 31 déc : « Mes données et ma vie privée » = contour B (liseré à gauche + pastille cadenas) avec bandeau vert en haut */
-details.carte.carte-donnees { background: #fff !important; border: 1.5px solid #dbe9cc !important; border-left: 8px solid #5f8f3c !important; border-top: 12px solid #5f8f3c !important; border-radius: 16px !important; box-shadow: none !important; }
-details.carte.carte-donnees > summary.don-sum { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.05rem; }
-details.carte.carte-donnees > summary.don-sum > span { flex: 1; text-align: left; }
-details.carte.carte-donnees > summary.don-sum small { display: block; font-weight: 300; font-size: .78rem; color: #6f6767; margin-top: 2px; }
-.don-pastille { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #eef5e6; display: grid; place-items: center; font-style: normal; font-size: 1.15rem; }
-
 /* 31 déc : Constellation = même bandeau que « Pourquoi ces lumières ? » */
 #carte-ing a.rang-lien[href="#/constellation"] { background: linear-gradient(110deg, #f3f6d0 0%, #d4e9bd 28%, #c4e3cf 55%, #d5ecd9 78%, #e6f2c8 100%) !important; border: 2px solid transparent !important; box-shadow: 0 6px 16px rgba(143,184,106,.25) !important; color: #2E2A2A; }
 #carte-ing a.rang-lien[href="#/constellation"] i { background: #fff; border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; }
+
+/* 31 déc : « Mes données et ma vie privée » = bandeau dégradé (comme « Pourquoi ces lumières ? »), corps blanc */
+details.carte.carte-donnees { background: #fff !important; border: 0 !important; border-radius: 18px !important; box-shadow: 0 6px 16px rgba(143,184,106,.25) !important; padding: 0 !important; overflow: hidden; margin: 0 0 14px !important; }
+details.carte.carte-donnees > summary.don-sum { display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-weight: 800; font-size: 1.05rem; background: linear-gradient(110deg, #f3f6d0 0%, #d4e9bd 28%, #c4e3cf 55%, #d5ecd9 78%, #e6f2c8 100%); }
+details.carte.carte-donnees > summary.don-sum > span { flex: 1; text-align: left; }
+details.carte.carte-donnees > summary.don-sum small { display: block; font-weight: 300; font-size: .78rem; color: #4a4650; margin-top: 2px; }
+details.carte.carte-donnees > :not(summary) { margin-left: 16px; margin-right: 16px; }
+details.carte.carte-donnees > summary + * { margin-top: 14px; }
+details.carte.carte-donnees > :last-child { margin-bottom: 16px; }
+.don-pastille { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-style: normal; font-size: 1.15rem; }
